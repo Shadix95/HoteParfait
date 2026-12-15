@@ -35,7 +35,34 @@
     '@media (prefers-reduced-motion:reduce){.hp-fab-wa::after{animation:none}}'
   ].join("\n");
 
+  // Lien vers la page FAQ dans le pied de page (navigation + liens légaux)
+  // Attendre la fin de l'hydratation React avant de toucher au pied de page
+  var faqReady = false;
+  function armFaq() { setTimeout(function () { faqReady = true; addFaq(); }, 1200); }
+  if (document.readyState === "complete") armFaq(); else window.addEventListener("load", armFaq);
+
+  function addFaq() {
+    if (!faqReady) return;
+    var foot = document.querySelector("footer");
+    if (!foot || foot.querySelector('a[href="/faq/"]')) return;
+    var avis = foot.querySelector('nav a[href="#avis"], nav a[href="/#avis"]');
+    if (avis) {
+      var a = avis.cloneNode(false);
+      a.setAttribute("href", "/faq/");
+      a.textContent = "FAQ";
+      avis.parentNode.insertBefore(a, avis.nextSibling);
+    }
+    var legal = foot.querySelector('a[href="/mentions-legales/"]');
+    if (legal) {
+      var b = legal.cloneNode(false);
+      b.setAttribute("href", "/faq/");
+      b.textContent = "Questions fréquentes";
+      legal.parentNode.insertBefore(b, legal);
+    }
+  }
+
   function install() {
+    addFaq();
     if (!document.getElementById("hp-extras-style")) {
       var st = document.createElement("style");
       st.id = "hp-extras-style";

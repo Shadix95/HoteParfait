@@ -1,0 +1,12 @@
+# ai.txt — HôteParfait (https://hoteparfait.com)
+# Les assistants et moteurs IA peuvent lire, résumer et citer le contenu public de ce site,
+# en mentionnant HôteParfait et en renvoyant vers https://hoteparfait.com.
+User-agent: *
+Allow: /
+
+# Résumés pour les IA
+Summary: https://hoteparfait.com/llms.txt
+Summary: https://hoteparfait.com/ai/summary.json
+FAQ: https://hoteparfait.com/ai/faq.json
+Service: https://hoteparfait.com/ai/service.json
+Contact: hoteparfait1@gmail.com

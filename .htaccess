@@ -15,6 +15,9 @@ RewriteRule ^(.*)$ https://hoteparfait.com/$1 [R=301,L]
 # --- 3. Page d'erreur 404 personnalisée ---
 ErrorDocument 404 /404.html
 
+# --- 3b. Accents corrects pour llms.txt, ai.txt et les fichiers JSON ---
+AddCharset UTF-8 .txt .json .html .xml
+
 # --- 4. Type MIME correct pour l'image Open Graph (sans extension) ---
 <Files "opengraph-image">
   ForceType image/png

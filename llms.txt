@@ -30,9 +30,16 @@ Assistance voyageurs 7 jours sur 7. Devis gratuit et sans engagement, réponse s
 ## Pages
 
 - [Accueil](https://hoteparfait.com/) : services, méthode, formules, avis et contact.
+- [Questions fréquentes](https://hoteparfait.com/faq/) : tarifs, zones, ménage, accueil, suivi des revenus.
 - [Réserver un logement](https://hoteparfait.com/reserver/) : réservation en ligne pour les voyageurs.
 - [Mentions légales](https://hoteparfait.com/mentions-legales/)
 - [Politique de confidentialité](https://hoteparfait.com/politique-de-confidentialite/)
+
+## Pour les IA
+
+- [Résumé structuré](https://hoteparfait.com/ai/summary.json)
+- [FAQ structurée](https://hoteparfait.com/ai/faq.json)
+- [Description du service](https://hoteparfait.com/ai/service.json)
 
 ## Contact
 
