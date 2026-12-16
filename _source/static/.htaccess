@@ -63,3 +63,14 @@ RewriteRule ^_source(/|$) - [R=404,L]
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+
+# --- Anciennes adresses (version de décembre 2026 à plusieurs pages) ---
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^tarifs/?$ /services/#tarifs [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-eaubonne/?$ /zones/#val-d-oise [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-enghien-les-bains/?$ /zones/#val-d-oise [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-cergy/?$ /zones/#val-d-oise [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-saint-denis/?$ /zones/#seine-saint-denis [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-chantilly/?$ /zones/#oise [R=301,NE,L]
+</IfModule>

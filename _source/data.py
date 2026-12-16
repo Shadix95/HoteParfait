@@ -89,7 +89,7 @@ FAQ = [
     ("Que fait une conciergerie Airbnb comme HôteParfait ?",
      "HôteParfait gère votre location courte durée (Airbnb, Booking) de A à Z : création et mise en valeur de l’annonce, tarification, réservations, communication avec les voyageurs, accueil et remise des clés, ménage, linge et petite maintenance. Vous gardez le contrôle et encaissez vos revenus."),
     ("Dans quels départements intervenez-vous ?",
-     "Nous intervenons dans le Val-d’Oise (95), l’Oise (60), les Hauts-de-Seine (92) et la Seine-Saint-Denis (93). Pour un bien situé ailleurs en Île-de-France, contactez-nous : nous étudions chaque demande."),
+     "Dans toute l’Île-de-France : Paris (75), Seine-et-Marne (77), Yvelines (78), Essonne (91), Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94) et Val-d’Oise (95), ainsi que dans l’Oise (60). Notre équipe est répartie sur tout le territoire, au plus près de votre logement."),
     ("Combien coûte la conciergerie ?",
      "La Formule Parfaite démarre à 10 % des revenus locatifs et la Formule Prémium à 15 %. La Formule Sur-Mesure est établie sur devis. La demande de devis est gratuite et sans engagement."),
     ("Quelle différence entre la Formule Parfaite et la Formule Prémium ?",
@@ -103,130 +103,103 @@ FAQ = [
     ("Comment suis-je informé de mes revenus ?",
      "Vous recevez un récapitulatif mensuel clair de vos revenus, avec le suivi des dépenses (ménage, réparations). La Formule Prémium inclut en plus un compte-rendu mensuel des performances."),
     ("Faut-il déclarer son logement avant de le louer en courte durée ?",
-     "Les règles dépendent de la commune et du type de logement (résidence principale ou secondaire) : déclaration en mairie, numéro d’enregistrement à afficher sur les annonces, durée maximale de location… Avant la mise en ligne, nous vérifions avec vous ce qui s’applique à votre bien."),
+     "Les règles dépendent de la commune et du type de logement (résidence principale ou secondaire) : déclaration en mairie, numéro d’enregistrement à afficher sur les annonces, durée maximale de location… À Paris par exemple, une résidence principale ne peut pas être louée plus de 90 jours par an. Avant la mise en ligne, nous vérifions avec vous ce qui s’applique à votre bien."),
     ("Comment démarrer avec HôteParfait ?",
      "Demandez votre devis gratuit sur hoteparfait.com ou appelez le 06 66 93 68 60. Nous échangeons sur votre bien et estimons son potentiel, puis nous le mettons en valeur (photos, annonce, prix) et prenons en charge la gestion complète. Réponse sous 24 h."),
 ]
 
-CITIES = [
+DEPTS = [
     {
-        "slug": "eaubonne", "name": "Eaubonne", "dept": "Val-d’Oise (95)", "cp": "95600",
-        "title": "Conciergerie Airbnb à Eaubonne (95) | HôteParfait",
-        "desc": "Conciergerie Airbnb et Booking à Eaubonne : ménage, accueil des voyageurs, annonce et revenus gérés par une équipe basée sur place. Devis gratuit.",
-        "lead": "Eaubonne, c’est chez nous : HôteParfait est installé rue de Soisy. Votre logement est géré par une équipe à quelques minutes, pour des interventions rapides et un suivi de près.",
-        "facts": [("Notre base", "27 rue de Soisy, à Eaubonne"), ("En train", "Gare d’Ermont-Eaubonne : RER C, lignes H et J"), ("Vers Paris", "Gare du Nord et Saint-Lazare en direct")],
-        "why_title": "Louer en courte durée à Eaubonne",
-        "why": [
-            "Eaubonne attire les voyageurs qui veulent Paris sans en payer le prix : la gare d’Ermont-Eaubonne relie directement la Gare du Nord et Saint-Lazare, et le RER C file vers l’ouest parisien.",
-            "Autour, le lac d’Enghien et la forêt de Montmorency offrent un cadre plus calme que la capitale. C’est un argument fort pour les familles et les séjours de plusieurs nuits.",
-            "Pour vous, propriétaire, notre présence sur place change tout : un oubli de clé, une panne ou un ménage à avancer se règlent en quelques minutes, pas en quelques heures.",
+        "num": "75", "id": "paris", "name": "Paris", "tagline": "La destination la plus demandée au monde, avec des règles strictes.",
+        "cities": ["Tous les arrondissements"],
+        "text": [
+            "Paris attire des voyageurs toute l’année : tourisme, salons, congrès, voyages d’affaires. Un logement bien présenté et bien géré s’y loue vite, à condition de respecter un cadre réglementaire parmi les plus stricts de France.",
+            "Nous gérons votre location en tenant le compte des nuits louées, en affichant votre numéro d’enregistrement sur chaque annonce et en préparant des arrivées simples dans des immeubles parfois exigeants (copropriété, voisinage).",
         ],
-        "guests": ["Familles en visite chez des proches", "Professionnels en mission dans le Val-d’Oise", "Visiteurs de Paris qui cherchent plus d’espace", "Séjours longs entre deux logements"],
-        "focus": [
-            ("Réactivité maximale", "Basés à Eaubonne, nous intervenons très vite en cas d’imprévu : arrivée tardive, clé, petite panne."),
-            ("Annonce qui vend la gare", "Nous mettons en avant ce que cherchent les voyageurs : accès direct à Paris, calme, stationnement."),
-            ("Suivi de proximité", "Passages réguliers dans le logement, ménage contrôlé, linge entretenu entre chaque séjour."),
+        "alert": ("Bon à savoir à Paris", "Depuis le 1er janvier 2025, une résidence principale ne peut pas être louée en meublé touristique plus de 90 jours par an, et le numéro d’enregistrement doit figurer sur chaque annonce. Une résidence secondaire nécessite une autorisation de changement d’usage avec compensation. Nous vérifions votre situation avant la mise en ligne."),
+        "zoom": [],
+    },
+    {
+        "num": "77", "id": "seine-et-marne", "name": "Seine-et-Marne", "tagline": "Disneyland Paris, Fontainebleau, Provins : des familles et des touristes toute l’année.",
+        "cities": ["Marne-la-Vallée", "Chessy", "Serris", "Fontainebleau", "Meaux", "Provins", "Melun"],
+        "text": [
+            "Autour de Disneyland Paris, les familles cherchent des logements spacieux pour quelques nuits, souvent avec plusieurs enfants : un appartement bien équipé y fait la différence face aux hôtels.",
+            "Plus au sud, le château et la forêt de Fontainebleau attirent promeneurs, grimpeurs et amateurs de patrimoine, tandis que la cité médiévale de Provins séduit les visiteurs le temps d’un week-end.",
         ],
-        "faq": [
-            ("Où est basée HôteParfait ?", "Au 27 rue de Soisy, à Eaubonne (95600). C’est le cœur de notre zone d’intervention, avec les communes voisines du Val-d’Oise."),
-            ("Gérez-vous aussi les communes autour d’Eaubonne ?", "Oui : nous intervenons dans les communes voisines comme Ermont, Enghien-les-Bains, Montmorency, Saint-Gratien ou Soisy-sous-Montmorency. Demandez un devis pour vérifier votre adresse."),
-            ("Mon logement est petit, est-ce intéressant ?", "Les studios et petits appartements bien situés près d’une gare se louent bien en courte durée. Nous estimons le potentiel de votre bien lors du premier échange, gratuitement."),
+        "zoom": [],
+    },
+    {
+        "num": "78", "id": "yvelines", "name": "Yvelines", "tagline": "Versailles et l’ouest parisien, entre patrimoine et pôles d’entreprises.",
+        "cities": ["Versailles", "Saint-Germain-en-Laye", "Rambouillet", "Saint-Quentin-en-Yvelines", "Vélizy-Villacoublay", "Poissy"],
+        "text": [
+            "Le château de Versailles fait venir des visiteurs du monde entier, qui apprécient de dormir sur place pour profiter du domaine dès l’ouverture.",
+            "Les pôles d’entreprises de Saint-Quentin-en-Yvelines et de Vélizy génèrent une demande régulière de séjours professionnels en semaine, qui complète bien la clientèle touristique du week-end.",
+        ],
+        "zoom": [],
+    },
+    {
+        "num": "91", "id": "essonne", "name": "Essonne", "tagline": "Le plateau de Saclay, Massy et la proximité d’Orly.",
+        "cities": ["Massy", "Palaiseau", "Saclay", "Évry-Courcouronnes", "Corbeil-Essonnes", "Étampes"],
+        "text": [
+            "Avec l’Université Paris-Saclay, ses grandes écoles et ses centres de recherche, l’Essonne accueille chercheurs, étudiants et intervenants pour des séjours de quelques jours à quelques semaines.",
+            "La gare TGV de Massy et la proximité de l’aéroport d’Orly en font aussi une étape pratique pour les voyageurs de passage.",
+        ],
+        "zoom": [],
+    },
+    {
+        "num": "92", "id": "hauts-de-seine", "name": "Hauts-de-Seine", "tagline": "La Défense, Boulogne, Neuilly : une clientèle d’affaires exigeante.",
+        "cities": ["Boulogne-Billancourt", "Neuilly-sur-Seine", "Nanterre", "Courbevoie", "Puteaux", "Issy-les-Moulineaux", "Levallois-Perret"],
+        "text": [
+            "Le quartier d’affaires de La Défense attire chaque semaine des professionnels en déplacement qui recherchent un logement confortable, calme et bien équipé pour travailler.",
+            "Les soirs de concert à la Paris La Défense Arena et la proximité immédiate de Paris complètent la demande, avec une clientèle qui attend un niveau de service élevé.",
+        ],
+        "zoom": [],
+    },
+    {
+        "num": "93", "id": "seine-saint-denis", "name": "Seine-Saint-Denis", "tagline": "Stade de France, Basilique et Paris à quelques minutes.",
+        "cities": ["Saint-Denis", "Montreuil", "Aubervilliers", "Pantin", "Noisy-le-Grand", "Tremblay-en-France"],
+        "text": [
+            "Aux portes de Paris, la Seine-Saint-Denis accueille les grands événements du Stade de France et des voyageurs qui choisissent d’y dormir pour visiter la capitale à meilleur prix.",
+        ],
+        "zoom": [
+            {"name": "Saint-Denis", "tags": ["Stade de France", "Basilique", "RER B et D · métro 13"],
+             "text": "Les soirs de match et de concert, des dizaines de milliers de spectateurs cherchent à dormir près du stade. La Basilique, premier grand chef-d’œuvre gothique et nécropole des rois de France, attire des visiteurs toute l’année, et la Gare du Nord est à quelques minutes en RER D ou en Transilien H. Nous ajustons vos prix aux événements et préparons des arrivées tardives sans stress."},
         ],
     },
     {
-        "slug": "enghien-les-bains", "name": "Enghien-les-Bains", "dept": "Val-d’Oise (95)", "cp": "95880",
-        "title": "Conciergerie Airbnb à Enghien-les-Bains (95) | HôteParfait",
-        "desc": "Conciergerie Airbnb à Enghien-les-Bains : gestion complète de votre location près du lac, des thermes et du casino. Ménage, accueil, revenus. Devis gratuit.",
-        "lead": "Lac, thermes, casino, festivals : Enghien-les-Bains reçoit des visiteurs toute l’année. Nous gérons votre location pour qu’elle profite de cette demande, sans que vous ayez à vous en occuper.",
-        "facts": [("Atout n°1", "Seule station thermale d’Île-de-France"), ("Vers Paris", "Gare du Nord à environ 15 minutes"), ("Événements", "Enghien Jazz Festival, Bains Numériques")],
-        "why_title": "Pourquoi Enghien-les-Bains se loue bien",
-        "why": [
-            "Construite autour de son lac de plus de 40 hectares, Enghien-les-Bains est la seule station thermale d’Île-de-France. Les thermes, le Casino Barrière et son théâtre font venir des visiteurs en semaine comme le week-end.",
-            "Le calendrier culturel crée des pics de demande : l’Enghien Jazz Festival au début de l’été, les Bains Numériques en juin, sans compter les spectacles du théâtre du casino.",
-            "Avec la Gare du Nord à un quart d’heure environ et l’aéroport de Roissy accessible, c’est aussi une base pratique pour des voyageurs qui visitent Paris mais préfèrent dormir au calme, au bord de l’eau.",
+        "num": "94", "id": "val-de-marne", "name": "Val-de-Marne", "tagline": "Orly, Vincennes, Créteil : escales, affaires et visites.",
+        "cities": ["Vincennes", "Saint-Maur-des-Fossés", "Créteil", "Ivry-sur-Seine", "Vitry-sur-Seine", "Orly"],
+        "text": [
+            "L’aéroport d’Orly amène une clientèle d’escale qui cherche un logement simple et proche pour une ou deux nuits, avec une arrivée facile à toute heure.",
+            "Le château et le bois de Vincennes, les bords de Marne et la proximité de Paris attirent aussi les familles et les touristes pour des séjours plus longs.",
         ],
-        "guests": ["Curistes et clients des thermes", "Visiteurs du casino et du théâtre", "Festivaliers (jazz, arts numériques)", "Voyageurs d’affaires et séminaires"],
-        "focus": [
-            ("Prix ajustés aux événements", "Nous adaptons vos tarifs aux périodes de festival, aux week-ends et à la saison pour ne pas louer trop bas."),
-            ("Mise en valeur du cadre", "Photos et annonce qui mettent en avant le lac, la proximité des thermes et des villas Belle Époque."),
-            ("Équipe à côté", "Notre base d’Eaubonne est voisine : interventions rapides, ménage soigné entre deux séjours."),
+        "zoom": [],
+    },
+    {
+        "num": "95", "id": "val-d-oise", "name": "Val-d’Oise", "tagline": "Enghien, Cergy, Roissy : une demande variée et régulière.",
+        "cities": ["Enghien-les-Bains", "Cergy", "Pontoise", "Eaubonne", "Ermont", "Montmorency", "Argenteuil", "Auvers-sur-Oise"],
+        "text": [
+            "Entre l’aéroport Roissy-Charles-de-Gaulle, les pôles universitaires de Cergy et les sites de loisirs, le Val-d’Oise réunit des voyageurs d’affaires, des familles et des touristes, souvent à des moments différents de l’année.",
         ],
-        "faq": [
-            ("Les curistes louent-ils en courte durée ?", "Les cures et soins aux thermes amènent des séjours de plusieurs nuits. Un logement bien équipé, calme et proche du lac répond bien à cette demande."),
-            ("Quelle période est la plus demandée ?", "Les beaux jours et les grands événements (festival de jazz, Bains Numériques) concentrent la demande, mais les thermes et le casino font venir des visiteurs toute l’année."),
-            ("Êtes-vous loin d’Enghien-les-Bains ?", "Non : nous sommes basés à Eaubonne, commune voisine. Nous pouvons intervenir rapidement en cas de besoin."),
+        "zoom": [
+            {"name": "Enghien-les-Bains", "tags": ["Seule station thermale d’Île-de-France", "Lac et casino", "Gare du Nord ≈ 15 min"],
+             "text": "Construite autour de son lac de plus de 40 hectares, Enghien-les-Bains reçoit curistes, visiteurs du Casino Barrière et festivaliers (Enghien Jazz Festival au début de l’été, Bains Numériques en juin). Nous adaptons vos prix aux événements et mettons en valeur le cadre au bord de l’eau."},
+            {"name": "Cergy-Pontoise", "tags": ["RER A · Paris ≈ 35 min", "ESSEC et CY Cergy Paris Université", "Île de loisirs"],
+             "text": "Cergy vit au rythme des rentrées, concours, jurys et remises de diplômes : autant de moments où parents, intervenants et candidats cherchent un logement. L’été, l’île de loisirs de 250 hectares attire les familles. Nous anticipons le calendrier universitaire pour ajuster vos prix et vos disponibilités."},
         ],
     },
     {
-        "slug": "cergy", "name": "Cergy", "dept": "Val-d’Oise (95)", "cp": "95000",
-        "title": "Conciergerie Airbnb à Cergy-Pontoise (95) | HôteParfait",
-        "desc": "Conciergerie Airbnb à Cergy et Cergy-Pontoise : gestion de votre location courte durée près de l’ESSEC, de l’université et du RER A. Devis gratuit.",
-        "lead": "Préfecture du Val-d’Oise, ville étudiante et pôle d’affaires, Cergy accueille chaque année étudiants, familles et professionnels de passage. Nous gérons votre logement pour capter cette demande.",
-        "facts": [("En RER", "RER A, gare de Cergy-Préfecture"), ("Vers Paris", "Environ 35 minutes du centre"), ("Pôles", "ESSEC, CY Cergy Paris Université, île de loisirs")],
-        "why_title": "Cergy, une demande qui ne s’arrête pas",
-        "why": [
-            "Avec le campus de l’ESSEC et CY Cergy Paris Université, Cergy vit au rythme des rentrées, des concours, des jurys et des remises de diplômes. Autant de moments où parents, intervenants et candidats cherchent un logement pour quelques nuits.",
-            "Le RER A dessert Cergy-Préfecture et relie le centre de Paris en environ 35 minutes, avec La Défense sur le trajet : un atout pour les professionnels en déplacement.",
-            "L’été, l’île de loisirs de Cergy-Pontoise et ses 250 hectares attirent les familles. Votre logement peut ainsi tourner toute l’année, avec des profils de voyageurs différents selon la saison.",
+        "num": "60", "id": "oise", "name": "Oise", "tagline": "Chantilly, Parc Astérix, Senlis, Compiègne : l’escapade préférée des Parisiens.",
+        "cities": ["Chantilly", "Senlis", "Compiègne", "Plailly", "Beauvais", "Creil"],
+        "text": [
+            "À moins d’une heure de Paris, le sud de l’Oise attire les familles du Parc Astérix, les amateurs de patrimoine (Senlis, château de Compiègne) et les voyageurs qui passent par l’aéroport de Beauvais.",
         ],
-        "guests": ["Parents et étudiants (rentrées, concours, diplômes)", "Intervenants et professionnels en mission", "Familles en vacances (île de loisirs)", "Voyageurs vers La Défense ou Paris"],
-        "focus": [
-            ("Calendrier universitaire", "Nous anticipons les temps forts (rentrées, concours, diplômes) pour ajuster vos prix et vos disponibilités."),
-            ("Séjours de plusieurs nuits", "Logement pensé pour travailler et se reposer : wifi, espace bureau, linge et ménage soignés."),
-            ("Arrivée simple", "Accueil autonome ou en personne, avec des instructions claires depuis la gare RER."),
-        ],
-        "faq": [
-            ("Gérez-vous les logements de toute l’agglomération ?", "Nous intervenons à Cergy et dans les communes de Cergy-Pontoise. Indiquez votre adresse dans la demande de devis pour que nous confirmions."),
-            ("Un logement étudiant peut-il passer en courte durée ?", "Cela dépend de votre bail et des règles de votre commune. Nous faisons le point avec vous avant toute mise en location courte durée."),
-            ("Quels voyageurs viennent à Cergy ?", "Surtout des familles et étudiants autour du calendrier universitaire, des professionnels en mission et, l’été, des familles qui profitent de l’île de loisirs."),
-        ],
-    },
-    {
-        "slug": "saint-denis", "name": "Saint-Denis", "dept": "Seine-Saint-Denis (93)", "cp": "93200",
-        "title": "Conciergerie Airbnb à Saint-Denis (93) | HôteParfait",
-        "desc": "Conciergerie Airbnb à Saint-Denis : gestion de votre location près du Stade de France et de la Basilique. Accueil, ménage, prix et revenus. Devis gratuit.",
-        "lead": "Stade de France, Basilique, Paris à quelques minutes : Saint-Denis concentre une forte demande de voyageurs. Nous gérons votre location pour en profiter, sans les contraintes.",
-        "facts": [("Lieux phares", "Stade de France, Basilique-cathédrale"), ("Vers Paris", "Gare du Nord en quelques minutes"), ("En transport", "RER B et D, Transilien H, métro 13")],
-        "why_title": "Saint-Denis, au cœur des grands événements",
-        "why": [
-            "Les soirs de match et de concert au Stade de France, des dizaines de milliers de spectateurs cherchent à dormir près du stade. Ce sont les nuits où une location bien gérée se remplit le plus vite.",
-            "La Basilique-cathédrale de Saint-Denis, premier grand chef-d’œuvre de l’art gothique et nécropole des rois de France, attire des visiteurs toute l’année.",
-            "Et surtout, Paris est à quelques minutes : la Gare du Nord est accessible en RER D ou en Transilien H. Beaucoup de touristes choisissent Saint-Denis pour visiter la capitale à un meilleur prix.",
-        ],
-        "guests": ["Spectateurs de matchs et de concerts", "Touristes qui visitent Paris", "Visiteurs de la Basilique", "Professionnels du quartier d’affaires de la Plaine"],
-        "focus": [
-            ("Prix calés sur les événements", "Nous suivons le calendrier du Stade de France pour ajuster vos tarifs les soirs de grande affluence."),
-            ("Arrivées tardives maîtrisées", "Après un concert, les voyageurs arrivent tard : accueil autonome et instructions claires pour une arrivée sans stress."),
-            ("Règles locales vérifiées", "Avant la mise en ligne, nous vérifions avec vous les démarches qui s’appliquent à votre logement dans la commune."),
-        ],
-        "faq": [
-            ("Les soirs de concert sont-ils vraiment rentables ?", "Ce sont les dates les plus demandées. Nous ajustons vos prix en conséquence et préparons le logement pour des arrivées tardives."),
-            ("Faut-il un numéro d’enregistrement à Saint-Denis ?", "Les règles de location courte durée dépendent de la commune et de votre situation. Nous vérifions avec vous les démarches à faire avant de publier l’annonce."),
-            ("Les voyageurs viennent-ils seulement pour le stade ?", "Non : beaucoup visitent Paris et choisissent Saint-Denis pour sa proximité avec la Gare du Nord, ou viennent pour la Basilique et le quartier d’affaires."),
-        ],
-    },
-    {
-        "slug": "chantilly", "name": "Chantilly", "dept": "Oise (60)", "cp": "60500",
-        "title": "Conciergerie Airbnb à Chantilly (60) | HôteParfait",
-        "desc": "Conciergerie Airbnb à Chantilly : gestion de votre location près du château, des Grandes Écuries et de l’hippodrome. Ménage, accueil, revenus. Devis gratuit.",
-        "lead": "Château, Grandes Écuries, hippodrome, forêt : Chantilly est l’une des escapades favorites des Parisiens et des touristes étrangers. Nous gérons votre location pour en faire une adresse recherchée.",
-        "facts": [("Incontournable", "Domaine de Chantilly et musée Condé"), ("Vers Paris", "Environ 25 minutes en TER depuis la Gare du Nord"), ("Gare", "Chantilly-Gouvieux (TER et RER D)")],
-        "why_title": "Chantilly, une destination à part",
-        "why": [
-            "Le Domaine de Chantilly réunit le château et son musée Condé, le parc dessiné par Le Nôtre et les Grandes Écuries, bâties au XVIIIe siècle pour accueillir 240 chevaux. Il attire des visiteurs du monde entier.",
-            "Le cheval fait partie de l’identité de la ville : l’hippodrome, inauguré en 1834, accueille de nombreuses journées de courses. Autour, la forêt de Chantilly offre plus de 6 000 hectares de balades.",
-            "À environ 25 minutes de la Gare du Nord en TER, Chantilly se prête aussi bien aux week-ends qu’aux séjours plus longs, pour des voyageurs qui cherchent du charme à deux pas de Paris.",
-        ],
-        "guests": ["Touristes du domaine et du musée Condé", "Passionnés de courses hippiques", "Couples et familles en week-end", "Randonneurs et cyclistes de la forêt"],
-        "focus": [
-            ("Annonce haut de gamme", "Photos et textes à la hauteur de la destination, pour une clientèle exigeante."),
-            ("Week-ends optimisés", "Tarifs ajustés aux week-ends, aux journées de courses et à la saison touristique."),
-            ("Accueil soigné", "Accueil personnalisé possible, conseils de visite, attentions de bienvenue en option."),
-        ],
-        "faq": [
-            ("Intervenez-vous dans l’Oise ?", "Oui, l’Oise (60) fait partie de notre zone, avec Chantilly et ses environs. Indiquez l’adresse de votre bien dans la demande de devis."),
-            ("Quels voyageurs viennent à Chantilly ?", "Des touristes français et étrangers venus pour le domaine, des passionnés de courses, des couples en week-end et des amoureux de nature."),
-            ("Le domaine ferme-t-il une partie de l’année ?", "Le Domaine de Chantilly prévoit une fermeture annuelle en début d’année. Nous en tenons compte pour adapter vos prix et votre calendrier."),
+        "zoom": [
+            {"name": "Chantilly", "tags": ["Domaine et musée Condé", "Grandes Écuries · hippodrome", "Gare du Nord ≈ 25 min en TER"],
+             "text": "Le Domaine de Chantilly réunit le château, le musée Condé, le parc de Le Nôtre et les Grandes Écuries du XVIIIe siècle. L’hippodrome, inauguré en 1834, accueille de nombreuses journées de courses, et la forêt offre plus de 6 000 hectares de balades. Une clientèle exigeante, à qui nous réservons une annonce et un accueil haut de gamme."},
         ],
     },
 ]
+
+AREA = ["Paris (75)", "Seine-et-Marne (77)", "Yvelines (78)", "Essonne (91)", "Hauts-de-Seine (92)", "Seine-Saint-Denis (93)",
+        "Val-de-Marne (94)", "Val-d’Oise (95)", "Oise (60)"]

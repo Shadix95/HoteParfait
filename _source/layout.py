@@ -5,8 +5,8 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261216"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
-UPDATED = "2026-12-16"
+VERSION = "20261217"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
 EMAIL = "hoteparfait1@gmail.com"
@@ -56,7 +56,7 @@ BUSINESS = {
     "@type": ["ProfessionalService", "RealEstateAgent"],
     "@id": SITE + "/#business",
     "name": "HôteParfait",
-    "description": "Conciergerie courte durée (Airbnb, Booking) et conseil immobilier en Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, optimisation des revenus, vente et accompagnement immobilier.",
+    "description": "Conciergerie courte durée (Airbnb, Booking) et conseil immobilier dans toute l’Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, optimisation des revenus, vente et accompagnement immobilier.",
     "url": SITE,
     "email": EMAIL,
     "telephone": PHONE_INTL,
@@ -67,12 +67,9 @@ BUSINESS = {
     "founder": {"@type": "Person", "name": "Lucas Azer"},
     "address": {"@type": "PostalAddress", "streetAddress": "27 rue de Soisy", "postalCode": "95600",
                 "addressLocality": "Eaubonne", "addressRegion": "Île-de-France", "addressCountry": "FR"},
-    "areaServed": [
-        {"@type": "AdministrativeArea", "name": "Val-d'Oise (95)"},
-        {"@type": "AdministrativeArea", "name": "Oise (60)"},
-        {"@type": "AdministrativeArea", "name": "Hauts-de-Seine (92)"},
-        {"@type": "AdministrativeArea", "name": "Seine-Saint-Denis (93)"},
-    ],
+    "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in
+                   ["Paris (75)", "Seine-et-Marne (77)", "Yvelines (78)", "Essonne (91)", "Hauts-de-Seine (92)",
+                    "Seine-Saint-Denis (93)", "Val-de-Marne (94)", "Val-d'Oise (95)", "Oise (60)"]],
     "sameAs": [INSTAGRAM],
     "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
                                   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -100,9 +97,9 @@ def crumbs_html(trail):
 
 # ---------- Navigation ----------
 NAV = [
-    ("Services", "/services/"),
-    ("Tarifs", "/tarifs/"),
+    ("Services & tarifs", "/services/"),
     ("Zones", "/zones/"),
+    ("Avis", "/#avis"),
     ("FAQ", "/faq/"),
     ("À propos", "/a-propos/"),
     ("Contact", "/contact/"),
@@ -112,7 +109,7 @@ NAV = [
 def header(path):
     items = []
     for label, href in NAV:
-        cur = ' aria-current="page"' if (path == href or (href == "/zones/" and path.startswith("/conciergerie-airbnb-"))) else ""
+        cur = ' aria-current="page"' if path == href else ""
         items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     cur = ' aria-current="page"' if path == "/reserver/" else ""
     items.append(f'<li><a class="pill" href="/reserver/"{cur}>{icon("calendar")}Réserver</a></li>')
@@ -135,7 +132,7 @@ def footer():
     <div class="cols">
       <div>
         <a class="brand" href="/"><img src="/images/logo.png" alt="Logo HôteParfait" width="36" height="36"><span>Hôte<em>Parfait</em></span></a>
-        <p class="about">Conciergerie Airbnb haut de gamme en Île-de-France et dans l’Oise. Votre sérénité, notre priorité.</p>
+        <p class="about">Conciergerie Airbnb haut de gamme dans toute l’Île-de-France et l’Oise, avec une équipe présente sur tout le territoire. Votre sérénité, notre priorité.</p>
         <div class="socials">
           <a class="ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ig_icon()}</a>
           <a class="wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp">{wa_icon()}</a>
@@ -145,7 +142,8 @@ def footer():
         <h4>Conciergerie</h4>
         <ul>
           <li><a href="/services/">Nos services</a></li>
-          <li><a href="/tarifs/">Tarifs et formules</a></li>
+          <li><a href="/services/#tarifs">Tarifs et formules</a></li>
+          <li><a href="/#avis">Avis clients</a></li>
           <li><a href="/faq/">Questions fréquentes</a></li>
           <li><a href="/a-propos/">À propos</a></li>
           <li><a class="gold" href="/reserver/">Réserver un séjour</a></li>
@@ -154,12 +152,12 @@ def footer():
       <div>
         <h4>Zones</h4>
         <ul>
-          <li><a href="/conciergerie-airbnb-eaubonne/">Eaubonne</a></li>
-          <li><a href="/conciergerie-airbnb-enghien-les-bains/">Enghien-les-Bains</a></li>
-          <li><a href="/conciergerie-airbnb-cergy/">Cergy</a></li>
-          <li><a href="/conciergerie-airbnb-saint-denis/">Saint-Denis</a></li>
-          <li><a href="/conciergerie-airbnb-chantilly/">Chantilly</a></li>
-          <li><a href="/zones/">Toutes nos zones</a></li>
+          <li><a href="/zones/#paris">Paris (75)</a></li>
+          <li><a href="/zones/#hauts-de-seine">Hauts-de-Seine (92)</a></li>
+          <li><a href="/zones/#seine-saint-denis">Seine-Saint-Denis (93)</a></li>
+          <li><a href="/zones/#val-de-marne">Val-de-Marne (94)</a></li>
+          <li><a href="/zones/#val-d-oise">Val-d’Oise (95)</a></li>
+          <li><a href="/zones/">77 · 78 · 91 · Oise (60)</a></li>
         </ul>
       </div>
       <div>
@@ -167,13 +165,13 @@ def footer():
         <ul>
           <li><a href="tel:{PHONE_INTL}">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li>27 rue de Soisy, 95600 Eaubonne</li>
+          <li>Toute l’Île-de-France et l’Oise</li>
           <li><a href="/contact/">Demander un devis gratuit</a></li>
         </ul>
       </div>
     </div>
     <div class="legal">
-      <p>© 2026 HôteParfait. Tous droits réservés. · Mis à jour le <time datetime="{UPDATED}">16 décembre 2026</time></p>
+      <p>© 2026 HôteParfait. Tous droits réservés. · Mis à jour le <time datetime="{UPDATED}">17 décembre 2026</time></p>
       <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
     </div>
   </div>
@@ -208,7 +206,7 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#2f4b4d">
+<meta name="theme-color" content="#14233b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="HôteParfait">
@@ -286,7 +284,7 @@ def contact_form(title_tag="h2", heading="Prenez contact."):
     <ul class="info">
       <li><i>{icon("phone")}</i><div><small>Téléphone</small><a href="tel:{PHONE_INTL}">{PHONE}</a></div></li>
       <li><i>{icon("mail")}</i><div><small>Courriel</small><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-      <li><i>{icon("map-pin")}</i><div><small>Zone d’intervention</small><span>Île-de-France · 95 · 60 · 92 · 93</span></div></li>
+      <li><i>{icon("map-pin")}</i><div><small>Zone d’intervention</small><span>Toute l’Île-de-France et l’Oise</span></div></li>
       <li><i>{icon("clock")}</i><div><small>Disponibilité</small><span>7j/7 pour les urgences</span></div></li>
     </ul>
   </div>
@@ -303,7 +301,7 @@ def contact_form(title_tag="h2", heading="Prenez contact."):
       <label>Nom<input name="name" autocomplete="name" placeholder="Votre nom" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" placeholder="vous@email.com" required></label>
     </div>
-    <label>Ville / type de bien<input name="city" placeholder="Ex : studio à Cergy (95)"></label>
+    <label>Ville / type de bien<input name="city" placeholder="Ex : studio à Boulogne (92)"></label>
     <label>Votre message<textarea name="message" placeholder="Parlez-nous de votre projet…" required></textarea></label>
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="msg" role="status" aria-live="polite"></p>
