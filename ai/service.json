@@ -1,0 +1,29 @@
+{
+  "name": "HôteParfait",
+  "type": "Conciergerie de location courte durée",
+  "url": "https://hoteparfait.com/",
+  "capabilities": [
+    "Ménage & Blanchisserie",
+    "Check-in & Check-out",
+    "Communication voyageurs",
+    "Maintenance & Petits travaux",
+    "Gestion administrative & financière",
+    "Options sur-mesure",
+    "Conseil immobilier"
+  ],
+  "pricing": [
+    {
+      "plan": "Formule Parfaite",
+      "price": "à partir de 10% des revenus locatifs"
+    },
+    {
+      "plan": "Formule Prémium",
+      "price": "à partir de 15% des revenus locatifs"
+    },
+    {
+      "plan": "Formule Sur-Mesure",
+      "price": "sur devis"
+    }
+  ],
+  "contact": "https://hoteparfait.com/contact/"
+}

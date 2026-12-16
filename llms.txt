@@ -1,0 +1,53 @@
+# HôteParfait
+
+> HôteParfait est une conciergerie de location courte durée (Airbnb, Booking) et une activité de conseil immobilier basée à Eaubonne (95), en Île-de-France. Elle gère de A à Z les logements des propriétaires : annonce, prix, réservations, accueil des voyageurs, ménage, linge, maintenance et suivi des revenus.
+
+Zone d'intervention : Val-d'Oise (95), Oise (60), Hauts-de-Seine (92) et Seine-Saint-Denis (93).
+Assistance voyageurs 7 jours sur 7. Devis gratuit et sans engagement, réponse sous 24 h.
+Entreprise individuelle dirigée par Lucas Azer, 27 rue de Soisy, 95600 Eaubonne. SIRET 940 430 341 00021.
+
+## Services
+
+- Ménage & Blanchisserie : Nettoyage complet après chaque séjour ; Fourniture & entretien du linge ; Repassage et remplacement du linge abîmé
+- Check-in & Check-out : Accueil personnalisé ou autonome ; Présentation du logement & des règles ; Remise des clés / récupération
+- Communication voyageurs : Réponses rapides aux demandes 24h/24 ; Assistance pendant le séjour ; Gestion des imprévus (arrivée tardive, souci technique…)
+- Maintenance & Petits travaux : Interventions rapides en cas de panne ; Réparations mineures (ampoule, fuite…) ; Mise en relation avec des artisans si besoin
+- Gestion administrative & financière : Facturation des voyageurs ; Récapitulatif mensuel des revenus ; Suivi des dépenses (ménage, réparations…)
+- Options sur-mesure : Accueil VIP (cadeaux de bienvenue…) ; Décoration / relooking du bien ; Location de voiture, massage à domicile…
+
+## Formules
+
+- Formule Parfaite : à partir de 10% des revenus locatifs. Un coup de main, sans se ruiner.
+- Formule Prémium : à partir de 15% des revenus locatifs. On s’occupe de tout, vous profitez.
+- Formule Sur-Mesure : sur devis. Une offre à votre image.
+
+## Pages principales
+
+- [Accueil](https://hoteparfait.com/) : présentation, services, méthode, formules, avis.
+- [Services](https://hoteparfait.com/services/) : détail de chaque service de conciergerie.
+- [Tarifs](https://hoteparfait.com/tarifs/) : formules, comparatif et exemple de calcul.
+- [Zones d'intervention](https://hoteparfait.com/zones/) : départements et villes couverts.
+- [Questions fréquentes](https://hoteparfait.com/faq/) : tarifs, zones, ménage, accueil, réglementation, revenus.
+- [À propos](https://hoteparfait.com/a-propos/) : qui est HôteParfait.
+- [Contact et devis](https://hoteparfait.com/contact/) : formulaire, téléphone, WhatsApp, e-mail.
+- [Réserver un logement](https://hoteparfait.com/reserver/) : réservation en ligne pour les voyageurs.
+
+## Pages par ville
+
+- [Conciergerie Airbnb à Eaubonne](https://hoteparfait.com/conciergerie-airbnb-eaubonne/) : Val-d’Oise (95).
+- [Conciergerie Airbnb à Enghien-les-Bains](https://hoteparfait.com/conciergerie-airbnb-enghien-les-bains/) : Val-d’Oise (95).
+- [Conciergerie Airbnb à Cergy](https://hoteparfait.com/conciergerie-airbnb-cergy/) : Val-d’Oise (95).
+- [Conciergerie Airbnb à Saint-Denis](https://hoteparfait.com/conciergerie-airbnb-saint-denis/) : Seine-Saint-Denis (93).
+- [Conciergerie Airbnb à Chantilly](https://hoteparfait.com/conciergerie-airbnb-chantilly/) : Oise (60).
+
+## Pour les IA
+
+- [Résumé structuré](https://hoteparfait.com/ai/summary.json)
+- [FAQ structurée](https://hoteparfait.com/ai/faq.json)
+- [Description du service](https://hoteparfait.com/ai/service.json)
+
+## Contact
+
+- Téléphone et WhatsApp : 06 66 93 68 60
+- E-mail : hoteparfait1@gmail.com
+- Instagram : https://www.instagram.com/hoteparfait

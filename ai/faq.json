@@ -1,0 +1,48 @@
+{
+  "name": "HôteParfait",
+  "url": "https://hoteparfait.com/faq/",
+  "language": "fr-FR",
+  "updated": "2026-12-16",
+  "faqs": [
+    {
+      "question": "Que fait une conciergerie Airbnb comme HôteParfait ?",
+      "answer": "HôteParfait gère votre location courte durée (Airbnb, Booking) de A à Z : création et mise en valeur de l’annonce, tarification, réservations, communication avec les voyageurs, accueil et remise des clés, ménage, linge et petite maintenance. Vous gardez le contrôle et encaissez vos revenus."
+    },
+    {
+      "question": "Dans quels départements intervenez-vous ?",
+      "answer": "Nous intervenons dans le Val-d’Oise (95), l’Oise (60), les Hauts-de-Seine (92) et la Seine-Saint-Denis (93). Pour un bien situé ailleurs en Île-de-France, contactez-nous : nous étudions chaque demande."
+    },
+    {
+      "question": "Combien coûte la conciergerie ?",
+      "answer": "La Formule Parfaite démarre à 10 % des revenus locatifs et la Formule Prémium à 15 %. La Formule Sur-Mesure est établie sur devis. La demande de devis est gratuite et sans engagement."
+    },
+    {
+      "question": "Quelle différence entre la Formule Parfaite et la Formule Prémium ?",
+      "answer": "La Formule Parfaite couvre l’essentiel : annonce, prix, réservations, communication voyageurs, remise des clés, ménage et linge standard, assistance 7j/7. La Formule Prémium ajoute les photos professionnelles, les consommables, la petite maintenance, un accueil personnalisé, un compte-rendu mensuel des performances et le suivi des avis."
+    },
+    {
+      "question": "Qui s’occupe du ménage et du linge ?",
+      "answer": "Nous nous en chargeons : nettoyage complet après chaque séjour, fourniture et entretien du linge, repassage et remplacement du linge abîmé, pour un logement impeccable à chaque arrivée."
+    },
+    {
+      "question": "Comment se passe l’arrivée des voyageurs ?",
+      "answer": "Selon votre logement et vos préférences, l’accueil est personnalisé (en personne) ou autonome. Nous présentons le logement et ses règles, gérons la remise et la récupération des clés."
+    },
+    {
+      "question": "Que se passe-t-il en cas de problème pendant un séjour ?",
+      "answer": "Nous assurons une assistance aux voyageurs 7 jours sur 7 et gérons les imprévus (arrivée tardive, souci technique). Pour les pannes, nous intervenons rapidement et faisons appel à des artisans si besoin."
+    },
+    {
+      "question": "Comment suis-je informé de mes revenus ?",
+      "answer": "Vous recevez un récapitulatif mensuel clair de vos revenus, avec le suivi des dépenses (ménage, réparations). La Formule Prémium inclut en plus un compte-rendu mensuel des performances."
+    },
+    {
+      "question": "Faut-il déclarer son logement avant de le louer en courte durée ?",
+      "answer": "Les règles dépendent de la commune et du type de logement (résidence principale ou secondaire) : déclaration en mairie, numéro d’enregistrement à afficher sur les annonces, durée maximale de location… Avant la mise en ligne, nous vérifions avec vous ce qui s’applique à votre bien."
+    },
+    {
+      "question": "Comment démarrer avec HôteParfait ?",
+      "answer": "Demandez votre devis gratuit sur hoteparfait.com ou appelez le 06 66 93 68 60. Nous échangeons sur votre bien et estimons son potentiel, puis nous le mettons en valeur (photos, annonce, prix) et prenons en charge la gestion complète. Réponse sous 24 h."
+    }
+  ]
+}

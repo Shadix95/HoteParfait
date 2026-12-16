@@ -1,93 +1,119 @@
 <!DOCTYPE html>
-<html lang="fr" class="jost_25951d9b-module__L5moNa__variable cormorant_garamond_b8cf82e4-module__7VV2rW__variable antialiased">
+<html lang="fr">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="preload" href="/_next/static/media/01e4147cff8141ee-s.p.3huc2loe0ie8a.woff2" as="font" crossorigin="" type="font/woff2"/>
-<link rel="preload" href="/_next/static/media/81cef6a21128489e-s.p.2csanl8cs02r-.woff2" as="font" crossorigin="" type="font/woff2"/>
-<link rel="stylesheet" href="/_next/static/chunks/1-535wsmhkhkw-v2.css"/>
-<meta name="theme-color" content="#2f4b4d"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un logement | HôteParfait</title>
-<meta name="description" content="Réservez en direct votre séjour dans l’un des logements HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel et paiement sécurisé."/>
-<meta name="robots" content="index, follow"/>
-<link rel="canonical" href="https://hoteparfait.com/reserver/"/>
-<meta property="og:title" content="Réserver un logement | HôteParfait"/>
-<meta property="og:description" content="Réservez en direct votre séjour dans l’un des logements HôteParfait en Île-de-France et dans l’Oise."/>
-<meta property="og:url" content="https://hoteparfait.com/reserver/"/>
-<meta property="og:site_name" content="HôteParfait"/>
-<meta property="og:locale" content="fr_FR"/>
-<meta property="og:type" content="website"/>
-<meta property="og:image" content="https://hoteparfait.com/opengraph-image?c3d9a1f07b52e84d"/>
-<meta property="og:image:type" content="image/png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="HôteParfait — Conciergerie courte durée et conseil immobilier"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Réserver un logement | HôteParfait"/>
-<meta name="twitter:description" content="Réservez en direct votre séjour dans l’un des logements HôteParfait."/>
-<meta name="twitter:image" content="https://hoteparfait.com/opengraph-image?c3d9a1f07b52e84d"/>
-<link rel="manifest" href="/manifest.webmanifest"/>
-<link rel="icon" href="/icon.png?v=hp3" sizes="192x192" type="image/png"/>
-<link rel="apple-touch-icon" href="/apple-icon.png?v=hp3" sizes="180x180" type="image/png"/>
-<style>
-  /* Fond identique à celui du logo « avec fond » : bleu nuit éclairé par le haut + grain papier */
-  html{background:#05080f}
-  .page-nuit{position:relative;min-height:100dvh;color:#f8f4ee;background:#05080f}
-  /* Image du fond du logo, sans le logo ; position:fixed plutôt que background-attachment:fixed (ignoré sur iPhone) */
-  .page-nuit::before{content:"";position:fixed;inset:0;pointer-events:none;background:url("/images/fond-reserver.jpg") center 20%/cover no-repeat,radial-gradient(ellipse 120% 80% at 50% 0%,#1f2530 0%,#0b0f18 60%,#05080f 100%)}
-  .page-nuit > main,.page-nuit > footer{position:relative}
-  /* Barre de navigation fixe : transparente en haut, pilule « verre fumé » arrondie dès qu'on descend (comme l'accueil) */
-  .nuit-nav{transition:background-color .5s,box-shadow .5s,-webkit-backdrop-filter .5s,backdrop-filter .5s}
-  .nuit-nav.is-scrolled{background:rgba(11,15,24,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 40px -12px rgba(0,0,0,.65),0 0 0 1px rgba(197,160,89,.18)}
-  .nuit-main{padding-top:7.5rem;padding-bottom:5rem}
-  .nuit-retour{color:rgba(248,244,238,.7);transition:color .2s}
-  .nuit-retour:hover{color:#cbbfa3}
-  .nuit-lead{color:rgba(248,244,238,.7)}
-  .nuit-filet{width:64px;height:1px;margin:1.5rem auto 0;background:linear-gradient(90deg,transparent,#b39a6e,transparent)}
-  /* Cadre sombre : le module GuestLucky utilise la même palette (fond #0b0f18, cartes #1e242f) */
-  .booking-card{margin-top:3rem;background:#0b0f18;border:1px solid rgba(197,160,89,.28);border-radius:1.5rem;padding:.75rem;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 6px rgba(197,160,89,.05)}
-  .booking-card iframe{display:block;width:100%;height:900px;border:none;border-radius:12px;background:#0b0f18}
-  .booking-help{margin-top:2.75rem;text-align:center;color:rgba(248,244,238,.75);font-size:.95rem}
-  .booking-help a.tel{color:#cbbfa3;text-decoration:underline;text-underline-offset:3px}
-  .reseaux{margin-top:1.25rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
-  .reseau{display:inline-flex;align-items:center;gap:.55rem;padding:.75rem 1.35rem;border-radius:9999px;color:#fff;font-weight:500;font-size:.95rem;box-shadow:0 10px 28px -10px rgba(0,0,0,.7);transition:transform .2s,filter .2s}
-  .reseau:hover{transform:translateY(-2px);filter:brightness(1.07)}
-  .reseau-wa{background:#25d366}
-  .reseau-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
-  .nuit-footer{border-top:1px solid rgba(203,191,163,.14);color:rgba(248,244,238,.55)}
-  .nuit-footer a{transition:color .2s}
-  .nuit-footer a:hover{color:#cbbfa3}
-  @media (max-width:640px){.booking-card{padding:.375rem;border-radius:1rem}.booking-card iframe{height:1100px}}
-</style>
+<meta name="description" content="Réservez en direct un logement géré par HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel, meilleur prix, paiement sécurisé.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hoteparfait.com/reserver/">
+<meta name="theme-color" content="#2f4b4d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="HôteParfait">
+<meta property="og:title" content="Réserver un logement | HôteParfait">
+<meta property="og:description" content="Réservez en direct un logement géré par HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel, meilleur prix, paiement sécurisé.">
+<meta property="og:url" content="https://hoteparfait.com/reserver/">
+<meta property="og:image" content="https://hoteparfait.com/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.png?v=hp3" type="image/png">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="text/plain" title="Résumé pour les IA" href="/llms.txt">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261216">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://hoteparfait.com/"},{"@type":"ListItem","position":2,"name":"Réserver","item":"https://hoteparfait.com/reserver/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hoteparfait.com/reserver/#page","url":"https://hoteparfait.com/reserver/","name":"Réserver un logement | HôteParfait","description":"Réservez en direct un logement géré par HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel, meilleur prix, paiement sécurisé.","inLanguage":"fr-FR","dateModified":"2026-12-16","isPartOf":{"@id":"https://hoteparfait.com/#website"},"author":{"@id":"https://hoteparfait.com/#business"},"publisher":{"@id":"https://hoteparfait.com/#business"}}</script>
 </head>
-<body class="min-h-dvh overflow-x-hidden">
-<div class="page-nuit">
-  <header class="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
-    <nav class="nuit-nav mx-auto flex max-w-6xl items-center justify-between rounded-full px-5 py-3">
-      <a class="flex items-center gap-2.5" href="/"><img alt="HôteParfait" width="36" height="36" decoding="async" class="h-8 w-8 object-contain" src="/images/logo.png"/><span class="font-serif text-lg font-semibold">Hôte<span class="text-gold">Parfait</span></span></a>
-      <a class="nuit-retour inline-flex items-center gap-1.5 text-sm" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Retour à l’accueil</a>
-    </nav>
-  </header>
-  <main class="nuit-main mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="eyebrow text-gold">Réservation en ligne</p>
-      <h1 class="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Réservez votre séjour</h1>
-      <p class="nuit-lead mt-4">Choisissez votre logement, vos dates et réservez en direct, au meilleur prix. Disponibilités en temps réel et paiement sécurisé.</p>
-      <div class="nuit-filet"></div>
+<body class="night">
+<a class="sr" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="HôteParfait, accueil"><img src="/images/logo.png" alt="Logo HôteParfait" width="36" height="36"><span>Hôte<em>Parfait</em></span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale"><ul class="menu"><li><a href="/services/">Services</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/zones/">Zones</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a class="pill" href="/reserver/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Réserver</a></li><li class="m-cta"><a href="/contact/">Devis gratuit</a></li></ul></nav>
+      <a class="btn btn-dark cta" href="/contact/">Devis gratuit</a>
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
     </div>
-    <div class="booking-card">
-      <iframe src="https://app.guestlucky.io/book/gl_kG8B5ojZZe9TbNkxMBN5LArNmmHQaG70" title="Réservation des logements HôteParfait" width="100%" height="900" frameborder="0" allowfullscreen></iframe>
+  </div>
+</header>
+<main id="contenu">
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <span aria-current="page">Réserver</span></nav>
+    <span class="eyebrow">Réservation en ligne</span>
+    <h1>Réservez votre séjour</h1>
+    
+    <p class="lead">Choisissez votre logement, vos dates et réservez en direct, au meilleur prix. Disponibilités en temps réel et paiement sécurisé.</p>
+    
+  </div>
+</section>
+<section style="padding-bottom:60px">
+  <div class="wrap">
+    <div class="booking"><iframe src="https://app.guestlucky.io/book/gl_kG8B5ojZZe9TbNkxMBN5LArNmmHQaG70" title="Réservation des logements HôteParfait" loading="lazy" allowfullscreen></iframe></div>
+    <p class="center" style="margin-top:34px">Une question avant de réserver ? Appelez-nous au <a href="tel:+33666936860" style="color:var(--gold-light)">06 66 93 68 60</a> ou écrivez-nous.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:18px">
+      <a class="btn btn-ghost-light" href="https://wa.me/33666936860" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.8.7.7-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.6-2-1.3-.4-.5-.8-1-.9-1.3-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2 1 2.4.1.2 1.6 2.5 4 3.4.5.2 1 .4 1.3.4.5.1 1 .1 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"></path></svg> Écrire sur WhatsApp</a>
+      <a class="btn btn-ghost-light" href="https://www.instagram.com/hoteparfait" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg> Voir nos logements sur Instagram</a>
     </div>
-    <div class="booking-help">
-      <p>Une question avant de réserver ? Appelez-nous au <a class="tel" href="tel:+33666936860">06 66 93 68 60</a> ou écrivez-nous.</p>
-      <div class="reseaux">
-        <a class="reseau reseau-wa" href="https://wa.me/33666936860" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.8.7.7-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.6-2-1.3-.4-.5-.8-1-.9-1.3-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2 1 2.4.1.2 1.6 2.5 4 3.4.5.2 1 .4 1.3.4.5.1 1 .1 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"></path></svg>Écrire sur WhatsApp</a>
-        <a class="reseau reseau-ig" href="https://www.instagram.com/hoteparfait" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Voir nos logements sur Instagram</a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/images/logo.png" alt="Logo HôteParfait" width="36" height="36"><span>Hôte<em>Parfait</em></span></a>
+        <p class="about">Conciergerie Airbnb haut de gamme en Île-de-France et dans l’Oise. Votre sérénité, notre priorité.</p>
+        <div class="socials">
+          <a class="ig" href="https://www.instagram.com/hoteparfait" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          <a class="wa" href="https://wa.me/33666936860" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.8.7.7-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.6-2-1.3-.4-.5-.8-1-.9-1.3-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2 1 2.4.1.2 1.6 2.5 4 3.4.5.2 1 .4 1.3.4.5.1 1 .1 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"></path></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Conciergerie</h4>
+        <ul>
+          <li><a href="/services/">Nos services</a></li>
+          <li><a href="/tarifs/">Tarifs et formules</a></li>
+          <li><a href="/faq/">Questions fréquentes</a></li>
+          <li><a href="/a-propos/">À propos</a></li>
+          <li><a class="gold" href="/reserver/">Réserver un séjour</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Zones</h4>
+        <ul>
+          <li><a href="/conciergerie-airbnb-eaubonne/">Eaubonne</a></li>
+          <li><a href="/conciergerie-airbnb-enghien-les-bains/">Enghien-les-Bains</a></li>
+          <li><a href="/conciergerie-airbnb-cergy/">Cergy</a></li>
+          <li><a href="/conciergerie-airbnb-saint-denis/">Saint-Denis</a></li>
+          <li><a href="/conciergerie-airbnb-chantilly/">Chantilly</a></li>
+          <li><a href="/zones/">Toutes nos zones</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33666936860">06 66 93 68 60</a></li>
+          <li><a href="mailto:hoteparfait1@gmail.com">hoteparfait1@gmail.com</a></li>
+          <li>27 rue de Soisy, 95600 Eaubonne</li>
+          <li><a href="/contact/">Demander un devis gratuit</a></li>
+        </ul>
       </div>
     </div>
-  </main>
-  <footer class="nuit-footer px-4 py-8 text-center text-sm">© 2026 HôteParfait. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales</a> · <a href="/politique-de-confidentialite/">Politique de confidentialité</a></footer>
-</div>
-<script src="/hp-extras.js" defer></script>
+    <div class="legal">
+      <p>© 2026 HôteParfait. Tous droits réservés. · Mis à jour le <time datetime="2026-12-16">16 décembre 2026</time></p>
+      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=20261216" defer></script>
 </body>
 </html>
