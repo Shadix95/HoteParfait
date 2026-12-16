@@ -3,28 +3,27 @@
   "type": "Conciergerie de location courte durée",
   "url": "https://hoteparfait.com/",
   "capabilities": [
-    "Création et optimisation d'annonces Airbnb et Booking",
-    "Tarification et gestion des réservations",
-    "Communication et assistance voyageurs 7j/7",
-    "Accueil des voyageurs et remise des clés",
-    "Ménage, blanchisserie et entretien du linge",
-    "Maintenance et petits travaux",
-    "Gestion administrative et récapitulatif mensuel des revenus",
-    "Conseil immobilier et accompagnement à la vente"
+    "Ménage & Blanchisserie",
+    "Check-in & Check-out",
+    "Communication voyageurs",
+    "Maintenance & Petits travaux",
+    "Gestion administrative & financière",
+    "Options sur-mesure",
+    "Conseil immobilier"
   ],
   "pricing": [
     {
       "plan": "Formule Parfaite",
-      "price": "à partir de 10 % des revenus locatifs"
+      "price": "à partir de 10% des revenus locatifs"
     },
     {
       "plan": "Formule Prémium",
-      "price": "à partir de 15 % des revenus locatifs"
+      "price": "à partir de 15% des revenus locatifs"
     },
     {
       "plan": "Formule Sur-Mesure",
       "price": "sur devis"
     }
   ],
-  "contact": "https://hoteparfait.com/#contact"
+  "contact": "https://hoteparfait.com/contact/"
 }
