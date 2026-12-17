@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261217b"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261218"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -16,6 +16,7 @@ OG_IMAGE = SITE + "/opengraph-image"
 
 _ICONS = json.load(open(os.path.join(HERE, "icons.json"), encoding="utf-8"))
 _ICONS["calendar"] = '<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'
+_ICONS["shield-check"] = '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>'
 _ICONS["x"] = '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>'
 _ICONS["home"] = '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>'
 _ICONS["train"] = '<rect x="4" y="3" width="16" height="16" rx="2"></rect><path d="M4 11h16"></path><path d="M12 3v8"></path><path d="m8 19-2 3"></path><path d="m18 22-2-3"></path><path d="M8 15h.01"></path><path d="M16 15h.01"></path>'

@@ -24,6 +24,14 @@
     });
   }
 
+  // Module de réservation : retire le squelette de chargement une fois chargé
+  var bf = document.querySelector(".bframe iframe");
+  if (bf) {
+    var done = function () { bf.closest(".bframe").classList.add("loaded"); };
+    bf.addEventListener("load", done);
+    setTimeout(done, 8000);
+  }
+
   // Apparition des blocs au défilement
   var items = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window) {

@@ -4,6 +4,7 @@ from html import escape
 from layout import (SITE, UPDATED, PHONE, PHONE_INTL, EMAIL, INSTAGRAM, WHATSAPP, BUSINESS, page, icon, arrow, stars,
                     band, page_head, contact_form, breadcrumb, crumbs_html, wa_icon, ig_icon, picture)
 from data import SERVICES, PLANS, REVIEWS, FAQ, DEPTS, AREA
+from layout import PHONE as _P
 
 
 def checks(items):
@@ -229,16 +230,25 @@ def services(add):
 </article>''')
     step_cards = "".join(f'<article class="card rv d{i % 3}"><span class="ico">{icon(ic)}</span><h3>{t}</h3><p class="sub">{d}</p></article>'
                          for i, ((n, t, d), ic) in enumerate(zip(STEPS, ["phone", "camera", "key-round", "trending"])))
-    toc = '<nav class="toc" aria-label="Sur cette page"><a href="#services-detail">Nos services</a><a href="#methode">Notre méthode</a><a href="#zones">Nos zones</a><a href="/tarifs/">Voir les tarifs →</a></nav>'
     ZONES_HTML = zones_html()
-    body = f'''<section class="phead navy">
-  <div class="wrap">
-    {crumbs_html(trail)}
-    <span class="eyebrow">Nos services</span>
-    <h1>Tout ce qu’il faut pour louer, sans rien gérer.</h1>
-    <p class="lead">Ménage, accueil, communication, maintenance, suivi financier : nous prenons en charge chaque étape de votre location courte durée sur Airbnb et Booking, partout en Île-de-France et dans l’Oise.</p>
-    {toc}
+    svclist = "".join(f'<li><a href="#{x["slug"]}"><i>{icon(x["icon"])}</i><span>{x["name"]}</span><small>0{i + 1}</small></a></li>' for i, x in enumerate(SERVICES))
+    body = f'''<section class="xhero">
+  <div class="bgimg">{picture("connexion1", "", 1400, 934, [640, 1000, 1400], "100vw", lazy=False, priority=True)}</div>
+  <div class="wrap grid2">
+    <div>
+      {crumbs_html(trail)}
+      <span class="eyebrow rv">Nos services</span>
+      <h1 class="rv d1">Louez. <em>On s’occupe</em> du reste.</h1>
+      <span class="rule rv d2"></span>
+      <p class="lead rv d2">Ménage, accueil, voyageurs, maintenance, suivi de vos revenus : nous prenons en charge chaque étape de votre location courte durée, partout en Île-de-France et dans l’Oise.</p>
+      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/">Obtenir mon devis gratuit {arrow()}</a><a class="btn btn-ghost-light" href="/tarifs/">Voir les tarifs</a></div>
+    </div>
+    <div class="glass rv d2">
+      <span class="t">Tout est inclus dans la gestion</span>
+      <ul class="svclist">{svclist}</ul>
+    </div>
   </div>
+  <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#services-detail">Nos services en détail</a><a href="#methode">Notre méthode</a><a href="#zones">Nos zones (9 départements)</a><a href="/tarifs/">Nos tarifs</a></div></nav>
 </section>
 <section class="sec" id="services-detail" style="padding-top:80px">
   <div class="wrap">{"".join(blocks)}</div>
@@ -261,7 +271,7 @@ def services(add):
 }}
     add("/services/", page("/services/", "Services de conciergerie Airbnb en Île-de-France | HôteParfait",
                            "Ménage, accueil, communication voyageurs, maintenance, suivi des revenus : nos services de conciergerie Airbnb dans toute l’Île-de-France et l’Oise.",
-                           body, jsonld=[svc_ld, zones_ld(), breadcrumb(trail)]))
+                           body, jsonld=[svc_ld, zones_ld(), breadcrumb(trail)], body_class="xtop", preload_img=None))
 
 
 # ======================================================================
@@ -283,12 +293,11 @@ def zones_html():
   <div class="wrap">
     <div class="head rv">
       <span class="big" aria-hidden="true">{d["num"]}</span>
-      <div><span class="eyebrow">Conciergerie Airbnb · {d["num"]}</span><h2>{escape(d["name"])}</h2><p>{escape(d["tagline"])}</p></div>
+      <div><h2>{escape(d["name"])}</h2><p>{escape(d["tagline"])}</p></div>
     </div>
     <div class="split">
       <div class="prose rv" style="margin-top:0">{text}{alert}</div>
-      <div class="rv d1"><span class="eyebrow">Villes où nous intervenons</span>{cities}
-        <p style="margin-top:16px;font-size:15px">Votre commune n’est pas listée ? <a href="/contact/" style="color:inherit">Demandez-nous</a>, nous étudions chaque demande.</p></div>
+      <div class="rv d1"><span class="eyebrow">Villes où nous intervenons</span>{cities}</div>
     </div>
     {zoom}
   </div>
@@ -296,7 +305,7 @@ def zones_html():
     return f'''<section class="sec sky" id="zones">
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Nos zones</span><h2>Toute l’Île-de-France, et l’Oise.</h2>
-      <p>Notre équipe est répartie sur tout le territoire francilien : il y a toujours quelqu’un près de votre logement pour un accueil, un ménage ou un imprévu. Choisissez votre département.</p></div>
+      <p>Notre équipe est répartie sur tout le territoire francilien : il y a toujours quelqu’un près de votre logement pour un accueil, un ménage ou un imprévu. Choisissez votre département. Votre commune n’est pas citée ? <a href="/contact/" style="color:inherit">Demandez-nous</a>, nous étudions chaque demande.</p></div>
     {dept_tiles()}
   </div>
 </section>
@@ -326,16 +335,29 @@ def tarifs(add):
     tarif_faq = [FAQ[2], ("Le pourcentage est-il le même pour tous les logements ?",
                           "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
                  FAQ[3], FAQ[7]]
-    body = f'''<section class="phead sky">
-  <div class="wrap">
-    {crumbs_html(trail)}
-    <span class="eyebrow">Tarifs et formules</span>
-    <h1>Des tarifs clairs, au pourcentage.</h1>
-    <p class="lead">Pas d’abonnement fixe : notre rémunération est un pourcentage de vos revenus locatifs. Quand votre logement rapporte, nous sommes rémunérés ; nos intérêts sont alignés sur les vôtres.</p>
-    <nav class="toc" aria-label="Sur cette page"><a href="#formules">Les formules</a><a href="#comparatif">Comparatif</a><a href="#exemple">Exemple de calcul</a><a href="#questions">Questions</a></nav>
+    body = f'''<section class="xhero">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      {crumbs_html(trail)}
+      <span class="eyebrow rv">Tarifs et formules</span>
+      <h1 class="rv d1">Vous gagnez. <em>Alors nous aussi.</em></h1>
+      <span class="rule rv d2"></span>
+      <p class="lead rv d2">Pas d’abonnement, pas de frais fixes : notre rémunération est un pourcentage de vos revenus locatifs. Si votre logement ne rapporte pas, nous ne gagnons rien. Nos intérêts sont alignés sur les vôtres.</p>
+      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/">Estimer mes revenus gratuitement {arrow()}</a></div>
+    </div>
+    <div class="rv d2">
+      <div class="bignum" aria-hidden="true">10<sup>%</sup></div>
+      <p class="bigcap">À partir de · sur vos revenus locatifs</p>
+      <div class="minip">
+        <a href="#formules"><div><b>Parfaite</b><small>L’essentiel, géré de A à Z</small></div><span>dès 10 %</span></a>
+        <a class="hot" href="#formules"><div><b>Prémium</b><small>Le plus choisi · on s’occupe de tout</small></div><span>dès 15 %</span></a>
+        <a href="#formules"><div><b>Sur-Mesure</b><small>Votre propriété, vos règles</small></div><span>devis</span></a>
+      </div>
+    </div>
   </div>
+  <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#formules">Les formules</a><a href="#comparatif">Comparatif détaillé</a><a href="#exemple">Exemple de calcul</a><a href="#questions">Questions</a></div></nav>
 </section>
-<section class="sec" id="formules" style="padding-top:40px">
+<section class="sec" id="formules">
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Nos formules</span><h2>Choisissez votre formule.</h2>
       <p>Trois formules, de l’essentiel au sur-mesure. Devis gratuit et sans engagement.</p></div>
@@ -379,7 +401,7 @@ def tarifs(add):
               "offers": [{"@type": "Offer", "name": p["name"], "description": p["sub"] + (f" À partir de {p['price']} des revenus locatifs." if p["note"] else " Sur devis.")} for p in PLANS]}
     add("/tarifs/", page("/tarifs/", "Tarifs conciergerie Airbnb : formules dès 10 % | HôteParfait",
                          "Formule Parfaite dès 10 %, Prémium dès 15 % des revenus locatifs, Sur-Mesure sur devis. Comparatif et exemple de calcul. Devis gratuit.",
-                         body, jsonld=[offers, faq_ld(tarif_faq, "/tarifs/"), breadcrumb(trail)]))
+                         body, jsonld=[offers, faq_ld(tarif_faq, "/tarifs/"), breadcrumb(trail)], body_class="xtop"))
 
 # ======================================================================
 def about(add):
@@ -409,27 +431,6 @@ def about(add):
     <p>HôteParfait est né pour ça : prendre en charge tout le quotidien de votre location, pour que vous en gardiez uniquement les revenus et la tranquillité. Nous travaillons aussi bien avec des propriétaires d’un studio qu’avec des propriétaires de plusieurs logements, avec des formules adaptées à chacun.</p>
   </div>
 </section>
-<section class="sec navy">
-  <div class="wrap">
-    <div class="split" style="align-items:center">
-      <div class="rv">
-        <span class="eyebrow">Notre équipe</span>
-        <h2 style="font-size:clamp(32px,4.4vw,46px);margin-top:14px">Une équipe répartie un peu partout.</h2>
-        <p style="margin-top:18px">Notre équipe est installée dans plusieurs secteurs d’Île-de-France et dans l’Oise. Résultat : il y a toujours quelqu’un à proximité de votre logement pour accueillir un voyageur, contrôler un ménage ou régler un imprévu, sans faire traverser la région à personne.</p>
-        <p style="margin-top:12px">C’est ce qui nous permet d’être réactifs 7j/7, à Paris comme en grande couronne.</p>
-      </div>
-      <div class="rv d1">
-        <div class="team">
-          <div><b>9</b><small>départements couverts</small></div>
-          <div><b>7j/7</b><small>assistance voyageurs</small></div>
-          <div><b>24 h</b><small>pour répondre aux propriétaires</small></div>
-          <div><b>100%</b><small>bien traité comme le nôtre</small></div>
-        </div>
-        {dept_tiles()}
-      </div>
-    </div>
-  </div>
-</section>
 <section class="sec sky">
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Nos engagements</span><h2>Ce qui guide notre travail.</h2></div>
@@ -455,16 +456,29 @@ def about(add):
 # ======================================================================
 def contact(add):
     trail = [("Contact", "/contact/")]
-    body = f'''<section class="phead sky">
-  <div class="wrap">
-    {crumbs_html(trail)}
-    <span class="eyebrow">Devis gratuit</span>
-    <h1>Parlons de votre logement.</h1>
-    <p class="lead">Remplissez le formulaire ou appelez-nous : nous estimons gratuitement le potentiel de votre bien et vous répondons sous 24 h, sans engagement.</p>
-    <nav class="toc" aria-label="Sur cette page"><a href="#devis">Demander un devis</a><a href="#faq">Questions fréquentes</a></nav>
+    body = f'''<section class="xhero">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      {crumbs_html(trail)}
+      <span class="eyebrow rv">Contact · Devis gratuit</span>
+      <h1 class="rv d1">Parlons de <em>votre logement.</em></h1>
+      <span class="rule rv d2"></span>
+      <p class="lead rv d2">Un message, un appel : nous estimons gratuitement le potentiel de votre bien et vous répondons sous 24 h, sans engagement.</p>
+      <p class="rv d2" style="margin-top:22px"><span class="live">Réponse sous 24 h, 7j/7</span></p>
+      <div class="qcards rv d3">
+        <a href="#devis"><i>{icon("mail")}</i><b>Formulaire de devis</b><small>2 minutes, juste en dessous</small></a>
+        <a href="{WHATSAPP}" target="_blank" rel="noopener"><i class="wa">{wa_icon()}</i><b>WhatsApp</b><small>La réponse la plus rapide</small></a>
+        <a href="tel:{PHONE_INTL}"><i>{icon("phone")}</i><b>Appeler</b><small>{PHONE}</small></a>
+      </div>
+    </div>
+    <figure class="arch rv d2">
+      {picture("home-3678955_1280", "Salon d’un logement géré par HôteParfait", 1280, 908, [640, 960, 1280], "(max-width: 960px) 340px, 420px", lazy=False)}
+      <div class="float"><b>100%</b><small>bien traité comme le nôtre</small></div>
+    </figure>
   </div>
+  <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#devis">Demander un devis</a><a href="#faq">Questions fréquentes</a><a href="mailto:{EMAIL}">{EMAIL}</a></div></nav>
 </section>
-<section class="sec sky" style="padding-top:0">
+<section class="sec sky">
   <div class="wrap">{contact_form()}
     <div class="proof rv" aria-label="Avis de clients">{"".join(f'<figure>{stars()}<blockquote style="margin:8px 0 0">{escape(t)}</blockquote><figcaption><b>{escape(w)}</b> · {r}</figcaption></figure>' for t, w, r in REVIEWS)}</div>
   </div>
@@ -490,25 +504,50 @@ def contact(add):
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/contact/", "inLanguage": "fr-FR", "about": {"@id": SITE + "/#business"}}
     add("/contact/", page("/contact/", "Contact, devis gratuit et FAQ | HôteParfait",
                           "Demandez votre devis gratuit de conciergerie Airbnb et trouvez les réponses à vos questions : tarifs, zones, ménage, réglementation. Réponse sous 24 h.",
-                          body, jsonld=[ld, faq_ld(FAQ, "/contact/"), breadcrumb(trail)]))
+                          body, jsonld=[ld, faq_ld(FAQ, "/contact/"), breadcrumb(trail)], body_class="xtop"))
 
 
 # ======================================================================
 def reserver(add):
     trail = [("Réserver", "/reserver/")]
-    body = f'''{page_head(trail, "Réservation en ligne", "Réservez votre séjour",
-                         "Choisissez votre logement, vos dates et réservez en direct, au meilleur prix. Disponibilités en temps réel et paiement sécurisé.")}
-<section style="padding-bottom:60px">
+    url = "https://app.guestlucky.io/book/gl_kG8B5ojZZe9TbNkxMBN5LArNmmHQaG70"
+    perks = [("shield-check", "Paiement sécurisé", "Réglez en ligne en toute sécurité, confirmation immédiate."),
+             ("key-round", "Arrivée simplifiée", "Instructions claires et accueil en personne ou autonome."),
+             ("messages-square", "Une équipe joignable", "Assistance 7j/7 pendant tout votre séjour.")]
+    pk = "".join(f'<div><i>{icon(ic)}</i><p><b>{t}</b>{d}</p></div>' for ic, t, d in perks)
+    body = f'''<section class="xhero" style="background:transparent">
+  <div class="wrap" style="padding-bottom:50px">
+    {crumbs_html(trail)}
+    <span class="eyebrow rv">Réservation en direct</span>
+    <h1 class="rv d1">Votre séjour, <em>en quelques clics.</em></h1>
+    <span class="rule rv d2"></span>
+    <p class="lead rv d2">Choisissez votre logement et vos dates, puis réservez directement auprès de nous. Disponibilités en temps réel, paiement sécurisé.</p>
+    <div class="steps3 rv d3">
+      <div><b>1</b><span>Choisissez le logement et vos dates</span></div>
+      <div><b>2</b><span>Réglez en ligne, en toute sécurité</span></div>
+      <div><b>3</b><span>Recevez vos instructions d’arrivée</span></div>
+    </div>
+  </div>
+</section>
+<section style="padding-bottom:40px">
   <div class="wrap">
-    <div class="booking"><iframe src="https://app.guestlucky.io/book/gl_kG8B5ojZZe9TbNkxMBN5LArNmmHQaG70" title="Réservation des logements HôteParfait" loading="lazy" allowfullscreen></iframe></div>
-    <p class="center" style="margin-top:34px">Une question avant de réserver ? Appelez-nous au <a href="tel:{PHONE_INTL}" style="color:var(--gold-light)">{PHONE}</a> ou écrivez-nous.</p>
+    <div class="bframe rv" id="reservation">
+      <div class="bar"><b>{icon("shield-check")} Réservation sécurisée · HôteParfait</b><a href="{url}" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></div>
+      <div class="body">
+        <div class="skel" aria-hidden="true"><i style="width:40%"></i><i class="b"></i><i style="width:70%"></i><i style="width:55%"></i><i class="b"></i></div>
+        <iframe src="{url}" title="Réservation des logements HôteParfait" allow="payment" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="perks">{pk}</div>
+    <p class="center" style="margin-top:40px">Une question avant de réserver ? Appelez-nous au <a href="tel:{PHONE_INTL}" style="color:var(--gold-light)">{PHONE}</a> ou écrivez-nous.</p>
     <div class="btn-row" style="justify-content:center;margin-top:18px">
       <a class="btn btn-ghost-light" href="{WHATSAPP}" target="_blank" rel="noopener">{wa_icon()} Écrire sur WhatsApp</a>
       <a class="btn btn-ghost-light" href="{INSTAGRAM}" target="_blank" rel="noopener">{ig_icon()} Voir nos logements sur Instagram</a>
     </div>
   </div>
 </section>
+<div style="height:60px"></div>
 '''
     add("/reserver/", page("/reserver/", "Réserver un logement | HôteParfait",
-                           "Réservez en direct un logement géré par HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel, meilleur prix, paiement sécurisé.",
+                           "Réservez en direct un logement géré par HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel, paiement sécurisé.",
                            body, jsonld=[breadcrumb(trail)], body_class="night", floating=False))
