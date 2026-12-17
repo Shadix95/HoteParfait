@@ -2,7 +2,7 @@
 from html import escape
 
 from layout import (SITE, UPDATED, PHONE, PHONE_INTL, EMAIL, INSTAGRAM, WHATSAPP, BUSINESS, page, icon, arrow, stars,
-                    band, page_head, contact_form, breadcrumb, crumbs_html, wa_icon, ig_icon)
+                    band, page_head, contact_form, breadcrumb, crumbs_html, wa_icon, ig_icon, picture)
 from data import SERVICES, PLANS, REVIEWS, FAQ, DEPTS, AREA
 
 
@@ -98,7 +98,7 @@ def home(add):
       </a>
     </div>
     <div class="photo rv d2">
-      <img src="/images/home-3678955_1280.jpg" alt="Salon élégant d’un logement géré par HôteParfait" width="1280" height="853" fetchpriority="high">
+      {picture("home-3678955_1280", "Salon élégant d’un logement géré par HôteParfait", 1280, 908, [640, 960, 1280], "(max-width: 960px) 92vw, 560px", lazy=False, priority=True)}
       <div class="float f1"><b>7j/7</b><small>assistance voyageurs</small></div>
       <div class="float f2"><b>+30%</b><small>de revenus en moyenne (estimation)</small></div>
     </div>
@@ -136,7 +136,7 @@ def home(add):
       <ol class="steps">{st}</ol>
     </div>
     <figure class="quote rv d1">
-      <img src="/images/connexion1.jpg" alt="Intérieur lumineux et accueillant préparé par HôteParfait" width="1400" height="933" loading="lazy">
+      {picture("connexion1", "Intérieur lumineux et accueillant préparé par HôteParfait", 1400, 934, [640, 1000, 1400], "(max-width: 960px) 92vw, 540px")}
       <figcaption><b>« Moins de stress, plus de revenus. »</b><small>On s’occupe de tout, vous profitez.</small></figcaption>
     </figure>
   </div>
@@ -166,6 +166,17 @@ def home(add):
   </div>
 </section>
 
+<section class="sec sky" id="faq-accueil">
+  <div class="narrow">
+    <div class="sec-head rv">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Vous vous demandez…</h2>
+    </div>
+    <div class="rv">{faq_block(FAQ[:4])}</div>
+    <p class="after"><a class="more" href="/faq/">Toutes les questions fréquentes {arrow()}</a></p>
+  </div>
+</section>
+
 <section class="sec navy" id="avis">
   <div class="wrap">
     <div class="sec-head rv">
@@ -174,17 +185,7 @@ def home(add):
       <p>Propriétaires et voyageurs racontent leur expérience avec HôteParfait.</p>
     </div>
     {review_cards()}
-  </div>
-</section>
-
-<section class="sec sky">
-  <div class="narrow">
-    <div class="sec-head rv">
-      <span class="eyebrow">Questions fréquentes</span>
-      <h2>Vous vous demandez…</h2>
-    </div>
-    <div class="rv">{faq_block(FAQ[:4])}</div>
-    <p class="after"><a class="more" href="/faq/">Toutes les questions fréquentes {arrow()}</a></p>
+    <p class="after"><a class="btn btn-gold" href="/contact/">Rejoindre nos propriétaires sereins {arrow()}</a></p>
   </div>
 </section>
 
@@ -232,7 +233,7 @@ def services(add):
             ("Photographie professionnelle", 0, 1), ("Consommables (savon, papier…)", 0, 1), ("Maintenance légère & dépannage rapide", 0, 1),
             ("Accueil personnalisé (physique ou autonome)", 0, 1), ("Réassort du linge si besoin", 0, 1),
             ("Compte-rendu mensuel des performances", 0, 1), ("Suivi des avis et réponses", 0, 1)]
-    yes, no = '<td class="y">✓</td>', '<td class="n">—</td>'
+    yes, no = '<td class="y"><span aria-hidden="true">✓</span><span class="sr">Inclus</span></td>', '<td class="n"><span aria-hidden="true">—</span><span class="sr">Non inclus</span></td>'
     tr = "".join(f'<tr><td>{escape(r[0])}</td>{yes if r[1] else no}{yes if r[2] else no}{yes}</tr>' for r in rows)
     step_cards = "".join(f'<article class="card rv d{i % 3}"><span class="ico">{icon(ic)}</span><h3>{t}</h3><p class="sub">{d}</p></article>'
                          for i, ((n, t, d), ic) in enumerate(zip(STEPS, ["phone", "camera", "key-round", "trending"])))
@@ -269,7 +270,7 @@ def services(add):
 <section class="sec white" id="comparatif">
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Comparatif</span><h2>Ce qui est inclus, formule par formule.</h2></div>
-    <div class="scroll rv">
+    <div class="scroll rv" tabindex="0" role="region" aria-label="Tableau comparatif des formules (défilable)">
       <table class="cmp">
         <thead><tr><th scope="col">Service</th><th scope="col">Parfaite<small>dès 10 %</small></th><th scope="col">Prémium<small>dès 15 %</small></th><th scope="col">Sur-Mesure<small>sur devis</small></th></tr></thead>
         <tbody>{tr}<tr><td>Options à la carte (accueil VIP, décoration…)</td>{no}{no}{yes}</tr></tbody>
@@ -375,7 +376,7 @@ def about(add):
       <p class="lead">HôteParfait est une conciergerie de location courte durée et une activité de conseil immobilier, dirigée par Lucas Azer. Notre promesse tient en une phrase : votre sérénité, notre priorité.</p>
     </div>
     <figure class="quote rv">
-      <img src="/images/connexion1.jpg" alt="Logement lumineux préparé par HôteParfait" width="1400" height="933">
+      {picture("connexion1", "Logement lumineux préparé par HôteParfait", 1400, 934, [640, 1000, 1400], "(max-width: 960px) 92vw, 540px", lazy=False)}
       <figcaption><b>« Chaque bien traité comme le nôtre. »</b><small>L’équipe HôteParfait</small></figcaption>
     </figure>
   </div>
@@ -441,7 +442,9 @@ def contact(add):
   </div>
 </section>
 <section class="sec sky" style="padding-top:0">
-  <div class="wrap">{contact_form()}</div>
+  <div class="wrap">{contact_form()}
+    <div class="proof rv" aria-label="Avis de clients">{"".join(f'<figure>{stars()}<blockquote style="margin:8px 0 0">{escape(t)}</blockquote><figcaption><b>{escape(w)}</b> · {r}</figcaption></figure>' for t, w, r in REVIEWS)}</div>
+  </div>
 </section>
 <section class="sec">
   <div class="wrap">

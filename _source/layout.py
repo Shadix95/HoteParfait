@@ -41,6 +41,16 @@ def ig_icon():
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IG_INNER}</svg>'
 
 
+def picture(base, alt, width, height, widths, sizes, lazy=True, priority=False, fallback=None):
+    """Image responsive WebP (avec repli JPEG) et dimensions déclarées pour éviter les sauts de mise en page."""
+    srcset = ", ".join(f"/images/{base}-{w}.webp {w}w" for w in widths)
+    load = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    pri = ' fetchpriority="high"' if priority else ""
+    fb = fallback or f"/images/{base}.jpg"
+    return (f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">'
+            f'<img src="{fb}" alt="{escape(alt)}" width="{width}" height="{height}"{load}{pri}></picture>')
+
+
 def stars():
     s = icon("star")
     return f'<span class="stars" role="img" aria-label="5 étoiles sur 5">{s * 5}</span>'
@@ -139,7 +149,7 @@ def footer():
         </div>
       </div>
       <div>
-        <h4>Conciergerie</h4>
+        <p class="ft">Conciergerie</p>
         <ul>
           <li><a href="/services/">Nos services</a></li>
           <li><a href="/services/#tarifs">Tarifs et formules</a></li>
@@ -150,7 +160,7 @@ def footer():
         </ul>
       </div>
       <div>
-        <h4>Zones</h4>
+        <p class="ft">Zones</p>
         <ul>
           <li><a href="/zones/#paris">Paris (75)</a></li>
           <li><a href="/zones/#hauts-de-seine">Hauts-de-Seine (92)</a></li>
@@ -161,7 +171,7 @@ def footer():
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <p class="ft">Contact</p>
         <ul>
           <li><a href="tel:{PHONE_INTL}">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -179,10 +189,19 @@ def footer():
 
 
 def fabs():
-    return f'''<div class="fabs">
-  <a class="fab ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ig_icon()}<span>Suivez-nous sur Instagram</span></a>
-  <a class="fab wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp">{wa_icon()}<span>Écrivez-nous sur WhatsApp</span></a>
-</div>'''
+    return f'''<aside class="fabs" aria-label="Contact rapide">
+  <a class="fab ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{ig_icon()}<span>Suivez-nous sur Instagram</span></a>
+  <a class="fab wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp (nouvel onglet)">{wa_icon()}<span>Écrivez-nous sur WhatsApp</span></a>
+</aside>'''
+
+
+def mobile_bar():
+    """Barre d’action fixe en bas de l’écran sur mobile : un seul bouton principal + deux raccourcis."""
+    return f'''<nav class="mbar" aria-label="Actions rapides">
+  <a class="btn btn-gold" href="/contact/">Devis gratuit {arrow()}</a>
+  <a class="mico wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp (nouvel onglet)">{wa_icon()}</a>
+  <a class="mico" href="tel:{PHONE_INTL}" aria-label="Appeler le {PHONE}">{icon("phone")}</a>
+</nav>'''
 
 
 def page(path, title, description, body, jsonld=(), body_class="", floating=True, robots="index,follow", preload_img=None):
@@ -227,14 +246,15 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 {pre}<link rel="stylesheet" href="/assets/site.css?v={VERSION}">
 <script>document.documentElement.classList.add("js")</script>
 {ld}</head>
-<body{cls}>
-<a class="sr" href="#contenu">Aller au contenu</a>
+<body{cls}{" data-mbar" if (floating and path != "/contact/") else ""}>
+<a class="skip" href="#contenu">Aller au contenu</a>
 {header(path)}
-<main id="contenu">
+<main id="contenu" tabindex="-1">
 {body}
 </main>
 {footer()}
 {fabs() if floating else ""}
+{mobile_bar() if (floating and path != "/contact/") else ""}
 <script src="/assets/site.js?v={VERSION}" defer></script>
 </body>
 </html>
@@ -288,24 +308,26 @@ def contact_form(title_tag="h2", heading="Prenez contact."):
       <li><i>{icon("clock")}</i><div><small>Disponibilité</small><span>7j/7 pour les urgences</span></div></li>
     </ul>
   </div>
-  <form class="f" id="devis" novalidate>
-    <label>Formule souhaitée
-      <select name="formule">
+  <form class="f" id="devis" novalidate aria-describedby="form-hint">
+    <div class="sum" role="alert" tabindex="-1" hidden><p><b>Il manque quelques informations :</b></p><ul></ul></div>
+    <div class="fld">
+      <label for="f-formule">Formule souhaitée</label>
+      <select id="f-formule" name="formule">
         <option value="">À déterminer</option>
         <option>Formule Parfaite</option>
         <option>Formule Prémium</option>
         <option>Formule Sur-Mesure</option>
       </select>
-    </label>
-    <div class="row">
-      <label>Nom<input name="name" autocomplete="name" placeholder="Votre nom" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email" placeholder="vous@email.com" required></label>
     </div>
-    <label>Ville / type de bien<input name="city" placeholder="Ex : studio à Boulogne (92)"></label>
-    <label>Votre message<textarea name="message" placeholder="Parlez-nous de votre projet…" required></textarea></label>
+    <div class="row">
+      <div class="fld"><label for="f-name">Nom <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="fld"><label for="f-email">E-mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+    </div>
+    <div class="fld"><label for="f-city">Ville et type de bien</label><input id="f-city" name="city" autocomplete="address-level2" aria-describedby="h-city"><p class="help" id="h-city">Ex : studio à Boulogne (92), maison à Chantilly (60)</p></div>
+    <div class="fld"><label for="f-message">Votre message <span aria-hidden="true">*</span></label><textarea id="f-message" name="message" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="msg" role="status" aria-live="polite"></p>
-    <button class="btn btn-dark" type="submit">Envoyer ma demande {arrow()}</button>
-    <p class="hint">Réponse sous 24 h · Sans engagement</p>
+    <button class="btn btn-dark" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Envoyer ma demande</span> {arrow()}</button>
+    <p class="hint" id="form-hint">Champs marqués * obligatoires · Réponse sous 24 h · Sans engagement</p>
   </form>
 </div>'''

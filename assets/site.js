@@ -35,33 +35,65 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Formule présélectionnée depuis un lien (?formule=premium)
+  // Formulaire de devis : validation au fil de la saisie, résumé des erreurs, envoi Web3Forms
   var form = document.getElementById("devis");
   if (form) {
     var want = new URLSearchParams(location.search).get("formule");
     var map = { parfaite: "Formule Parfaite", premium: "Formule Prémium", "sur-mesure": "Formule Sur-Mesure" };
     if (want && map[want]) form.elements.formule.value = map[want];
 
-    var msg = form.querySelector(".msg");
-    var btn = form.querySelector("button[type=submit]");
+    var rules = {
+      name: function (v) { return v.trim().length >= 2 ? "" : "Indiquez votre nom."; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : (v.trim() ? "Cette adresse e-mail ne semble pas valide (ex. vous@email.com)." : "Indiquez votre adresse e-mail."); },
+      message: function (v) { return v.trim().length >= 5 ? "" : "Décrivez votre projet en quelques mots."; }
+    };
+    function check(name, show) {
+      var el = form.elements[name], err = document.getElementById("e-" + name);
+      var m = rules[name](el.value);
+      if (show || el.dataset.touched) {
+        el.setAttribute("aria-invalid", m ? "true" : "false");
+        err.textContent = m;
+      }
+      return m;
+    }
+    Object.keys(rules).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener("blur", function () { if (el.value) el.dataset.touched = "1"; check(n); });
+      el.addEventListener("input", function () { if (el.dataset.touched) check(n); });
+    });
+
+    var sum = form.querySelector(".sum"), msg = form.querySelector(".msg"), btn = form.querySelector("button[type=submit]");
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       if (btn.disabled) return;
-      if (!form.reportValidity()) return;
+      var errors = [];
+      Object.keys(rules).forEach(function (n) { form.elements[n].dataset.touched = "1"; var m = check(n, true); if (m) errors.push([n, m]); });
+      if (errors.length) {
+        var ul = sum.querySelector("ul"); ul.innerHTML = "";
+        errors.forEach(function (x) {
+          var li = document.createElement("li"), a = document.createElement("a");
+          a.href = "#f-" + x[0]; a.textContent = x[1];
+          a.addEventListener("click", function (ev) { ev.preventDefault(); form.elements[x[0]].focus(); });
+          li.appendChild(a); ul.appendChild(li);
+        });
+        sum.hidden = false; sum.focus();
+        return;
+      }
+      sum.hidden = true;
       var d = form.elements;
-      btn.disabled = true;
-      var label = btn.innerHTML;
-      btn.textContent = "Envoi en cours…";
+      btn.disabled = true; btn.classList.add("loading");
+      var lbl = btn.querySelector(".lbl"), old = lbl.textContent;
+      lbl.textContent = "Envoi en cours…";
       msg.className = "msg";
       var body = {
         access_key: "2c1d71d1-317c-4416-b7ce-2e613f0e1f7a",
-        subject: "Demande de devis — " + (d.name.value || "Nouveau contact"),
+        subject: "Demande de devis — " + d.name.value.trim(),
         from_name: "Site HôteParfait",
-        name: d.name.value,
-        email: d.email.value,
+        name: d.name.value.trim(),
+        email: d.email.value.trim(),
         "Formule souhaitée": d.formule.value || "À déterminer",
-        "Ville / type de bien": d.city.value || "—",
-        message: d.message.value,
+        "Ville / type de bien": d.city.value.trim() || "—",
+        message: d.message.value.trim(),
         "Page": location.pathname
       };
       if (d.botcheck.checked) body.botcheck = true;
@@ -72,17 +104,16 @@
           body: JSON.stringify(body)
         });
         var res = await r.json();
-        if (res.success) {
-          form.reset();
-          msg.className = "msg ok";
-          msg.textContent = "Merci ! Votre demande est bien envoyée. Nous vous répondons sous 24 h.";
-        } else { throw new Error(res.message || "Erreur"); }
+        if (!res.success) throw new Error(res.message || "Erreur");
+        form.reset();
+        Object.keys(rules).forEach(function (n) { delete form.elements[n].dataset.touched; form.elements[n].removeAttribute("aria-invalid"); });
+        msg.className = "msg ok";
+        msg.textContent = "Merci ! Votre demande est bien envoyée. Nous vous répondons sous 24 h.";
       } catch (err) {
         msg.className = "msg err";
-        msg.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou appelez-nous au 06 66 93 68 60.";
+        msg.textContent = "L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au 06 66 93 68 60.";
       }
-      btn.disabled = false;
-      btn.innerHTML = label;
+      btn.disabled = false; btn.classList.remove("loading"); lbl.textContent = old;
     });
   }
 })();
