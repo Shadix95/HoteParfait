@@ -55,7 +55,7 @@ def review_cards():
 
 def dept_tiles():
     return '<div class="dgrid">' + "".join(
-        f'<a class="dtile rv" href="/zones/#{d["id"]}"><b>{d["num"]}</b><span>{d["name"]}</span></a>' for d in DEPTS) + "</div>"
+        f'<a class="dtile rv" href="/services/#{d["id"]}"><b>{d["num"]}</b><span>{d["name"]}</span></a>' for d in DEPTS) + "</div>"
 
 
 def reviews_ld():
@@ -90,7 +90,7 @@ def home(add):
       <p class="lead rv d2">Nous gérons votre location courte durée de A à Z : ménage, accueil, communication et optimisation des revenus. Chaque bien traité comme le nôtre. <strong>Moins de stress, plus de revenus.</strong></p>
       <div class="btn-row rv d3">
         <a class="btn btn-dark" href="/contact/">Obtenir mon devis gratuit {arrow()}</a>
-        <a class="btn btn-light" href="/services/">Services & tarifs</a>
+        <a class="btn btn-light" href="/tarifs/">Voir les tarifs</a>
       </div>
       <a class="trust rv d3" href="#avis" style="text-decoration:none">
         <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#2b4a72"></i><i style="background:#b39a6e"></i><i style="background:#14233b"></i></span>
@@ -123,7 +123,7 @@ def home(add):
       <p>Une gestion complète et transparente. Vous gardez le contrôle, nous gérons le quotidien.</p>
     </div>
     <div class="cards">{svc}</div>
-    <p class="after"><a class="btn btn-light" href="/services/">Le détail des services et des tarifs {arrow()}</a></p>
+    <p class="after"><a class="btn btn-light" href="/services/">Le détail de nos services {arrow()}</a></p>
   </div>
 </section>
 
@@ -150,7 +150,7 @@ def home(add):
       <p>Des offres claires pour une gestion sans stress. Devis gratuit et sans engagement.</p>
     </div>
     {plan_cards()}
-    <p class="note">Le pourcentage s’applique à vos revenus locatifs. <a href="/services/#comparatif">Comparer les formules en détail</a></p>
+    <p class="note">Le pourcentage s’applique à vos revenus locatifs. <a href="/tarifs/#comparatif">Comparer les formules en détail</a></p>
   </div>
 </section>
 
@@ -162,7 +162,7 @@ def home(add):
       <p>Notre équipe est répartie sur tout le territoire : les huit départements d’Île-de-France et l’Oise. Toujours quelqu’un près de votre logement.</p>
     </div>
     {dept_tiles()}
-    <p class="after"><a class="more" href="/zones/">Ce que nous faisons dans chaque département {arrow()}</a></p>
+    <p class="after"><a class="more" href="/services/#zones">Ce que nous faisons dans chaque département {arrow()}</a></p>
   </div>
 </section>
 
@@ -173,7 +173,7 @@ def home(add):
       <h2>Vous vous demandez…</h2>
     </div>
     <div class="rv">{faq_block(FAQ[:4])}</div>
-    <p class="after"><a class="more" href="/faq/">Toutes les questions fréquentes {arrow()}</a></p>
+    <p class="after"><a class="more" href="/contact/#faq">Toutes les questions fréquentes {arrow()}</a></p>
   </div>
 </section>
 
@@ -201,7 +201,7 @@ def home(add):
 
 # ======================================================================
 def services(add):
-    trail = [("Services & tarifs", "/services/")]
+    trail = [("Services", "/services/")]
     blocks = []
     for i, s in enumerate(SERVICES):
         alt = " alt" if i % 2 else ""
@@ -227,26 +227,16 @@ def services(add):
     <p>Parlez-nous de votre projet lors de votre demande : nous vous dirons franchement ce qui nous semble le plus intéressant pour vous.</p>
   </div>
 </article>''')
-    rows = [("Création et gestion de l’annonce", 1, 1), ("Optimisation des prix", 1, 1), ("Réservations et calendrier", 1, 1),
-            ("Communication avec les voyageurs", 1, 1), ("Remise des clés (check-in / check-out)", 1, 1),
-            ("Ménage professionnel entre les séjours", 1, 1), ("Blanchisserie (linge & serviettes)", 1, 1), ("Assistance 7j/7", 1, 1),
-            ("Photographie professionnelle", 0, 1), ("Consommables (savon, papier…)", 0, 1), ("Maintenance légère & dépannage rapide", 0, 1),
-            ("Accueil personnalisé (physique ou autonome)", 0, 1), ("Réassort du linge si besoin", 0, 1),
-            ("Compte-rendu mensuel des performances", 0, 1), ("Suivi des avis et réponses", 0, 1)]
-    yes, no = '<td class="y"><span aria-hidden="true">✓</span><span class="sr">Inclus</span></td>', '<td class="n"><span aria-hidden="true">—</span><span class="sr">Non inclus</span></td>'
-    tr = "".join(f'<tr><td>{escape(r[0])}</td>{yes if r[1] else no}{yes if r[2] else no}{yes}</tr>' for r in rows)
     step_cards = "".join(f'<article class="card rv d{i % 3}"><span class="ico">{icon(ic)}</span><h3>{t}</h3><p class="sub">{d}</p></article>'
                          for i, ((n, t, d), ic) in enumerate(zip(STEPS, ["phone", "camera", "key-round", "trending"])))
-    tarif_faq = [FAQ[2], ("Le pourcentage est-il le même pour tous les logements ?",
-                          "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
-                 FAQ[3], FAQ[7]]
-    toc = '<nav class="toc" aria-label="Sur cette page"><a href="#services-detail">Services</a><a href="#methode">Méthode</a><a href="#tarifs">Formules</a><a href="#comparatif">Comparatif</a><a href="#exemple">Exemple de calcul</a></nav>'
+    toc = '<nav class="toc" aria-label="Sur cette page"><a href="#services-detail">Nos services</a><a href="#methode">Notre méthode</a><a href="#zones">Nos zones</a><a href="/tarifs/">Voir les tarifs →</a></nav>'
+    ZONES_HTML = zones_html()
     body = f'''<section class="phead navy">
   <div class="wrap">
     {crumbs_html(trail)}
-    <span class="eyebrow">Services & tarifs</span>
+    <span class="eyebrow">Nos services</span>
     <h1>Tout ce qu’il faut pour louer, sans rien gérer.</h1>
-    <p class="lead">Ménage, accueil, communication, maintenance, suivi financier : nous prenons en charge chaque étape de votre location courte durée sur Airbnb et Booking. Et nos tarifs sont simples : un pourcentage de vos revenus locatifs.</p>
+    <p class="lead">Ménage, accueil, communication, maintenance, suivi financier : nous prenons en charge chaque étape de votre location courte durée sur Airbnb et Booking, partout en Île-de-France et dans l’Oise.</p>
     {toc}
   </div>
 </section>
@@ -259,10 +249,96 @@ def services(add):
     <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">{step_cards}</div>
   </div>
 </section>
-<section class="sec" id="tarifs">
+{ZONES_HTML}
+<div style="height:110px"></div>
+{band("Un service vous intéresse ?", "Dites-nous ce dont votre logement a besoin et où il se trouve : nous vous répondons sous 24 h avec une offre adaptée.")}
+'''
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/services/#service",
+              "serviceType": "Conciergerie de location courte durée", "provider": {"@id": SITE + "/#business"},
+              "areaServed": BUSINESS["areaServed"], "url": SITE + "/services/",
+              "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services et formules de conciergerie",
+                                  "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "description": s["sub"]}} for s in SERVICES]
+}}
+    add("/services/", page("/services/", "Services de conciergerie Airbnb en Île-de-France | HôteParfait",
+                           "Ménage, accueil, communication voyageurs, maintenance, suivi des revenus : nos services de conciergerie Airbnb dans toute l’Île-de-France et l’Oise.",
+                           body, jsonld=[svc_ld, zones_ld(), breadcrumb(trail)]))
+
+
+# ======================================================================
+def zones_html():
+    """Section « Nos zones » de la page Services : les 9 départements."""
+    bgs = ["", " sky", " white", " navy"]
+    secs = []
+    for i, d in enumerate(DEPTS):
+        bg = bgs[i % 4]
+        text = "".join(f"<p>{escape(t)}</p>" for t in d["text"])
+        cities = '<div class="cities">' + "".join(f"<span>{escape(c)}</span>" for c in d["cities"]) + "</div>"
+        alert = f'<div class="alert"><b>{escape(d["alert"][0])}</b>{escape(d["alert"][1])}</div>' if d.get("alert") else ""
+        zoom = ""
+        if d["zoom"]:
+            zoom = '<div class="zoom">' + "".join(
+                f'<article class="rv"><h3>Zoom sur {escape(z["name"])}</h3><div class="tags">' + "".join(f"<span>{escape(t)}</span>" for t in z["tags"])
+                + f'</div><p>{escape(z["text"])}</p></article>' for z in d["zoom"]) + "</div>"
+        secs.append(f'''<section class="dept{bg}" id="{d["id"]}">
   <div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Nos formules</span><h2>Des tarifs clairs, au pourcentage.</h2>
-      <p>Pas d’abonnement fixe : quand votre logement rapporte, nous sommes rémunérés. Nos intérêts sont alignés sur les vôtres.</p></div>
+    <div class="head rv">
+      <span class="big" aria-hidden="true">{d["num"]}</span>
+      <div><span class="eyebrow">Conciergerie Airbnb · {d["num"]}</span><h2>{escape(d["name"])}</h2><p>{escape(d["tagline"])}</p></div>
+    </div>
+    <div class="split">
+      <div class="prose rv" style="margin-top:0">{text}{alert}</div>
+      <div class="rv d1"><span class="eyebrow">Villes où nous intervenons</span>{cities}
+        <p style="margin-top:16px;font-size:15px">Votre commune n’est pas listée ? <a href="/contact/" style="color:inherit">Demandez-nous</a>, nous étudions chaque demande.</p></div>
+    </div>
+    {zoom}
+  </div>
+</section>''')
+    return f'''<section class="sec sky" id="zones">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Nos zones</span><h2>Toute l’Île-de-France, et l’Oise.</h2>
+      <p>Notre équipe est répartie sur tout le territoire francilien : il y a toujours quelqu’un près de votre logement pour un accueil, un ménage ou un imprévu. Choisissez votre département.</p></div>
+    {dept_tiles()}
+  </div>
+</section>
+{"".join(secs)}'''
+
+
+def zones_ld():
+    ld = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/services/#zones", "name": "Conciergerie Airbnb en Île-de-France et dans l’Oise",
+          "serviceType": "Conciergerie de location courte durée", "provider": {"@id": SITE + "/#business"}, "url": SITE + "/services/#zones",
+          "areaServed": [{"@type": "AdministrativeArea", "name": f'{d["name"]} ({d["num"]})',
+                          "containsPlace": [{"@type": "City", "name": c} for c in d["cities"] if c != "Tous les arrondissements"]} for d in DEPTS]}
+    return ld
+
+
+
+# ======================================================================
+def tarifs(add):
+    trail = [("Tarifs", "/tarifs/")]
+    rows = [("Création et gestion de l’annonce", 1, 1), ("Optimisation des prix", 1, 1), ("Réservations et calendrier", 1, 1),
+            ("Communication avec les voyageurs", 1, 1), ("Remise des clés (check-in / check-out)", 1, 1),
+            ("Ménage professionnel entre les séjours", 1, 1), ("Blanchisserie (linge & serviettes)", 1, 1), ("Assistance 7j/7", 1, 1),
+            ("Photographie professionnelle", 0, 1), ("Consommables (savon, papier…)", 0, 1), ("Maintenance légère & dépannage rapide", 0, 1),
+            ("Accueil personnalisé (physique ou autonome)", 0, 1), ("Réassort du linge si besoin", 0, 1),
+            ("Compte-rendu mensuel des performances", 0, 1), ("Suivi des avis et réponses", 0, 1)]
+    yes, no = '<td class="y"><span aria-hidden="true">✓</span><span class="sr">Inclus</span></td>', '<td class="n"><span aria-hidden="true">—</span><span class="sr">Non inclus</span></td>'
+    tr = "".join(f'<tr><td>{escape(r[0])}</td>{yes if r[1] else no}{yes if r[2] else no}{yes}</tr>' for r in rows)
+    tarif_faq = [FAQ[2], ("Le pourcentage est-il le même pour tous les logements ?",
+                          "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
+                 FAQ[3], FAQ[7]]
+    body = f'''<section class="phead sky">
+  <div class="wrap">
+    {crumbs_html(trail)}
+    <span class="eyebrow">Tarifs et formules</span>
+    <h1>Des tarifs clairs, au pourcentage.</h1>
+    <p class="lead">Pas d’abonnement fixe : notre rémunération est un pourcentage de vos revenus locatifs. Quand votre logement rapporte, nous sommes rémunérés ; nos intérêts sont alignés sur les vôtres.</p>
+    <nav class="toc" aria-label="Sur cette page"><a href="#formules">Les formules</a><a href="#comparatif">Comparatif</a><a href="#exemple">Exemple de calcul</a><a href="#questions">Questions</a></nav>
+  </div>
+</section>
+<section class="sec" id="formules" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Nos formules</span><h2>Choisissez votre formule.</h2>
+      <p>Trois formules, de l’essentiel au sur-mesure. Devis gratuit et sans engagement.</p></div>
     {plan_cards()}
     <p class="note">Formules « à partir de » : le taux exact dépend de votre bien et des services choisis, il est fixé dans votre devis gratuit.</p>
   </div>
@@ -290,7 +366,7 @@ def services(add):
     <p class="note" style="color:rgba(248,244,238,.65)">Montants donnés à titre d’illustration, sur la base des taux de départ. Votre devis précise le taux et ce qu’il couvre.</p>
   </div>
 </section>
-<section class="sec">
+<section class="sec" id="questions">
   <div class="narrow">
     <div class="sec-head rv"><span class="eyebrow">Questions sur les tarifs</span><h2>Bon à savoir</h2></div>
     <div class="rv">{faq_block(tarif_faq)}</div>
@@ -298,67 +374,12 @@ def services(add):
 </section>
 {band("Combien pourrait rapporter votre logement ?", "Demandez votre devis : nous estimons gratuitement le potentiel de votre bien et vous proposons la formule adaptée.")}
 '''
-    svc_ld = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/services/#service",
-              "serviceType": "Conciergerie de location courte durée", "provider": {"@id": SITE + "/#business"},
-              "areaServed": BUSINESS["areaServed"], "url": SITE + "/services/",
-              "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services et formules de conciergerie",
-                                  "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "description": s["sub"]}} for s in SERVICES]
-                                  + [{"@type": "Offer", "name": p["name"], "description": p["sub"] + (f" À partir de {p['price']} des revenus locatifs." if p["note"] else " Sur devis.")} for p in PLANS]}}
-    add("/services/", page("/services/", "Services et tarifs de conciergerie Airbnb | HôteParfait",
-                           "Ménage, accueil, communication voyageurs, maintenance, suivi des revenus. Formules dès 10 % des revenus locatifs, comparatif et exemple de calcul.",
-                           body, jsonld=[svc_ld, faq_ld(tarif_faq, "/services/"), breadcrumb(trail)]))
-
-
-# ======================================================================
-def zones(add):
-    trail = [("Zones d’intervention", "/zones/")]
-    bgs = ["", " sky", " white", " navy"]
-    secs = []
-    for i, d in enumerate(DEPTS):
-        bg = bgs[i % 4]
-        text = "".join(f"<p>{escape(t)}</p>" for t in d["text"])
-        cities = '<div class="cities">' + "".join(f"<span>{escape(c)}</span>" for c in d["cities"]) + "</div>"
-        alert = f'<div class="alert"><b>{escape(d["alert"][0])}</b>{escape(d["alert"][1])}</div>' if d.get("alert") else ""
-        zoom = ""
-        if d["zoom"]:
-            zoom = '<div class="zoom">' + "".join(
-                f'<article class="rv"><h3>Zoom sur {escape(z["name"])}</h3><div class="tags">' + "".join(f"<span>{escape(t)}</span>" for t in z["tags"])
-                + f'</div><p>{escape(z["text"])}</p></article>' for z in d["zoom"]) + "</div>"
-        secs.append(f'''<section class="dept{bg}" id="{d["id"]}">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="big" aria-hidden="true">{d["num"]}</span>
-      <div><span class="eyebrow">Conciergerie Airbnb · {d["num"]}</span><h2>{escape(d["name"])}</h2><p>{escape(d["tagline"])}</p></div>
-    </div>
-    <div class="split">
-      <div class="prose rv" style="margin-top:0">{text}{alert}</div>
-      <div class="rv d1"><span class="eyebrow">Villes où nous intervenons</span>{cities}
-        <p style="margin-top:16px;font-size:15px">Votre commune n’est pas listée ? <a href="/contact/" style="color:inherit">Demandez-nous</a>, nous étudions chaque demande.</p></div>
-    </div>
-    {zoom}
-  </div>
-</section>''')
-    body = f'''<section class="phead sky">
-  <div class="wrap">
-    {crumbs_html(trail)}
-    <span class="eyebrow">Zones d’intervention</span>
-    <h1>Toute l’Île-de-France, et l’Oise.</h1>
-    <p class="lead">Notre équipe est répartie sur tout le territoire francilien : il y a toujours quelqu’un près de votre logement pour un accueil, un ménage ou un imprévu. Choisissez votre département.</p>
-    {dept_tiles()}
-  </div>
-</section>
-{"".join(secs)}
-<div style="height:110px"></div>
-{band("Votre logement est dans notre zone ?", "Envoyez-nous son adresse et son type : nous vous confirmons sous 24 h et estimons son potentiel.")}
-'''
-    ld = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/zones/#service", "name": "Conciergerie Airbnb en Île-de-France et dans l’Oise",
-          "serviceType": "Conciergerie de location courte durée", "provider": {"@id": SITE + "/#business"}, "url": SITE + "/zones/",
-          "areaServed": [{"@type": "AdministrativeArea", "name": f'{d["name"]} ({d["num"]})',
-                          "containsPlace": [{"@type": "City", "name": c} for c in d["cities"] if c != "Tous les arrondissements"]} for d in DEPTS]}
-    add("/zones/", page("/zones/", "Conciergerie Airbnb en Île-de-France : nos zones | HôteParfait",
-                        "Paris, 77, 78, 91, 92, 93, 94, 95 et Oise : découvrez où HôteParfait gère votre location courte durée et ce que nous faisons dans chaque département.",
-                        body, jsonld=[ld, breadcrumb(trail)]))
-
+    offers = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/tarifs/#formules", "name": "Formules de conciergerie HôteParfait",
+              "provider": {"@id": SITE + "/#business"}, "url": SITE + "/tarifs/",
+              "offers": [{"@type": "Offer", "name": p["name"], "description": p["sub"] + (f" À partir de {p['price']} des revenus locatifs." if p["note"] else " Sur devis.")} for p in PLANS]}
+    add("/tarifs/", page("/tarifs/", "Tarifs conciergerie Airbnb : formules dès 10 % | HôteParfait",
+                         "Formule Parfaite dès 10 %, Prémium dès 15 % des revenus locatifs, Sur-Mesure sur devis. Comparatif et exemple de calcul. Devis gratuit.",
+                         body, jsonld=[offers, faq_ld(tarif_faq, "/tarifs/"), breadcrumb(trail)]))
 
 # ======================================================================
 def about(add):
@@ -417,7 +438,8 @@ def about(add):
 </section>
 <section class="sec" id="avis">
   <div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Ils nous font confiance</span><h2>Ce qu’en disent nos clients</h2></div>
+    <div class="sec-head rv"><span class="eyebrow">Avis clients</span><h2>Ce qu’en disent nos clients</h2>
+      <p>Propriétaires et voyageurs racontent leur expérience avec HôteParfait.</p></div>
     {review_cards()}
   </div>
 </section>
@@ -427,7 +449,7 @@ def about(add):
           "about": {"@id": SITE + "/#business"}, "dateModified": UPDATED}
     add("/a-propos/", page("/a-propos/", "À propos d’HôteParfait, conciergerie Airbnb en Île-de-France",
                            "HôteParfait, conciergerie courte durée et conseil immobilier dirigée par Lucas Azer, avec une équipe répartie dans toute l’Île-de-France et l’Oise.",
-                           body, jsonld=[ld, breadcrumb(trail)]))
+                           body, jsonld=[ld, reviews_ld(), breadcrumb(trail)]))
 
 
 # ======================================================================
@@ -439,11 +461,19 @@ def contact(add):
     <span class="eyebrow">Devis gratuit</span>
     <h1>Parlons de votre logement.</h1>
     <p class="lead">Remplissez le formulaire ou appelez-nous : nous estimons gratuitement le potentiel de votre bien et vous répondons sous 24 h, sans engagement.</p>
+    <nav class="toc" aria-label="Sur cette page"><a href="#devis">Demander un devis</a><a href="#faq">Questions fréquentes</a></nav>
   </div>
 </section>
 <section class="sec sky" style="padding-top:0">
   <div class="wrap">{contact_form()}
     <div class="proof rv" aria-label="Avis de clients">{"".join(f'<figure>{stars()}<blockquote style="margin:8px 0 0">{escape(t)}</blockquote><figcaption><b>{escape(w)}</b> · {r}</figcaption></figure>' for t, w, r in REVIEWS)}</div>
+  </div>
+</section>
+<section class="sec navy" id="faq">
+  <div class="narrow">
+    <div class="sec-head rv"><span class="eyebrow">Questions fréquentes</span><h2>Avant de nous écrire…</h2>
+      <p>Tarifs, zones, ménage, accueil, réglementation, revenus : les réponses aux questions que se posent les propriétaires.</p></div>
+    <div class="rv faq-dark">{faq_block(FAQ)}</div>
   </div>
 </section>
 <section class="sec">
@@ -458,31 +488,9 @@ def contact(add):
 </section>
 '''
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/contact/", "inLanguage": "fr-FR", "about": {"@id": SITE + "/#business"}}
-    add("/contact/", page("/contact/", "Contact et devis gratuit | HôteParfait, conciergerie Airbnb",
-                          "Demandez votre devis gratuit de conciergerie Airbnb : formulaire, téléphone 06 66 93 68 60, WhatsApp ou e-mail. Réponse sous 24 h, sans engagement.",
-                          body, jsonld=[ld, breadcrumb(trail)]))
-
-
-# ======================================================================
-def faq(add):
-    trail = [("Questions fréquentes", "/faq/")]
-    body = f'''<section class="phead navy">
-  <div class="wrap">
-    {crumbs_html(trail)}
-    <span class="eyebrow">Questions fréquentes</span>
-    <h1>Tout savoir sur la conciergerie HôteParfait.</h1>
-    <p class="meta" style="color:rgba(248,244,238,.6)">Par l’équipe HôteParfait · Mis à jour le <time datetime="{UPDATED}">17 décembre 2026</time></p>
-    <p class="lead">Tarifs, zones d’intervention, ménage, accueil des voyageurs, réglementation, suivi de vos revenus : les réponses aux questions que se posent les propriétaires avant de nous confier leur logement.</p>
-  </div>
-</section>
-<section class="sec" style="padding-top:70px">
-  <div class="narrow">{faq_block(FAQ, h="h2")}</div>
-</section>
-{band("Une autre question ?", "On vous répond sous 24 h, gratuitement et sans engagement.")}
-'''
-    add("/faq/", page("/faq/", "FAQ conciergerie Airbnb en Île-de-France | HôteParfait",
-                      "Tarifs, zones, ménage, accueil des voyageurs, réglementation, revenus : les réponses aux questions des propriétaires sur la conciergerie HôteParfait.",
-                      body, jsonld=[faq_ld(FAQ, "/faq/"), breadcrumb(trail)]))
+    add("/contact/", page("/contact/", "Contact, devis gratuit et FAQ | HôteParfait",
+                          "Demandez votre devis gratuit de conciergerie Airbnb et trouvez les réponses à vos questions : tarifs, zones, ménage, réglementation. Réponse sous 24 h.",
+                          body, jsonld=[ld, faq_ld(FAQ, "/contact/"), breadcrumb(trail)]))
 
 
 # ======================================================================

@@ -64,13 +64,12 @@ RewriteRule ^_source(/|$) - [R=404,L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
-# --- Anciennes adresses (version de décembre 2026 à plusieurs pages) ---
+# --- Anciennes adresses (versions précédentes du site) ---
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^tarifs/?$ /services/#tarifs [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-eaubonne/?$ /zones/#val-d-oise [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-enghien-les-bains/?$ /zones/#val-d-oise [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-cergy/?$ /zones/#val-d-oise [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-saint-denis/?$ /zones/#seine-saint-denis [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-chantilly/?$ /zones/#oise [R=301,NE,L]
+RewriteRule ^zones/?$ /services/#zones [R=301,NE,L]
+RewriteRule ^faq/?$ /contact/#faq [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-(eaubonne|enghien-les-bains|cergy)/?$ /services/#val-d-oise [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-saint-denis/?$ /services/#seine-saint-denis [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-chantilly/?$ /services/#oise [R=301,NE,L]
 </IfModule>

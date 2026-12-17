@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261217"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261217b"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -107,10 +107,9 @@ def crumbs_html(trail):
 
 # ---------- Navigation ----------
 NAV = [
-    ("Services & tarifs", "/services/"),
-    ("Zones", "/zones/"),
-    ("Avis", "/#avis"),
-    ("FAQ", "/faq/"),
+    ("Accueil", "/"),
+    ("Services", "/services/"),
+    ("Tarifs", "/tarifs/"),
     ("À propos", "/a-propos/"),
     ("Contact", "/contact/"),
 ]
@@ -152,22 +151,22 @@ def footer():
         <p class="ft">Conciergerie</p>
         <ul>
           <li><a href="/services/">Nos services</a></li>
-          <li><a href="/services/#tarifs">Tarifs et formules</a></li>
-          <li><a href="/#avis">Avis clients</a></li>
-          <li><a href="/faq/">Questions fréquentes</a></li>
+          <li><a href="/tarifs/">Tarifs et formules</a></li>
           <li><a href="/a-propos/">À propos</a></li>
+          <li><a href="/a-propos/#avis">Avis clients</a></li>
+          <li><a href="/contact/#faq">Questions fréquentes</a></li>
           <li><a class="gold" href="/reserver/">Réserver un séjour</a></li>
         </ul>
       </div>
       <div>
         <p class="ft">Zones</p>
         <ul>
-          <li><a href="/zones/#paris">Paris (75)</a></li>
-          <li><a href="/zones/#hauts-de-seine">Hauts-de-Seine (92)</a></li>
-          <li><a href="/zones/#seine-saint-denis">Seine-Saint-Denis (93)</a></li>
-          <li><a href="/zones/#val-de-marne">Val-de-Marne (94)</a></li>
-          <li><a href="/zones/#val-d-oise">Val-d’Oise (95)</a></li>
-          <li><a href="/zones/">77 · 78 · 91 · Oise (60)</a></li>
+          <li><a href="/services/#paris">Paris (75)</a></li>
+          <li><a href="/services/#hauts-de-seine">Hauts-de-Seine (92)</a></li>
+          <li><a href="/services/#seine-saint-denis">Seine-Saint-Denis (93)</a></li>
+          <li><a href="/services/#val-de-marne">Val-de-Marne (94)</a></li>
+          <li><a href="/services/#val-d-oise">Val-d’Oise (95)</a></li>
+          <li><a href="/services/#zones">77 · 78 · 91 · Oise (60)</a></li>
         </ul>
       </div>
       <div>

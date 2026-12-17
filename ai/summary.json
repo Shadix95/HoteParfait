@@ -18,39 +18,39 @@
   "departments": [
     {
       "name": "Paris (75)",
-      "url": "https://hoteparfait.com/zones/#paris"
+      "url": "https://hoteparfait.com/services/#paris"
     },
     {
       "name": "Seine-et-Marne (77)",
-      "url": "https://hoteparfait.com/zones/#seine-et-marne"
+      "url": "https://hoteparfait.com/services/#seine-et-marne"
     },
     {
       "name": "Yvelines (78)",
-      "url": "https://hoteparfait.com/zones/#yvelines"
+      "url": "https://hoteparfait.com/services/#yvelines"
     },
     {
       "name": "Essonne (91)",
-      "url": "https://hoteparfait.com/zones/#essonne"
+      "url": "https://hoteparfait.com/services/#essonne"
     },
     {
       "name": "Hauts-de-Seine (92)",
-      "url": "https://hoteparfait.com/zones/#hauts-de-seine"
+      "url": "https://hoteparfait.com/services/#hauts-de-seine"
     },
     {
       "name": "Seine-Saint-Denis (93)",
-      "url": "https://hoteparfait.com/zones/#seine-saint-denis"
+      "url": "https://hoteparfait.com/services/#seine-saint-denis"
     },
     {
       "name": "Val-de-Marne (94)",
-      "url": "https://hoteparfait.com/zones/#val-de-marne"
+      "url": "https://hoteparfait.com/services/#val-de-marne"
     },
     {
       "name": "Val-d’Oise (95)",
-      "url": "https://hoteparfait.com/zones/#val-d-oise"
+      "url": "https://hoteparfait.com/services/#val-d-oise"
     },
     {
       "name": "Oise (60)",
-      "url": "https://hoteparfait.com/zones/#oise"
+      "url": "https://hoteparfait.com/services/#oise"
     }
   ],
   "contact": {
@@ -61,9 +61,10 @@
   },
   "links": {
     "services": "https://hoteparfait.com/services/",
-    "pricing": "https://hoteparfait.com/services/#tarifs",
-    "zones": "https://hoteparfait.com/zones/",
-    "faq": "https://hoteparfait.com/faq/",
+    "pricing": "https://hoteparfait.com/tarifs/",
+    "zones": "https://hoteparfait.com/services/#zones",
+    "faq": "https://hoteparfait.com/contact/#faq",
+    "reviews": "https://hoteparfait.com/a-propos/#avis",
     "booking": "https://hoteparfait.com/reserver/",
     "llms": "https://hoteparfait.com/llms.txt"
   }

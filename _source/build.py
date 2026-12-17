@@ -100,7 +100,7 @@ def notfound():
 # ======================================================================
 # FICHIERS SEO : sitemap, llms.txt, fichiers pour les IA
 # ======================================================================
-PRIORITY = {"/": "1.0", "/services/": "0.9", "/contact/": "0.8", "/zones/": "0.9", "/faq/": "0.7",
+PRIORITY = {"/": "1.0", "/services/": "0.9", "/tarifs/": "0.9", "/contact/": "0.8",
             "/a-propos/": "0.6", "/reserver/": "0.7", "/mentions-legales/": "0.2", "/politique-de-confidentialite/": "0.2"}
 
 
@@ -114,7 +114,7 @@ def seo_files(out):
     open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
-    city_lines = "\n".join(f"- [{d['name']} ({d['num']})]({SITE}/zones/#{d['id']}) : {d['tagline']}" for d in DEPTS)
+    city_lines = "\n".join(f"- [{d['name']} ({d['num']})]({SITE}/services/#{d['id']}) : {d['tagline']}" for d in DEPTS)
     svc_lines = "\n".join(f"- {s['name']} : {' ; '.join(s['items'])}" for s in SERVICES)
     plan_lines = "\n".join(f"- {p['name']} : " + (f"à partir de {p['price']} des revenus locatifs. " if p['note'] else "sur devis. ") + p['sub'] for p in PLANS)
     llms = f"""# HôteParfait
@@ -136,11 +136,10 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
 ## Pages principales
 
 - [Accueil]({SITE}/) : présentation, services, méthode, formules, avis.
-- [Services et tarifs]({SITE}/services/) : détail des services, méthode, formules, comparatif et exemple de calcul.
-- [Zones d'intervention]({SITE}/zones/) : les 9 départements couverts et ce que nous y faisons.
-- [Questions fréquentes]({SITE}/faq/) : tarifs, zones, ménage, accueil, réglementation, revenus.
-- [À propos]({SITE}/a-propos/) : qui est HôteParfait.
-- [Contact et devis]({SITE}/contact/) : formulaire, téléphone, WhatsApp, e-mail.
+- [Services]({SITE}/services/) : détail des services, méthode et zones d'intervention (9 départements).
+- [Tarifs]({SITE}/tarifs/) : formules, comparatif, exemple de calcul et questions sur les tarifs.
+- [À propos]({SITE}/a-propos/) : qui est HôteParfait, notre équipe, nos engagements et les avis clients.
+- [Contact et FAQ]({SITE}/contact/) : formulaire de devis, téléphone, WhatsApp, e-mail et questions fréquentes.
 - [Réserver un logement]({SITE}/reserver/) : réservation en ligne pour les voyageurs.
 
 ## Départements
@@ -163,14 +162,14 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
 
     os.makedirs(os.path.join(out, "ai"), exist_ok=True)
     J = lambda name, o: open(os.path.join(out, "ai", name), "w", encoding="utf-8").write(json.dumps(o, ensure_ascii=False, indent=2) + "\n")
-    J("faq.json", {"name": "HôteParfait", "url": SITE + "/faq/", "language": "fr-FR", "updated": UPDATED,
+    J("faq.json", {"name": "HôteParfait", "url": SITE + "/contact/#faq", "language": "fr-FR", "updated": UPDATED,
                    "faqs": [{"question": q, "answer": a} for q, a in FAQ]})
     J("summary.json", {"name": "HôteParfait", "url": SITE + "/", "language": "fr-FR", "updated": UPDATED,
                        "description": BUSINESS["description"],
                        "areaServed": AREA,
-                       "departments": [{"name": f"{d['name']} ({d['num']})", "url": f"{SITE}/zones/#{d['id']}"} for d in DEPTS],
+                       "departments": [{"name": f"{d['name']} ({d['num']})", "url": f"{SITE}/services/#{d['id']}"} for d in DEPTS],
                        "contact": {"telephone": "+33 6 66 93 68 60", "email": EMAIL, "instagram": INSTAGRAM, "form": SITE + "/contact/"},
-                       "links": {"services": SITE + "/services/", "pricing": SITE + "/services/#tarifs", "zones": SITE + "/zones/", "faq": SITE + "/faq/",
+                       "links": {"services": SITE + "/services/", "pricing": SITE + "/tarifs/", "zones": SITE + "/services/#zones", "faq": SITE + "/contact/#faq", "reviews": SITE + "/a-propos/#avis",
                                  "booking": SITE + "/reserver/", "llms": SITE + "/llms.txt"}})
     J("service.json", {"name": "HôteParfait", "type": "Conciergerie de location courte durée", "url": SITE + "/",
                        "capabilities": [s["name"] for s in SERVICES] + ["Conseil immobilier"],
@@ -180,7 +179,7 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
 
 # ======================================================================
 def main(out):
-    for f in (pages_main.home, pages_main.services, pages_main.zones, pages_main.about, pages_main.contact, pages_main.faq, pages_main.reserver):
+    for f in (pages_main.home, pages_main.services, pages_main.tarifs, pages_main.about, pages_main.contact, pages_main.reserver):
         f(add)
     legal(); notfound()
 
