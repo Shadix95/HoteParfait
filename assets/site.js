@@ -32,6 +32,19 @@
     setTimeout(done, 8000);
   }
 
+  // Sommaire des services : surligne le service visible
+  var navLinks = document.querySelectorAll(".svcnav a");
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { navLinks.forEach(function (a) { a.classList.remove("on"); }); var a = byId[e.target.id]; if (a) a.classList.add("on"); }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".scard").forEach(function (c) { so.observe(c); });
+  }
+
   // Apparition des blocs au défilement
   var items = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window) {

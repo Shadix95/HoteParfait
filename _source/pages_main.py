@@ -94,7 +94,7 @@ def home(add):
         <a class="btn btn-light" href="/tarifs/">Voir les tarifs</a>
       </div>
       <a class="trust rv d3" href="#avis" style="text-decoration:none">
-        <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#152641"></i><i style="background:#b39a6e"></i><i style="background:#14233b"></i></span>
+        <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#1c2431"></i><i style="background:#b39a6e"></i><i style="background:#1c2431"></i></span>
         <span>{stars()}Des propriétaires sereins, des voyageurs ravis · <u>lire les avis</u></span>
       </a>
     </div>
@@ -136,10 +136,12 @@ def home(add):
       <p class="intro rv">De la première estimation à votre relevé mensuel, on s’occupe de tout. Vous n’avez plus qu’à profiter.</p>
       <ol class="steps">{st}</ol>
     </div>
-    <figure class="quote rv d1">
-      {picture("connexion1", "Intérieur lumineux et accueillant préparé par HôteParfait", 1400, 934, [640, 1000, 1400], "(max-width: 960px) 92vw, 540px")}
-      <figcaption><b>« Moins de stress, plus de revenus. »</b><small>On s’occupe de tout, vous profitez.</small></figcaption>
-    </figure>
+    <div class="brandcard rv d1">
+      <img src="/images/logo.png" alt="" width="120" height="120" loading="lazy">
+      <p class="bq">« Moins de stress,<br><em>plus de revenus.</em> »</p>
+      <p class="bs">On s’occupe de tout, vous profitez.</p>
+      <div class="bk"><div><b>7j/7</b><small>assistance</small></div><div><b>24 h</b><small>pour vous répondre</small></div><div><b>100%</b><small>bien traité comme le nôtre</small></div></div>
+    </div>
   </div>
 </section>
 
@@ -203,31 +205,23 @@ def home(add):
 # ======================================================================
 def services(add):
     trail = [("Services", "/services/")]
+    allsvc = SERVICES + [{"slug": "immobilier", "icon": "home", "name": "Conseil immobilier", "sub": "Un regard de terrain sur votre projet.",
+                          "items": ["Louer en courte durée ou vendre : on vous aide à choisir", "Connaissance du marché francilien", "Accompagnement pour la vente de votre bien"],
+                          "body": ["HôteParfait est aussi une activité de conseil immobilier. Que vous hésitiez entre louer en courte durée et vendre, ou que vous prépariez la vente de votre bien, nous vous accompagnons avec notre connaissance du marché francilien.",
+                                   "Parlez-nous de votre projet lors de votre demande : nous vous dirons franchement ce qui nous semble le plus intéressant pour vous."]}]
     blocks = []
-    for i, s in enumerate(SERVICES):
-        alt = " alt" if i % 2 else ""
-        blocks.append(f'''<article class="svc{alt} rv" id="{s["slug"]}">
-  <div>
-    <span class="num">{i + 1}</span>
-    <h2>{s["name"]}</h2>
-    <p class="sub">{s["sub"]}</p>
-  </div>
-  <div class="body">
-    {"".join(f"<p>{escape(p)}</p>" for p in s["body"])}
-    {checks(s["items"])}
+    for i, x in enumerate(allsvc):
+        dark = " dk" if i % 3 == 1 else ""
+        blocks.append(f'''<article class="scard{dark} rv" id="{x["slug"]}">
+  <span class="wm" aria-hidden="true">{i + 1:02d}</span>
+  <header><span class="sico">{icon(x["icon"])}</span><div><span class="eyebrow">Service {i + 1:02d}</span><h2>{x["name"]}</h2></div></header>
+  <p class="ssub">{x["sub"]}</p>
+  <div class="sbody">
+    <div>{"".join(f"<p>{escape(p)}</p>" for p in x["body"])}</div>
+    <div class="incl"><p class="it">Ce qui est inclus</p>{checks(x["items"])}</div>
   </div>
 </article>''')
-    blocks.append(f'''<article class="svc rv" id="immobilier">
-  <div>
-    <span class="num">{len(SERVICES) + 1}</span>
-    <h2>Conseil immobilier</h2>
-    <p class="sub">Un regard de terrain sur votre projet.</p>
-  </div>
-  <div class="body">
-    <p>HôteParfait est aussi une activité de conseil immobilier. Que vous hésitiez entre louer en courte durée et vendre, ou que vous prépariez la vente de votre bien, nous vous accompagnons avec notre connaissance du marché francilien.</p>
-    <p>Parlez-nous de votre projet lors de votre demande : nous vous dirons franchement ce qui nous semble le plus intéressant pour vous.</p>
-  </div>
-</article>''')
+    nav = "".join(f'<li><a href="#{x["slug"]}"><b>{i + 1:02d}</b>{x["name"]}</a></li>' for i, x in enumerate(allsvc))
     step_cards = "".join(f'<article class="card rv d{i % 3}"><span class="ico">{icon(ic)}</span><h3>{t}</h3><p class="sub">{d}</p></article>'
                          for i, ((n, t, d), ic) in enumerate(zip(STEPS, ["phone", "camera", "key-round", "trending"])))
     ZONES_HTML = zones_html()
@@ -250,8 +244,12 @@ def services(add):
   </div>
   <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#services-detail">Nos services en détail</a><a href="#methode">Notre méthode</a><a href="#zones">Nos zones (9 départements)</a><a href="/tarifs/">Nos tarifs</a></div></nav>
 </section>
-<section class="sec" id="services-detail" style="padding-top:80px">
-  <div class="wrap">{"".join(blocks)}</div>
+<section class="sec" id="services-detail">
+  <div class="wrap svcwrap">
+    <aside class="svcnav" aria-label="Nos services"><p class="eyebrow">Nos services</p><ol>{nav}</ol>
+      <a class="btn btn-dark" href="/contact/">Devis gratuit {arrow()}</a></aside>
+    <div class="svcstack">{"".join(blocks)}</div>
+  </div>
 </section>
 <section class="sec sky" id="methode">
   <div class="wrap">
@@ -311,7 +309,7 @@ def tarifs(add):
                           "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
                  FAQ[3], FAQ[7]]
     body = f'''<section class="xhero">
-  <div class="bgimg">{picture("home-3678955_1280", "", 1280, 908, [640, 960, 1280], "100vw", lazy=False, priority=True)}</div>
+  <div class="bgimg">{picture("chambre-vue", "", 1672, 941, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>
   <div class="wrap grid2">
     <div>
       {crumbs_html(trail)}
@@ -394,10 +392,11 @@ def about(add):
       <h1>Une conciergerie présente partout en Île-de-France.</h1>
       <p class="lead">HôteParfait est une conciergerie de location courte durée et une activité de conseil immobilier, dirigée par Lucas Azer. Notre promesse tient en une phrase : votre sérénité, notre priorité.</p>
     </div>
-    <figure class="quote rv">
-      {picture("connexion1", "Logement lumineux préparé par HôteParfait", 1400, 934, [640, 1000, 1400], "(max-width: 960px) 92vw, 540px", lazy=False)}
-      <figcaption><b>« Chaque bien traité comme le nôtre. »</b><small>L’équipe HôteParfait</small></figcaption>
-    </figure>
+    <div class="brandcard rv">
+      <img src="/images/logo.png" alt="" width="120" height="120">
+      <p class="bq">« Chaque bien traité<br><em>comme le nôtre.</em> »</p>
+      <p class="bs">L’équipe HôteParfait</p>
+    </div>
   </div>
 </section>
 <section class="sec" style="padding-top:60px">
@@ -432,32 +431,26 @@ def about(add):
 # ======================================================================
 def contact(add):
     trail = [("Contact", "/contact/")]
-    body = f'''<section class="xhero">
-  <div class="bgimg">{picture("home-3678955_1280", "", 1280, 908, [640, 960, 1280], "100vw", lazy=False, priority=True)}</div>
-  <div class="wrap grid2">
-    <div>
+    body = f'''<section class="chero">
+  <div class="wrap cgrid">
+    <div class="cleft">
       {crumbs_html(trail)}
       <span class="eyebrow rv">Contact · Devis gratuit</span>
       <h1 class="rv d1">Parlons de <em>votre logement.</em></h1>
       <span class="rule rv d2"></span>
       <p class="lead rv d2">Un message, un appel : nous estimons gratuitement le potentiel de votre bien et vous répondons sous 24 h, sans engagement.</p>
-      <div class="btn-row rv d3"><a class="btn btn-gold" href="#devis">Remplir le formulaire {arrow()}</a><a class="btn btn-ghost-light" href="#faq">Questions fréquentes</a></div>
-    </div>
-    <div class="glass rv d2">
-      <span class="t">Choisissez votre canal</span>
-      <ul class="svclist">
-        <li><a href="#devis"><i>{icon("mail")}</i><span>Formulaire de devis<small class="sub2">2 minutes, juste en dessous</small></span></a></li>
-        <li><a href="{WHATSAPP}" target="_blank" rel="noopener"><i>{wa_icon()}</i><span>WhatsApp<small class="sub2">La réponse la plus rapide</small></span></a></li>
-        <li><a href="tel:{PHONE_INTL}"><i>{icon("phone")}</i><span>Téléphone<small class="sub2">{PHONE}</small></span></a></li>
-        <li><a href="mailto:{EMAIL}"><i>{icon("mail")}</i><span>E-mail<small class="sub2">{EMAIL}</small></span></a></li>
+      <ul class="ways rv d3">
+        <li><a href="{WHATSAPP}" target="_blank" rel="noopener"><i class="wa">{wa_icon()}</i><span><b>WhatsApp</b><small>La réponse la plus rapide</small></span>{arrow()}</a></li>
+        <li><a href="tel:{PHONE_INTL}"><i>{icon("phone")}</i><span><b>{PHONE}</b><small>Appelez-nous, 7j/7 pour les urgences</small></span>{arrow()}</a></li>
+        <li><a href="mailto:{EMAIL}"><i>{icon("mail")}</i><span><b>{EMAIL}</b><small>Réponse sous 24 h</small></span>{arrow()}</a></li>
       </ul>
-      <p class="foot2"><span class="live">Réponse sous 24 h, 7j/7</span></p>
     </div>
+    <div class="cright rv d2">{contact_form(form_only=True)}</div>
   </div>
-  <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#devis">Demander un devis</a><a href="#faq">Questions fréquentes</a><a href="mailto:{EMAIL}">{EMAIL}</a></div></nav>
 </section>
-<section class="sec sky">
-  <div class="wrap">{contact_form()}
+<section class="sec sky" style="padding-top:70px;padding-bottom:70px">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:30px"><span class="eyebrow">Ils nous font confiance</span><h2>Ce qu’en disent nos clients</h2></div>
     <div class="proof rv" aria-label="Avis de clients">{"".join(f'<figure>{stars()}<blockquote style="margin:8px 0 0">{escape(t)}</blockquote><figcaption><b>{escape(w)}</b> · {r}</figcaption></figure>' for t, w, r in REVIEWS)}</div>
   </div>
 </section>
@@ -468,21 +461,12 @@ def contact(add):
     <div class="rv faq-dark">{faq_block(FAQ)}</div>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Plus rapide ?</span><h2>Écrivez-nous directement.</h2></div>
-    <div class="btn-row rv" style="justify-content:center">
-      <a class="btn btn-dark" href="tel:{PHONE_INTL}">{icon("phone")} {PHONE}</a>
-      <a class="btn btn-light" href="{WHATSAPP}" target="_blank" rel="noopener">{wa_icon()} WhatsApp</a>
-      <a class="btn btn-light" href="mailto:{EMAIL}">{icon("mail")} {EMAIL}</a>
-    </div>
-  </div>
-</section>
+
 '''
     ld = {"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/contact/", "inLanguage": "fr-FR", "about": {"@id": SITE + "/#business"}}
     add("/contact/", page("/contact/", "Contact, devis gratuit et FAQ | HôteParfait",
                           "Demandez votre devis gratuit de conciergerie Airbnb et trouvez les réponses à vos questions : tarifs, zones, ménage, réglementation. Réponse sous 24 h.",
-                          body, jsonld=[ld, faq_ld(FAQ, "/contact/"), breadcrumb(trail)], body_class="xtop"))
+                          body, jsonld=[ld, faq_ld(FAQ, "/contact/"), breadcrumb(trail)]))
 
 
 # ======================================================================
@@ -528,4 +512,4 @@ def reserver(add):
 '''
     add("/reserver/", page("/reserver/", "Réserver un logement | HôteParfait",
                            "Réservez en direct un logement géré par HôteParfait en Île-de-France et dans l’Oise : disponibilités en temps réel, paiement sécurisé.",
-                           body, jsonld=[breadcrumb(trail)], body_class="night", floating=False))
+                           body, jsonld=[breadcrumb(trail)], body_class="night texture", floating=False))

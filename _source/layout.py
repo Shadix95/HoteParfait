@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218b"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261218c"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -225,7 +225,7 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#14233b">
+<meta name="theme-color" content="#1c2431">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="HôteParfait">
@@ -295,20 +295,7 @@ def page_head(trail, eyebrow, h1, lead, extra="", meta=""):
 </section>'''
 
 
-def contact_form(title_tag="h2", heading="Prenez contact."):
-    return f'''<div class="contact rv">
-  <div class="side dark">
-    <span class="eyebrow">Contact</span>
-    <{title_tag}>{heading}</{title_tag}>
-    <p>Besoin d’aide ou d’informations ? On répond rapidement et avec plaisir. Devis gratuit et sans engagement.</p>
-    <ul class="info">
-      <li><i>{icon("phone")}</i><div><small>Téléphone</small><a href="tel:{PHONE_INTL}">{PHONE}</a></div></li>
-      <li><i>{icon("mail")}</i><div><small>Courriel</small><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-      <li><i>{icon("map-pin")}</i><div><small>Zone d’intervention</small><span>Toute l’Île-de-France et l’Oise</span></div></li>
-      <li><i>{icon("clock")}</i><div><small>Disponibilité</small><span>7j/7 pour les urgences</span></div></li>
-    </ul>
-  </div>
-  <form class="f" id="devis" novalidate aria-describedby="form-hint">
+FORM_HTML = f'''<form class="f" id="devis" novalidate aria-describedby="form-hint">
     <div class="sum" role="alert" tabindex="-1" hidden><p><b>Il manque quelques informations :</b></p><ul></ul></div>
     <div class="fld">
       <label for="f-formule">Formule souhaitée</label>
@@ -329,5 +316,24 @@ def contact_form(title_tag="h2", heading="Prenez contact."):
     <p class="msg" role="status" aria-live="polite"></p>
     <button class="btn btn-dark" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Envoyer ma demande</span> {arrow()}</button>
     <p class="hint" id="form-hint">Champs marqués * obligatoires · Réponse sous 24 h · Sans engagement</p>
-  </form>
+  </form>'''
+
+
+def contact_form(title_tag="h2", heading="Prenez contact.", form_only=False):
+    form = FORM_HTML
+    if form_only:
+        return f'<div class="fcard"><p class="fct">Demandez votre devis gratuit</p>{form}</div>'
+    return f'''<div class="contact rv">
+  <div class="side dark">
+    <span class="eyebrow">Contact</span>
+    <{title_tag}>{heading}</{title_tag}>
+    <p>Besoin d’aide ou d’informations ? On répond rapidement et avec plaisir. Devis gratuit et sans engagement.</p>
+    <ul class="info">
+      <li><i>{icon("phone")}</i><div><small>Téléphone</small><a href="tel:{PHONE_INTL}">{PHONE}</a></div></li>
+      <li><i>{icon("mail")}</i><div><small>Courriel</small><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
+      <li><i>{icon("map-pin")}</i><div><small>Zone d’intervention</small><span>Toute l’Île-de-France et l’Oise</span></div></li>
+      <li><i>{icon("clock")}</i><div><small>Disponibilité</small><span>7j/7 pour les urgences</span></div></li>
+    </ul>
+  </div>
+  {form}
 </div>'''
