@@ -522,7 +522,7 @@ def vente(add):
     vl = [("trending", "Estimation gratuite"), ("camera", "Photos et annonce soignées"), ("messages-square", "Diffusion et visites"), ("shield-check", "Négociation des offres"), ("key-round", "Suivi jusqu’au notaire")]
     vlist = "".join(f'<li><a href="#accompagnement"><i>{icon(ic)}</i><span>{t}</span><small>0{i + 1}</small></a></li>' for i, (ic, t) in enumerate(vl))
     house = os.path.exists(os.path.join(os.path.dirname(__file__), "static", "images", "maison-vente.jpg"))
-    bg = f'<div class="bgimg">{picture("maison-vente", "", 1600, 1067, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>' if house else ""
+    bg = f'<div class="bgimg">{picture("maison-vente", "", 1600, 900, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>' if house else ""
     body = f'''<section class="xhero">
   {bg}
   <div class="wrap grid2">
