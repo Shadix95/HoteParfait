@@ -694,7 +694,6 @@ button,summary,select{cursor:pointer}
 .dcard .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:500;color:var(--gold-light)}
 .dcard .go svg{width:16px;height:16px;transition:transform .2s}
 .dcard:hover .go svg{transform:translateX(4px)}
-.dcard.alt::after{background:linear-gradient(180deg,rgba(28,36,49,0) 0%,rgba(28,36,49,.55) 100%)}
 /* ===== Portrait ===== */
 .agentcard{position:relative;margin:0;justify-self:end;width:min(100%,380px)}
 .agentcard img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px;border:1px solid rgba(203,191,163,.45);box-shadow:var(--shadow)}
@@ -713,3 +712,4 @@ button,summary,select{cursor:pointer}
 .legalbox a{color:var(--ink)}
 mark{background:#ffe08a;color:#1c2431;padding:0 4px;border-radius:4px}
 @media (max-width:960px){.duogrid,.duo2{grid-template-columns:1fr}.dcard{min-height:320px}.agentcard{justify-self:start;width:min(100%,320px)}.agentcard figcaption{left:12px}}
+.dcard img[src*="maison-entree"]{object-position:50% 68%}

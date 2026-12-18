@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218e"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261218g"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"

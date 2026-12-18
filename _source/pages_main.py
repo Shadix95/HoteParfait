@@ -113,7 +113,8 @@ def home(add):
       {picture("logement-spa", "", 900, 1600, [480, 900], "(max-width: 960px) 92vw, 560px")}
       <div class="dtxt"><span class="eyebrow">Je veux louer</span><h2>Conciergerie Airbnb</h2><p>Nous gérons votre location courte durée de A à Z. Vous encaissez, sereinement.</p><span class="go">Découvrir la conciergerie {arrow()}</span></div>
     </a>
-    <a class="dcard alt rv d1" href="/vente/">
+    <a class="dcard rv d1" href="/vente/">
+      {picture("maison-entree", "", 900, 1200, [480, 900], "(max-width: 960px) 92vw, 560px")}
       <div class="dtxt"><span class="eyebrow">Je veux vendre</span><h2>Vente immobilière</h2><p>Estimation gratuite et accompagnement jusqu’à la signature, avec le réseau MACLÈS.</p><span class="go">Estimer mon bien {arrow()}</span></div>
     </a>
   </div>
