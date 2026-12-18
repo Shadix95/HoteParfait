@@ -2,7 +2,7 @@
 from html import escape
 
 from layout import (SITE, UPDATED, PHONE, PHONE_INTL, EMAIL, INSTAGRAM, WHATSAPP, BUSINESS, page, icon, arrow, stars,
-                    band, page_head, contact_form, breadcrumb, crumbs_html, wa_icon, ig_icon, picture)
+                    band, page_head, contact_form, breadcrumb, crumbs_html, wa_icon, ig_icon, picture, AGENT, AGENCY, agent_legal)
 from data import SERVICES, PLANS, REVIEWS, FAQ, DEPTS, AREA
 from layout import PHONE as _P
 
@@ -86,12 +86,12 @@ def home(add):
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="chip rv">Conciergerie et immobilier · Toute l’Île-de-France et l’Oise</span>
+      <span class="chip rv">Conciergerie et vente immobilière · Toute l’Île-de-France et l’Oise</span>
       <h1 class="rv d1">Votre sérénité, <span>notre priorité.</span></h1>
-      <p class="lead rv d2">Nous gérons votre location courte durée de A à Z : ménage, accueil, communication et optimisation des revenus. Chaque bien traité comme le nôtre. <strong>Moins de stress, plus de revenus.</strong></p>
+      <p class="lead rv d2">Louer en courte durée ou vendre : nous gérons votre location de A à Z, ou nous vous accompagnons jusqu’à la vente. Chaque bien traité comme le nôtre. <strong>Un seul interlocuteur, deux métiers.</strong></p>
       <div class="btn-row rv d3">
         <a class="btn btn-dark" href="/contact/">Obtenir mon devis gratuit {arrow()}</a>
-        <a class="btn btn-light" href="/tarifs/">Voir les tarifs</a>
+        <a class="btn btn-light" href="/vente/">Faire estimer mon bien</a>
       </div>
       <a class="trust rv d3" href="#avis" style="text-decoration:none">
         <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#1c2431"></i><i style="background:#b39a6e"></i><i style="background:#1c2431"></i></span>
@@ -103,6 +103,18 @@ def home(add):
       <div class="float f1"><b>7j/7</b><small>assistance voyageurs</small></div>
       <div class="float f2"><b>+30%</b><small>de revenus en moyenne (estimation)</small></div>
     </div>
+  </div>
+</section>
+
+<section class="duo" aria-label="Nos deux métiers">
+  <div class="wrap duogrid">
+    <a class="dcard rv" href="/services/">
+      {picture("logement-spa", "", 900, 1600, [480, 900], "(max-width: 960px) 92vw, 560px")}
+      <div class="dtxt"><span class="eyebrow">Je veux louer</span><h2>Conciergerie Airbnb</h2><p>Nous gérons votre location courte durée de A à Z. Vous encaissez, sereinement.</p><span class="go">Découvrir la conciergerie {arrow()}</span></div>
+    </a>
+    <a class="dcard alt rv d1" href="/vente/">
+      <div class="dtxt"><span class="eyebrow">Je veux vendre</span><h2>Vente immobilière</h2><p>Estimation gratuite et accompagnement jusqu’à la signature, avec le réseau MACLÈS.</p><span class="go">Estimer mon bien {arrow()}</span></div>
+    </a>
   </div>
 </section>
 
@@ -389,19 +401,21 @@ def about(add):
     <div>
       {crumbs_html(trail)}
       <span class="eyebrow">À propos</span>
-      <h1>Une conciergerie présente partout en Île-de-France.</h1>
-      <p class="lead">HôteParfait est une conciergerie de location courte durée et une activité de conseil immobilier, dirigée par Lucas Azer. Notre promesse tient en une phrase : votre sérénité, notre priorité.</p>
+      <h1>Un seul interlocuteur, deux métiers.</h1>
+      <p class="lead">Je m’appelle Lucas Azer. J’ai fondé HôteParfait pour offrir aux propriétaires un seul interlocuteur de confiance, qu’ils veuillent louer leur bien en courte durée ou le vendre. Notre promesse tient en une phrase : votre sérénité, notre priorité.</p>
     </div>
-    <div class="brandcard rv">
-      <img src="/images/logo.png" alt="" width="120" height="120">
-      <p class="bq">« Chaque bien traité<br><em>comme le nôtre.</em> »</p>
-      <p class="bs">L’équipe HôteParfait</p>
-    </div>
+    <figure class="agentcard rv">
+      {picture("lucas-azer", "Lucas Azer, fondateur d’HôteParfait", 800, 1000, [400, 800], "(max-width: 960px) 300px, 380px", lazy=False, fallback="/images/lucas-azer.jpg")}
+      <figcaption><b>Lucas Azer</b><small>Fondateur d’HôteParfait · Agent commercial en immobilier (MACLÈS)</small></figcaption>
+    </figure>
   </div>
 </section>
 <section class="sec" style="padding-top:60px">
   <div class="narrow prose rv">
-    <h2 style="margin-top:0">Pourquoi HôteParfait ?</h2>
+    <h2 style="margin-top:0">Mon parcours</h2>
+    <p>Depuis près de deux ans, je travaille au quotidien dans l’immobilier, entre la gestion de locations courte durée et la vente, comme agent commercial indépendant du réseau MACLÈS.</p>
+    <p>Ce qui me motive : voir un propriétaire soulagé parce que son bien est entre de bonnes mains, et l’aider à prendre la bonne décision pour son patrimoine. Louer ou vendre, il n’y a pas de réponse toute faite ; il y a votre situation, vos projets, et un conseil honnête.</p>
+    <h2>Pourquoi HôteParfait ?</h2>
     <p>Louer son logement sur Airbnb ou Booking peut rapporter bien plus qu’une location classique. Mais entre les messages des voyageurs, les arrivées à toute heure, le ménage, le linge et les imprévus, la gestion prend vite tout votre temps.</p>
     <p>HôteParfait est né pour ça : prendre en charge tout le quotidien de votre location, pour que vous en gardiez uniquement les revenus et la tranquillité. Nous travaillons aussi bien avec des propriétaires d’un studio qu’avec des propriétaires de plusieurs logements, avec des formules adaptées à chacun.</p>
   </div>
@@ -422,10 +436,10 @@ def about(add):
 {band("Faisons connaissance.", "Un appel ou un message suffit pour parler de votre logement et voir si nous sommes faits pour travailler ensemble.")}
 '''
     ld = {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/a-propos/", "inLanguage": "fr-FR",
-          "about": {"@id": SITE + "/#business"}, "dateModified": UPDATED}
+          "about": {"@id": SITE + "/#business"}, "mainEntity": {"@id": SITE + "/#lucas-azer"}, "dateModified": UPDATED}
     add("/a-propos/", page("/a-propos/", "À propos d’HôteParfait, conciergerie Airbnb en Île-de-France",
                            "HôteParfait, conciergerie courte durée et conseil immobilier dirigée par Lucas Azer, avec une équipe répartie dans toute l’Île-de-France et l’Oise.",
-                           body, jsonld=[ld, reviews_ld(), breadcrumb(trail)]))
+                           body, jsonld=[ld, person_ld(), reviews_ld(), breadcrumb(trail)]))
 
 
 # ======================================================================
@@ -467,6 +481,118 @@ def contact(add):
     add("/contact/", page("/contact/", "Contact, devis gratuit et FAQ | HôteParfait",
                           "Demandez votre devis gratuit de conciergerie Airbnb et trouvez les réponses à vos questions : tarifs, zones, ménage, réglementation. Réponse sous 24 h.",
                           body, jsonld=[ld, faq_ld(FAQ, "/contact/"), breadcrumb(trail)]))
+
+
+# ======================================================================
+def person_ld():
+    return {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#lucas-azer", "name": "Lucas Azer",
+            "jobTitle": "Fondateur d’HôteParfait · Agent commercial indépendant en immobilier (réseau MACLÈS)",
+            "image": SITE + "/images/lucas-azer.jpg", "worksFor": {"@id": SITE + "/#business"},
+            "affiliation": {"@type": "RealEstateAgent", "name": "MACLÈS (CONSEIL IMMOBILIER)", "url": "https://www.macles.fr",
+                            "address": {"@type": "PostalAddress", "streetAddress": "85 avenue Général Galliéni", "postalCode": "93380",
+                                        "addressLocality": "Pierrefitte-sur-Seine", "addressCountry": "FR"}}}
+
+
+VENTE_FAQ = [
+    ("L’estimation de mon bien est-elle vraiment gratuite ?",
+     "Oui. Nous visitons votre bien, analysons les ventes récentes du secteur et vous remettons une estimation argumentée, sans engagement."),
+    ("Pourquoi passer par un agent commercial plutôt qu’une agence ?",
+     "Vous avez un interlocuteur unique, disponible, qui suit votre vente de A à Z, avec l’appui juridique et la diffusion de l’agence MACLÈS, titulaire de la carte professionnelle."),
+    ("Combien coûtent vos honoraires ?",
+     "Les honoraires sont ceux du barème de l’agence MACLÈS, consultable en ligne. Ils sont précisés dans le mandat avant toute signature et ne sont dus qu’en cas de vente."),
+    ("Je ne sais pas s’il vaut mieux louer ou vendre, pouvez-vous m’aider ?",
+     "C’est justement notre double métier. Nous comparons ce que votre bien rapporterait en location courte durée avec ce qu’il vaut à la vente, puis nous vous conseillons en toute transparence."),
+    ("Où intervenez-vous pour la vente ?",
+     "Dans toute l’Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) et dans l’Oise (60), les mêmes secteurs que la conciergerie."),
+]
+
+
+def vente(add):
+    trail = [("Vente immobilière", "/vente/")]
+    why = [("trending", "Estimation gratuite et argumentée", "Visite du bien, étude des ventes récentes du quartier et prix juste, pour vendre au bon prix sans perdre de temps."),
+           ("camera", "Mise en valeur soignée", "Le même savoir-faire que pour nos locations : photos soignées, annonce rédigée pour donner envie, présentation du bien."),
+           ("messages-square", "Diffusion et visites", "Diffusion sur le site MACLÈS, SeLoger et Leboncoin, visites organisées et acquéreurs sélectionnés."),
+           ("key-round", "Un seul interlocuteur", "De l’estimation à la signature chez le notaire, avec l’appui juridique de l’agence MACLÈS.")]
+    wcards = "".join(f'<article class="card rv d{i % 3}"><span class="ico">{icon(ic)}</span><h3>{t}</h3><p class="sub">{d}</p></article>' for i, (ic, t, d) in enumerate(why))
+    steps = [("Estimation", "Visite et estimation gratuite de votre bien."), ("Mandat", "Signature du mandat de vente avec l’agence MACLÈS."),
+             ("Mise en valeur", "Photos, annonce, diffusion sur les grands portails."), ("Visites & offres", "Visites, négociation et sélection de l’acquéreur."),
+             ("Signature", "Compromis puis acte authentique chez le notaire.")]
+    st = "".join(f'<li class="rv d{i % 4}"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
+    body = f'''<section class="xhero texture-bg">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      {crumbs_html(trail)}
+      <span class="eyebrow rv">Vente immobilière · Réseau MACLÈS</span>
+      <h1 class="rv d1">Vendez votre bien, <em>sereinement.</em></h1>
+      <span class="rule rv d2"></span>
+      <p class="lead rv d2">Estimation gratuite, mise en valeur, visites, négociation : je vous accompagne jusqu’à la signature, partout en Île-de-France et dans l’Oise, avec l’appui de l’agence MACLÈS.</p>
+      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/?projet=estimation">Estimer mon bien gratuitement {arrow()}</a><a class="btn btn-ghost-light" href="#louer-ou-vendre">Louer ou vendre ?</a></div>
+    </div>
+    <figure class="agentcard rv d2">
+      {picture("lucas-azer", "Lucas Azer, fondateur d’HôteParfait et agent commercial en immobilier", 800, 1000, [400, 800], "(max-width: 960px) 300px, 360px", lazy=False, fallback="/images/lucas-azer.jpg")}
+      <figcaption><b>Lucas Azer</b><small>Agent commercial indépendant en immobilier · réseau MACLÈS</small></figcaption>
+    </figure>
+  </div>
+  <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#accompagnement">Mon accompagnement</a><a href="#etapes">Les étapes</a><a href="#louer-ou-vendre">Louer ou vendre ?</a><a href="#honoraires">Honoraires</a></div></nav>
+</section>
+<section class="sec" id="accompagnement">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Mon accompagnement</span><h2>Vendre au bon prix, sans stress.</h2>
+      <p>Une vente immobilière se joue sur le prix, la présentation et le suivi. Je m’occupe des trois.</p></div>
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">{wcards}</div>
+  </div>
+</section>
+<section class="sec navy" id="etapes">
+  <div class="wrap method">
+    <div>
+      <span class="eyebrow rv">Les étapes</span>
+      <h2 class="rv">De l’estimation à la signature.</h2>
+      <p class="intro rv">Cinq étapes claires, un interlocuteur unique à chaque moment.</p>
+      <ol class="steps">{st}</ol>
+    </div>
+    <div class="brandcard rv d1">
+      <img src="/images/logo.png" alt="" width="120" height="120" loading="lazy">
+      <p class="bq">« Un seul interlocuteur,<br><em>du premier rendez-vous à la signature.</em> »</p>
+      <p class="bs">Lucas Azer · HôteParfait × MACLÈS</p>
+    </div>
+  </div>
+</section>
+<section class="sec sky" id="louer-ou-vendre">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Notre double métier</span><h2>Louer ou vendre ?</h2>
+      <p>Parce que nous faisons les deux, nous comparons honnêtement les deux options pour votre bien, sans parti pris.</p></div>
+    <div class="duo2">
+      <article class="rv"><span class="ico">{icon("key-round")}</span><h3>Louer en courte durée</h3>
+        {checks(["Vous gardez votre bien et son potentiel de valorisation", "Des revenus réguliers, gérés de A à Z par notre conciergerie", "Idéal pour un bien bien situé, que vous souhaitez conserver"])}
+        <a class="more" href="/services/">Découvrir la conciergerie {arrow()}</a></article>
+      <article class="rv d1 hot"><span class="ico">{icon("home")}</span><h3>Vendre votre bien</h3>
+        {checks(["Vous récupérez votre capital pour un autre projet", "Une estimation juste et une vente suivie jusqu’au notaire", "Idéal pour un bien que vous ne souhaitez plus gérer"])}
+        <a class="more" href="/contact/?projet=estimation">Faire estimer mon bien {arrow()}</a></article>
+    </div>
+  </div>
+</section>
+<section class="sec" id="honoraires">
+  <div class="narrow">
+    <div class="sec-head rv"><span class="eyebrow">Honoraires et informations légales</span><h2>En toute transparence.</h2>
+      <p>Les honoraires appliqués sont ceux du barème de l’agence MACLÈS. Ils sont précisés dans le mandat avant toute signature.</p></div>
+    <p class="center rv"><a class="btn btn-dark" href="{AGENCY["fees"]}" target="_blank" rel="noopener">Consulter le barème des honoraires {arrow()}</a></p>
+    <p class="legalbox rv">{agent_legal()}</p>
+  </div>
+</section>
+<section class="sec sky" style="padding-top:80px">
+  <div class="narrow">
+    <div class="sec-head rv"><span class="eyebrow">Questions</span><h2>Vendre avec nous : vos questions</h2></div>
+    <div class="rv">{faq_block(VENTE_FAQ)}</div>
+  </div>
+</section>
+<div style="height:110px"></div>
+{band("Combien vaut votre bien ?", "Demandez votre estimation gratuite : nous vous répondons sous 24 h, sans engagement.", primary=("Estimer mon bien gratuitement", "/contact/?projet=estimation"))}
+'''
+    svc = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/vente/#service", "name": "Vente immobilière et estimation gratuite",
+           "serviceType": "Transaction immobilière", "provider": {"@id": SITE + "/#lucas-azer"}, "areaServed": BUSINESS["areaServed"], "url": SITE + "/vente/"}
+    add("/vente/", page("/vente/", "Vente immobilière et estimation gratuite | HôteParfait × MACLÈS",
+                        "Vendez votre bien en Île-de-France et dans l’Oise : estimation gratuite, mise en valeur, visites et suivi jusqu’au notaire, avec Lucas Azer, agent commercial du réseau MACLÈS.",
+                        body, jsonld=[svc, person_ld(), faq_ld(VENTE_FAQ, "/vente/"), breadcrumb(trail)], body_class="xtop"))
 
 
 # ======================================================================

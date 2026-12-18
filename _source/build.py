@@ -9,7 +9,7 @@ import shutil
 import sys
 from html import escape
 
-from layout import (SITE, UPDATED, PHONE, PHONE_INTL, EMAIL, INSTAGRAM, WHATSAPP, BUSINESS, page, icon, arrow, stars,
+from layout import (agent_legal, SITE, UPDATED, PHONE, PHONE_INTL, EMAIL, INSTAGRAM, WHATSAPP, BUSINESS, page, icon, arrow, stars,
                     band, page_head, contact_form, breadcrumb, crumbs_html, wa_icon, ig_icon)
 from data import SERVICES, PLANS, REVIEWS, FAQ, DEPTS, AREA
 import pages_main
@@ -30,6 +30,8 @@ def legal():
 <p>Le présent site est édité par <strong>HôteParfait</strong>, entreprise individuelle (auto-entrepreneur).</p>
 <ul><li>Représentant légal : Lucas Azer</li><li>Adresse : 27 rue de Soisy, 95600 Eaubonne, France</li><li>SIRET : 940 430 341 00021</li>
 <li>Numéro de TVA : TVA non applicable, article 293 B du Code général des impôts</li><li>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Téléphone : <a href="tel:{PHONE_INTL}">{PHONE}</a></li></ul>
+<h2>Activité de transaction immobilière</h2>
+<p>{agent_legal()}</p>
 <h2>2. Directeur de la publication</h2>
 <p>Le directeur de la publication est Lucas Azer, en qualité de représentant de HôteParfait.</p>
 <h2>3. Hébergement</h2>
@@ -100,7 +102,7 @@ def notfound():
 # ======================================================================
 # FICHIERS SEO : sitemap, llms.txt, fichiers pour les IA
 # ======================================================================
-PRIORITY = {"/": "1.0", "/services/": "0.9", "/tarifs/": "0.9", "/contact/": "0.8",
+PRIORITY = {"/": "1.0", "/services/": "0.9", "/vente/": "0.9", "/tarifs/": "0.9", "/contact/": "0.8",
             "/a-propos/": "0.6", "/reserver/": "0.7", "/mentions-legales/": "0.2", "/politique-de-confidentialite/": "0.2"}
 
 
@@ -119,7 +121,7 @@ def seo_files(out):
     plan_lines = "\n".join(f"- {p['name']} : " + (f"à partir de {p['price']} des revenus locatifs. " if p['note'] else "sur devis. ") + p['sub'] for p in PLANS)
     llms = f"""# HôteParfait
 
-> HôteParfait est une conciergerie de location courte durée (Airbnb, Booking) et une activité de conseil immobilier en Île-de-France et dans l'Oise. Elle gère de A à Z les logements des propriétaires : annonce, prix, réservations, accueil des voyageurs, ménage, linge, maintenance et suivi des revenus.
+> HôteParfait est une conciergerie de location courte durée (Airbnb, Booking) et une activité de vente immobilière en Île-de-France et dans l'Oise : son fondateur, Lucas Azer, est agent commercial indépendant du réseau MACLÈS (Pierrefitte-sur-Seine). Elle gère de A à Z les logements des propriétaires : annonce, prix, réservations, accueil des voyageurs, ménage, linge, maintenance et suivi des revenus.
 
 Zone d'intervention : toute l'Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) et l'Oise (60), avec une équipe répartie sur le territoire.
 Assistance voyageurs 7 jours sur 7. Devis gratuit et sans engagement, réponse sous 24 h.
@@ -137,6 +139,7 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
 
 - [Accueil]({SITE}/) : présentation, services, méthode, formules, avis.
 - [Services]({SITE}/services/) : détail des services, méthode et zones d'intervention (9 départements).
+- [Vente immobilière]({SITE}/vente/) : estimation gratuite et accompagnement à la vente (Lucas Azer, agent commercial du réseau MACLÈS).
 - [Tarifs]({SITE}/tarifs/) : formules, comparatif, exemple de calcul et questions sur les tarifs.
 - [À propos]({SITE}/a-propos/) : qui est HôteParfait, notre équipe, nos engagements et les avis clients.
 - [Contact et FAQ]({SITE}/contact/) : formulaire de devis, téléphone, WhatsApp, e-mail et questions fréquentes.
@@ -179,7 +182,7 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
 
 # ======================================================================
 def main(out):
-    for f in (pages_main.home, pages_main.services, pages_main.tarifs, pages_main.about, pages_main.contact, pages_main.reserver):
+    for f in (pages_main.home, pages_main.services, pages_main.vente, pages_main.tarifs, pages_main.about, pages_main.contact, pages_main.reserver):
         f(add)
     legal(); notfound()
 
