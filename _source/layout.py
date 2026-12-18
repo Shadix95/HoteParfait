@@ -5,14 +5,14 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218g"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261218i"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
 EMAIL = "hoteparfait1@gmail.com"
 INSTAGRAM = "https://www.instagram.com/hoteparfait"
 WHATSAPP = "https://wa.me/33666936860"
-OG_IMAGE = SITE + "/opengraph-image"
+OG_IMAGE = SITE + "/images/partage-hoteparfait.jpg"
 
 # Activité de transaction (agent commercial du réseau MACLÈS) — à compléter avant mise en ligne
 AGENT = {
@@ -150,7 +150,7 @@ def header(path):
         cur = ' aria-current="page"' if path == href else ""
         items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     cur = ' aria-current="page"' if path == "/reserver/" else ""
-    items.append(f'<li><a class="pill" href="/reserver/"{cur}>{icon("calendar")}Réserver</a></li>')
+    items.append(f'<li><a class="rsv" href="/reserver/"{cur}>{icon("calendar")}Réserver</a></li>')
     items.append('<li class="m-cta"><a href="/contact/">Devis gratuit</a></li>')
     return f'''<header class="top">
   <div class="wrap">
@@ -211,15 +211,24 @@ def footer():
     </div>
     <div class="legal">
       <p>© 2026 HôteParfait. Tous droits réservés. · Mis à jour le <time datetime="{UPDATED}">17 décembre 2026</time></p>
-      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
+      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/conditions-generales-utilisation/">CGU</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
     </div>
   </div>
 </footer>'''
 
 
+# Jeton Cloudflare Web Analytics (gratuit, sans cookies, pas de bandeau nécessaire). Vide = pas de mesure.
+ANALYTICS_TOKEN = ""
+
+
+def analytics():
+    if not ANALYTICS_TOKEN:
+        return ""
+    return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{ANALYTICS_TOKEN}"}}\'></script>'
+
+
 def fabs():
     return f'''<aside class="fabs" aria-label="Contact rapide">
-  <a class="fab ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{ig_icon()}<span>Suivez-nous sur Instagram</span></a>
   <a class="fab wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp (nouvel onglet)">{wa_icon()}<span>Écrivez-nous sur WhatsApp</span></a>
 </aside>'''
 
@@ -285,6 +294,7 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 {fabs() if floating else ""}
 {mobile_bar() if (floating and path != "/contact/") else ""}
 <script src="/assets/site.js?v={VERSION}" defer></script>
+{analytics()}
 </body>
 </html>
 '''

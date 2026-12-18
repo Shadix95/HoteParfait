@@ -713,3 +713,10 @@ button,summary,select{cursor:pointer}
 mark{background:#ffe08a;color:#1c2431;padding:0 4px;border-radius:4px}
 @media (max-width:960px){.duogrid,.duo2{grid-template-columns:1fr}.dcard{min-height:320px}.agentcard{justify-self:start;width:min(100%,320px)}.agentcard figcaption{left:12px}}
 .dcard img[src*="maison-entree"]{object-position:50% 68%}
+/* Réserver : lien discret (un seul bouton principal par écran : « Devis gratuit ») */
+.menu a.rsv{display:inline-flex;align-items:center;gap:7px;color:var(--gold-text);font-weight:500}
+.menu a.rsv svg{width:15px;height:15px}
+.xtop .top:not(.scrolled) .menu a.rsv,.night .menu a.rsv{color:var(--gold-light)}
+@media (max-width:1060px){.xtop .top:not(.scrolled) .nav .menu a.rsv{color:var(--gold-text)}}
+/* En-têtes de page visibles tout de suite (meilleur temps d'affichage, LCP) */
+.js :is(.hero,.xhero,.phead,.chero) .rv{opacity:1;transform:none;transition:none}

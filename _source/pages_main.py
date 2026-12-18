@@ -110,11 +110,11 @@ def home(add):
 <section class="duo" aria-label="Nos deux métiers">
   <div class="wrap duogrid">
     <a class="dcard rv" href="/services/">
-      {picture("logement-spa", "", 900, 1600, [480, 900], "(max-width: 960px) 92vw, 560px")}
+      {picture("logement-spa", "", 900, 1600, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
       <div class="dtxt"><span class="eyebrow">Je veux louer</span><h2>Conciergerie Airbnb</h2><p>Nous gérons votre location courte durée de A à Z. Vous encaissez, sereinement.</p><span class="go">Découvrir la conciergerie {arrow()}</span></div>
     </a>
     <a class="dcard rv d1" href="/vente/">
-      {picture("maison-entree", "", 900, 1200, [480, 900], "(max-width: 960px) 92vw, 560px")}
+      {picture("maison-entree", "", 900, 1200, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
       <div class="dtxt"><span class="eyebrow">Je veux vendre</span><h2>Vente immobilière</h2><p>Estimation gratuite et accompagnement jusqu’à la signature, avec le réseau MACLÈS.</p><span class="go">Estimer mon bien {arrow()}</span></div>
     </a>
   </div>
@@ -213,7 +213,7 @@ def home(add):
                "inLanguage": "fr-FR", "dateModified": UPDATED, "publisher": {"@id": SITE + "/#business"}}
     add("/", page("/", "Conciergerie Airbnb Île-de-France et Oise | HôteParfait",
                   "Conciergerie Airbnb et Booking dans toute l’Île-de-France et l’Oise : gestion de A à Z, ménage, accueil des voyageurs, revenus optimisés. Devis gratuit.",
-                  body, jsonld=[BUSINESS, website, faq_ld(FAQ[:4], "/"), reviews_ld()], preload_img="/images/home-3678955_1280.jpg"))
+                  body, jsonld=[BUSINESS, website, faq_ld(FAQ[:4], "/")]))
 
 
 # ======================================================================
@@ -441,7 +441,7 @@ def about(add):
           "about": {"@id": SITE + "/#business"}, "mainEntity": {"@id": SITE + "/#lucas-azer"}, "dateModified": UPDATED}
     add("/a-propos/", page("/a-propos/", "À propos d’HôteParfait, conciergerie Airbnb en Île-de-France",
                            "HôteParfait, conciergerie courte durée et conseil immobilier dirigée par Lucas Azer, avec une équipe répartie dans toute l’Île-de-France et l’Oise.",
-                           body, jsonld=[ld, person_ld(), reviews_ld(), breadcrumb(trail)]))
+                           body, jsonld=[ld, person_ld(), breadcrumb(trail)]))
 
 
 # ======================================================================
