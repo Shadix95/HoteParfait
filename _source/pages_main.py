@@ -1,3 +1,4 @@
+import os
 """Pages principales : accueil, services & tarifs, zones, à propos, contact, FAQ, réserver."""
 from html import escape
 
@@ -518,8 +519,13 @@ def vente(add):
              ("Mise en valeur", "Photos, annonce, diffusion sur les grands portails."), ("Visites & offres", "Visites, négociation et sélection de l’acquéreur."),
              ("Signature", "Compromis puis acte authentique chez le notaire.")]
     st = "".join(f'<li class="rv d{i % 4}"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
-    body = f'''<section class="xhero texture-bg">
-  <div class="wrap grid2" style="align-items:center">
+    vl = [("trending", "Estimation gratuite"), ("camera", "Photos et annonce soignées"), ("messages-square", "Diffusion et visites"), ("shield-check", "Négociation des offres"), ("key-round", "Suivi jusqu’au notaire")]
+    vlist = "".join(f'<li><a href="#accompagnement"><i>{icon(ic)}</i><span>{t}</span><small>0{i + 1}</small></a></li>' for i, (ic, t) in enumerate(vl))
+    house = os.path.exists(os.path.join(os.path.dirname(__file__), "static", "images", "maison-vente.jpg"))
+    bg = f'<div class="bgimg">{picture("maison-vente", "", 1600, 1067, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>' if house else ""
+    body = f'''<section class="xhero">
+  {bg}
+  <div class="wrap grid2">
     <div>
       {crumbs_html(trail)}
       <span class="eyebrow rv">Vente immobilière · Réseau MACLÈS</span>
@@ -528,10 +534,10 @@ def vente(add):
       <p class="lead rv d2">Estimation gratuite, mise en valeur, visites, négociation : je vous accompagne jusqu’à la signature, partout en Île-de-France et dans l’Oise, avec l’appui de l’agence MACLÈS.</p>
       <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/?projet=estimation">Estimer mon bien gratuitement {arrow()}</a><a class="btn btn-ghost-light" href="#louer-ou-vendre">Louer ou vendre ?</a></div>
     </div>
-    <figure class="agentcard rv d2">
-      {picture("lucas-azer", "Lucas Azer, fondateur d’HôteParfait et agent commercial en immobilier", 800, 1000, [400, 800], "(max-width: 960px) 300px, 360px", lazy=False, fallback="/images/lucas-azer.jpg")}
-      <figcaption><b>Lucas Azer</b><small>Agent commercial indépendant en immobilier · réseau MACLÈS</small></figcaption>
-    </figure>
+    <div class="glass rv d2">
+      <span class="t">Votre vente, de A à Z</span>
+      <ul class="svclist">{vlist}</ul>
+    </div>
   </div>
   <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#accompagnement">Mon accompagnement</a><a href="#etapes">Les étapes</a><a href="#louer-ou-vendre">Louer ou vendre ?</a><a href="#honoraires">Honoraires</a></div></nav>
 </section>
