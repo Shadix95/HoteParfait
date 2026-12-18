@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218i"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261218j"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -150,7 +150,7 @@ def header(path):
         cur = ' aria-current="page"' if path == href else ""
         items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     cur = ' aria-current="page"' if path == "/reserver/" else ""
-    items.append(f'<li><a class="rsv" href="/reserver/"{cur}>{icon("calendar")}Réserver</a></li>')
+    items.append(f'<li><a class="pill" href="/reserver/"{cur}>{icon("calendar")}Réserver</a></li>')
     items.append('<li class="m-cta"><a href="/contact/">Devis gratuit</a></li>')
     return f'''<header class="top">
   <div class="wrap">
@@ -229,6 +229,7 @@ def analytics():
 
 def fabs():
     return f'''<aside class="fabs" aria-label="Contact rapide">
+  <a class="fab ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{ig_icon()}<span>Suivez-nous sur Instagram</span></a>
   <a class="fab wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp (nouvel onglet)">{wa_icon()}<span>Écrivez-nous sur WhatsApp</span></a>
 </aside>'''
 
@@ -242,14 +243,19 @@ def mobile_bar():
 </nav>'''
 
 
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE, "name": "HôteParfait",
+           "inLanguage": "fr-FR", "dateModified": UPDATED, "publisher": {"@id": SITE + "/#business"}}
+
+
 def page(path, title, description, body, jsonld=(), body_class="", floating=True, robots="index,follow", preload_img=None):
     canonical = SITE + path
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "@id": canonical + "#page", "url": canonical, "name": title,
                "description": description, "inLanguage": "fr-FR", "dateModified": UPDATED, "isPartOf": {"@id": SITE + "/#website"},
                "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}}
+    base = [] if any(isinstance(o, dict) and o.get("@id") == SITE + "/#business" for o in jsonld) else [BUSINESS, WEBSITE]
     ld = "".join(
         f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False, separators=(",", ":"))}</script>\n'
-        for o in list(jsonld) + ([webpage] if robots.startswith("index") else []))
+        for o in (base if robots.startswith("index") else []) + list(jsonld) + ([webpage] if robots.startswith("index") else []))
     pre = f'<link rel="preload" as="image" href="{preload_img}" fetchpriority="high">\n' if preload_img else ""
     cls = f' class="{body_class}"' if body_class else ""
     t = escape(title)
