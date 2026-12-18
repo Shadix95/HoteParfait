@@ -96,7 +96,7 @@ def home(add):
       </div>
       <a class="trust rv d3" href="#avis" style="text-decoration:none">
         <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#1c2431"></i><i style="background:#b39a6e"></i><i style="background:#1c2431"></i></span>
-        <span>{stars()}Des propriétaires sereins, des voyageurs ravis · <u>lire les avis</u></span>
+        <span>{stars()}Avis Google 5/5 · <u>lire les avis</u></span>
       </a>
     </div>
     <div class="photo rv d2">
@@ -199,7 +199,7 @@ def home(add):
     <div class="sec-head rv">
       <span class="eyebrow">Ils nous font confiance</span>
       <h2>Les avis de nos clients</h2>
-      <p>Propriétaires et voyageurs racontent leur expérience avec HôteParfait.</p>
+      <p>Avis Google 5/5, publiés tels quels par nos voyageurs.</p>
     </div>
     {review_cards()}
     <p class="after"><a class="btn btn-gold" href="/contact/">Rejoindre nos propriétaires sereins {arrow()}</a></p>
@@ -431,7 +431,7 @@ def about(add):
 <section class="sec" id="avis">
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Avis clients</span><h2>Ce qu’en disent nos clients</h2>
-      <p>Propriétaires et voyageurs racontent leur expérience avec HôteParfait.</p></div>
+      <p>Avis Google 5/5, publiés tels quels par nos voyageurs.</p></div>
     {review_cards()}
   </div>
 </section>

@@ -79,10 +79,11 @@ PLANS = [
     },
 ]
 
+# Vrais avis Google (décembre 2026), reproduits tels quels
 REVIEWS = [
-    ("HôteParfait a pris en charge mon appartement et tout s’est déroulé sans stress. Propreté impeccable et réservations simplifiées.", "Karim B.", "Propriétaire"),
-    ("Équipe réactive et très professionnelle. Les voyageurs commentent toujours la qualité du linge et de l’accueil.", "Sophie M.", "Propriétaire"),
-    ("Accueil chaleureux et logement impeccable. Les petites attentions (linge propre, guide local) ont fait la différence.", "Thomas L.", "Voyageur"),
+    ("Je viens sur Paris tous les mois pour mes déplacements et je passe régulièrement par HôteParfait pour mes logements. À chaque fois, tout se passe super bien.", "Enzo C.", "Voyageur · avis Google"),
+    ("Excellent séjour ! L’appartement était impeccable, propre et parfaitement conforme à la description.", "Ilona C.", "Voyageuse · avis Google"),
+    ("Logement bien agencé et très propre. Équipe jeune et réactive.", "Mohamed", "Voyageur · avis Google"),
 ]
 
 FAQ = [
