@@ -18,39 +18,39 @@
   "departments": [
     {
       "name": "Paris (75)",
-      "url": "https://hoteparfait.com/services/#paris"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Seine-et-Marne (77)",
-      "url": "https://hoteparfait.com/services/#seine-et-marne"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Yvelines (78)",
-      "url": "https://hoteparfait.com/services/#yvelines"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Essonne (91)",
-      "url": "https://hoteparfait.com/services/#essonne"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Hauts-de-Seine (92)",
-      "url": "https://hoteparfait.com/services/#hauts-de-seine"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Seine-Saint-Denis (93)",
-      "url": "https://hoteparfait.com/services/#seine-saint-denis"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Val-de-Marne (94)",
-      "url": "https://hoteparfait.com/services/#val-de-marne"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Val-d’Oise (95)",
-      "url": "https://hoteparfait.com/services/#val-d-oise"
+      "url": "https://hoteparfait.com/services/#zones"
     },
     {
       "name": "Oise (60)",
-      "url": "https://hoteparfait.com/services/#oise"
+      "url": "https://hoteparfait.com/services/#zones"
     }
   ],
   "contact": {

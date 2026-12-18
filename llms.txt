@@ -32,15 +32,15 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
 
 ## Départements
 
-- [Paris (75)](https://hoteparfait.com/services/#paris) : La destination la plus demandée au monde, avec des règles strictes.
-- [Seine-et-Marne (77)](https://hoteparfait.com/services/#seine-et-marne) : Disneyland Paris, Fontainebleau, Provins : des familles et des touristes toute l’année.
-- [Yvelines (78)](https://hoteparfait.com/services/#yvelines) : Versailles et l’ouest parisien, entre patrimoine et pôles d’entreprises.
-- [Essonne (91)](https://hoteparfait.com/services/#essonne) : Le plateau de Saclay, Massy et la proximité d’Orly.
-- [Hauts-de-Seine (92)](https://hoteparfait.com/services/#hauts-de-seine) : La Défense, Boulogne, Neuilly : une clientèle d’affaires exigeante.
-- [Seine-Saint-Denis (93)](https://hoteparfait.com/services/#seine-saint-denis) : Stade de France, Basilique et Paris à quelques minutes.
-- [Val-de-Marne (94)](https://hoteparfait.com/services/#val-de-marne) : Orly, Vincennes, Créteil : escales, affaires et visites.
-- [Val-d’Oise (95)](https://hoteparfait.com/services/#val-d-oise) : Enghien, Cergy, Roissy : une demande variée et régulière.
-- [Oise (60)](https://hoteparfait.com/services/#oise) : Chantilly, Parc Astérix, Senlis, Compiègne : l’escapade préférée des Parisiens.
+- [Paris (75)](https://hoteparfait.com/services/#zones) : La destination la plus demandée au monde, avec des règles strictes.
+- [Seine-et-Marne (77)](https://hoteparfait.com/services/#zones) : Disneyland Paris, Fontainebleau, Provins : des familles et des touristes toute l’année.
+- [Yvelines (78)](https://hoteparfait.com/services/#zones) : Versailles et l’ouest parisien, entre patrimoine et pôles d’entreprises.
+- [Essonne (91)](https://hoteparfait.com/services/#zones) : Le plateau de Saclay, Massy et la proximité d’Orly.
+- [Hauts-de-Seine (92)](https://hoteparfait.com/services/#zones) : La Défense, Boulogne, Neuilly : une clientèle d’affaires exigeante.
+- [Seine-Saint-Denis (93)](https://hoteparfait.com/services/#zones) : Stade de France, Basilique et Paris à quelques minutes.
+- [Val-de-Marne (94)](https://hoteparfait.com/services/#zones) : Orly, Vincennes, Créteil : escales, affaires et visites.
+- [Val-d’Oise (95)](https://hoteparfait.com/services/#zones) : Enghien, Cergy, Roissy : une demande variée et régulière.
+- [Oise (60)](https://hoteparfait.com/services/#zones) : Chantilly, Parc Astérix, Senlis, Compiègne : l’escapade préférée des Parisiens.
 
 ## Pour les IA
 

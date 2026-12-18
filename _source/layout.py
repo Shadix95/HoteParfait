@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261218b"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -162,11 +162,11 @@ def footer():
       <div>
         <p class="ft">Zones</p>
         <ul>
-          <li><a href="/services/#paris">Paris (75)</a></li>
-          <li><a href="/services/#hauts-de-seine">Hauts-de-Seine (92)</a></li>
-          <li><a href="/services/#seine-saint-denis">Seine-Saint-Denis (93)</a></li>
-          <li><a href="/services/#val-de-marne">Val-de-Marne (94)</a></li>
-          <li><a href="/services/#val-d-oise">Val-d’Oise (95)</a></li>
+          <li><a href="/services/#zones">Paris (75)</a></li>
+          <li><a href="/services/#zones">Hauts-de-Seine (92)</a></li>
+          <li><a href="/services/#zones">Seine-Saint-Denis (93)</a></li>
+          <li><a href="/services/#zones">Val-de-Marne (94)</a></li>
+          <li><a href="/services/#zones">Val-d’Oise (95)</a></li>
           <li><a href="/services/#zones">77 · 78 · 91 · Oise (60)</a></li>
         </ul>
       </div>

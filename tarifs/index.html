@@ -25,7 +25,7 @@
 <link rel="alternate" type="text/plain" title="Résumé pour les IA" href="/llms.txt">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261218b">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://hoteparfait.com/tarifs/#formules","name":"Formules de conciergerie HôteParfait","provider":{"@id":"https://hoteparfait.com/#business"},"url":"https://hoteparfait.com/tarifs/","offers":[{"@type":"Offer","name":"Formule Parfaite","description":"Un coup de main, sans se ruiner. À partir de 10% des revenus locatifs."},{"@type":"Offer","name":"Formule Prémium","description":"On s’occupe de tout, vous profitez. À partir de 15% des revenus locatifs."},{"@type":"Offer","name":"Formule Sur-Mesure","description":"Une offre à votre image. Sur devis."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://hoteparfait.com/tarifs/#faq","url":"https://hoteparfait.com/tarifs/","inLanguage":"fr-FR","dateModified":"2026-12-17","author":{"@id":"https://hoteparfait.com/#business"},"mainEntity":[{"@type":"Question","name":"Combien coûte la conciergerie ?","acceptedAnswer":{"@type":"Answer","text":"La Formule Parfaite démarre à 10 % des revenus locatifs et la Formule Prémium à 15 %. La Formule Sur-Mesure est établie sur devis. La demande de devis est gratuite et sans engagement."}},{"@type":"Question","name":"Le pourcentage est-il le même pour tous les logements ?","acceptedAnswer":{"@type":"Answer","text":"Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."}},{"@type":"Question","name":"Quelle différence entre la Formule Parfaite et la Formule Prémium ?","acceptedAnswer":{"@type":"Answer","text":"La Formule Parfaite couvre l’essentiel : annonce, prix, réservations, communication voyageurs, remise des clés, ménage et linge standard, assistance 7j/7. La Formule Prémium ajoute les photos professionnelles, les consommables, la petite maintenance, un accueil personnalisé, un compte-rendu mensuel des performances et le suivi des avis."}},{"@type":"Question","name":"Comment suis-je informé de mes revenus ?","acceptedAnswer":{"@type":"Answer","text":"Vous recevez un récapitulatif mensuel clair de vos revenus, avec le suivi des dépenses (ménage, réparations). La Formule Prémium inclut en plus un compte-rendu mensuel des performances."}}]}</script>
@@ -46,23 +46,24 @@
 </header>
 <main id="contenu" tabindex="-1">
 <section class="xhero">
-  <div class="wrap grid2" style="align-items:center">
+  <div class="bgimg"><picture><source type="image/webp" srcset="/images/home-3678955_1280-640.webp 640w, /images/home-3678955_1280-960.webp 960w, /images/home-3678955_1280-1280.webp 1280w" sizes="100vw"><img src="/images/home-3678955_1280.jpg" alt="" width="1280" height="908" decoding="async" fetchpriority="high"></picture></div>
+  <div class="wrap grid2">
     <div>
       <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <span aria-current="page">Tarifs</span></nav>
       <span class="eyebrow rv">Tarifs et formules</span>
-      <h1 class="rv d1">Vous gagnez. <em>Alors nous aussi.</em></h1>
+      <h1 class="rv d1">Des tarifs <em>clairs,</em> sans surprise.</h1>
       <span class="rule rv d2"></span>
-      <p class="lead rv d2">Pas d’abonnement, pas de frais fixes : notre rémunération est un pourcentage de vos revenus locatifs. Si votre logement ne rapporte pas, nous ne gagnons rien. Nos intérêts sont alignés sur les vôtres.</p>
-      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/">Estimer mes revenus gratuitement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+      <p class="lead rv d2">Pas d’abonnement, pas de frais fixes : notre rémunération est un pourcentage de vos revenus locatifs. Quand votre logement rapporte, nous sommes rémunérés.</p>
+      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/">Estimer mes revenus gratuitement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="btn btn-ghost-light" href="#comparatif">Comparer les formules</a></div>
     </div>
-    <div class="rv d2">
-      <div class="bignum" aria-hidden="true">10<sup>%</sup></div>
-      <p class="bigcap">À partir de · sur vos revenus locatifs</p>
-      <div class="minip">
-        <a href="#formules"><div><b>Parfaite</b><small>L’essentiel, géré de A à Z</small></div><span>dès 10 %</span></a>
-        <a class="hot" href="#formules"><div><b>Prémium</b><small>Le plus choisi · on s’occupe de tout</small></div><span>dès 15 %</span></a>
-        <a href="#formules"><div><b>Sur-Mesure</b><small>Votre propriété, vos règles</small></div><span>devis</span></a>
-      </div>
+    <div class="glass rv d2">
+      <span class="t">Nos trois formules</span>
+      <ul class="svclist">
+        <li><a href="#formules"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></i><span>Formule Parfaite<small class="sub2">L’essentiel, géré de A à Z</small></span><b class="pr">dès 10 %</b></a></li>
+        <li><a class="hot" href="#formules"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></i><span>Formule Prémium<small class="sub2">Le plus choisi · on s’occupe de tout</small></span><b class="pr">dès 15 %</b></a></li>
+        <li><a href="#formules"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path><rect x="3" y="7" width="18" height="4" rx="1"></rect></svg></i><span>Formule Sur-Mesure<small class="sub2">Votre propriété, vos règles</small></span><b class="pr">devis</b></a></li>
+      </ul>
+      <p class="foot2">Pourcentage appliqué à vos revenus locatifs · devis gratuit et sans engagement</p>
     </div>
   </div>
   <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#formules">Les formules</a><a href="#comparatif">Comparatif détaillé</a><a href="#exemple">Exemple de calcul</a><a href="#questions">Questions</a></div></nav>
@@ -166,11 +167,11 @@
       <div>
         <p class="ft">Zones</p>
         <ul>
-          <li><a href="/services/#paris">Paris (75)</a></li>
-          <li><a href="/services/#hauts-de-seine">Hauts-de-Seine (92)</a></li>
-          <li><a href="/services/#seine-saint-denis">Seine-Saint-Denis (93)</a></li>
-          <li><a href="/services/#val-de-marne">Val-de-Marne (94)</a></li>
-          <li><a href="/services/#val-d-oise">Val-d’Oise (95)</a></li>
+          <li><a href="/services/#zones">Paris (75)</a></li>
+          <li><a href="/services/#zones">Hauts-de-Seine (92)</a></li>
+          <li><a href="/services/#zones">Seine-Saint-Denis (93)</a></li>
+          <li><a href="/services/#zones">Val-de-Marne (94)</a></li>
+          <li><a href="/services/#zones">Val-d’Oise (95)</a></li>
           <li><a href="/services/#zones">77 · 78 · 91 · Oise (60)</a></li>
         </ul>
       </div>
@@ -199,6 +200,6 @@
   <a class="mico wa" href="https://wa.me/33666936860" target="_blank" rel="noopener" aria-label="WhatsApp (nouvel onglet)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.8.7.7-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.6-2-1.3-.4-.5-.8-1-.9-1.3-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2 1 2.4.1.2 1.6 2.5 4 3.4.5.2 1 .4 1.3.4.5.1 1 .1 1.3.1.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"></path></svg></a>
   <a class="mico" href="tel:+33666936860" aria-label="Appeler le 06 66 93 68 60"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg></a>
 </nav>
-<script src="/assets/site.js?v=20261218" defer></script>
+<script src="/assets/site.js?v=20261218b" defer></script>
 </body>
 </html>

@@ -56,7 +56,7 @@ def review_cards():
 
 def dept_tiles():
     return '<div class="dgrid">' + "".join(
-        f'<a class="dtile rv" href="/services/#{d["id"]}"><b>{d["num"]}</b><span>{d["name"]}</span></a>' for d in DEPTS) + "</div>"
+        f'<a class="dtile rv" href="/services/#zones"><b>{d["num"]}</b><span>{d["name"]}</span></a>' for d in DEPTS) + "</div>"
 
 
 def reviews_ld():
@@ -94,7 +94,7 @@ def home(add):
         <a class="btn btn-light" href="/tarifs/">Voir les tarifs</a>
       </div>
       <a class="trust rv d3" href="#avis" style="text-decoration:none">
-        <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#2b4a72"></i><i style="background:#b39a6e"></i><i style="background:#14233b"></i></span>
+        <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#152641"></i><i style="background:#b39a6e"></i><i style="background:#14233b"></i></span>
         <span>{stars()}Des propriétaires sereins, des voyageurs ravis · <u>lire les avis</u></span>
       </a>
     </div>
@@ -276,40 +276,15 @@ def services(add):
 
 # ======================================================================
 def zones_html():
-    """Section « Nos zones » de la page Services : les 9 départements."""
-    bgs = ["", " sky", " white", " navy"]
-    secs = []
-    for i, d in enumerate(DEPTS):
-        bg = bgs[i % 4]
-        text = "".join(f"<p>{escape(t)}</p>" for t in d["text"])
-        cities = '<div class="cities">' + "".join(f"<span>{escape(c)}</span>" for c in d["cities"]) + "</div>"
-        alert = f'<div class="alert"><b>{escape(d["alert"][0])}</b>{escape(d["alert"][1])}</div>' if d.get("alert") else ""
-        zoom = ""
-        if d["zoom"]:
-            zoom = '<div class="zoom">' + "".join(
-                f'<article class="rv"><h3>Zoom sur {escape(z["name"])}</h3><div class="tags">' + "".join(f"<span>{escape(t)}</span>" for t in z["tags"])
-                + f'</div><p>{escape(z["text"])}</p></article>' for z in d["zoom"]) + "</div>"
-        secs.append(f'''<section class="dept{bg}" id="{d["id"]}">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="big" aria-hidden="true">{d["num"]}</span>
-      <div><h2>{escape(d["name"])}</h2><p>{escape(d["tagline"])}</p></div>
-    </div>
-    <div class="split">
-      <div class="prose rv" style="margin-top:0">{text}{alert}</div>
-      <div class="rv d1"><span class="eyebrow">Villes où nous intervenons</span>{cities}</div>
-    </div>
-    {zoom}
-  </div>
-</section>''')
+    """Section « Nos zones » de la page Services : les 9 départements, sans description."""
+    tiles = "".join(f'<div class="dtile static rv"><b>{d["num"]}</b><span>{d["name"]}</span></div>' for d in DEPTS)
     return f'''<section class="sec sky" id="zones">
   <div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">Nos zones</span><h2>Toute l’Île-de-France, et l’Oise.</h2>
-      <p>Notre équipe est répartie sur tout le territoire francilien : il y a toujours quelqu’un près de votre logement pour un accueil, un ménage ou un imprévu. Choisissez votre département. Votre commune n’est pas citée ? <a href="/contact/" style="color:inherit">Demandez-nous</a>, nous étudions chaque demande.</p></div>
-    {dept_tiles()}
+      <p>Notre équipe est répartie sur tout le territoire : il y a toujours quelqu’un près de votre logement pour un accueil, un ménage ou un imprévu. Votre commune n’est pas citée ? <a href="/contact/" style="color:inherit">Demandez-nous</a>.</p></div>
+    <div class="dgrid">{tiles}</div>
   </div>
-</section>
-{"".join(secs)}'''
+</section>'''
 
 
 def zones_ld():
@@ -336,23 +311,24 @@ def tarifs(add):
                           "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
                  FAQ[3], FAQ[7]]
     body = f'''<section class="xhero">
-  <div class="wrap grid2" style="align-items:center">
+  <div class="bgimg">{picture("home-3678955_1280", "", 1280, 908, [640, 960, 1280], "100vw", lazy=False, priority=True)}</div>
+  <div class="wrap grid2">
     <div>
       {crumbs_html(trail)}
       <span class="eyebrow rv">Tarifs et formules</span>
-      <h1 class="rv d1">Vous gagnez. <em>Alors nous aussi.</em></h1>
+      <h1 class="rv d1">Des tarifs <em>clairs,</em> sans surprise.</h1>
       <span class="rule rv d2"></span>
-      <p class="lead rv d2">Pas d’abonnement, pas de frais fixes : notre rémunération est un pourcentage de vos revenus locatifs. Si votre logement ne rapporte pas, nous ne gagnons rien. Nos intérêts sont alignés sur les vôtres.</p>
-      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/">Estimer mes revenus gratuitement {arrow()}</a></div>
+      <p class="lead rv d2">Pas d’abonnement, pas de frais fixes : notre rémunération est un pourcentage de vos revenus locatifs. Quand votre logement rapporte, nous sommes rémunérés.</p>
+      <div class="btn-row rv d3"><a class="btn btn-gold" href="/contact/">Estimer mes revenus gratuitement {arrow()}</a><a class="btn btn-ghost-light" href="#comparatif">Comparer les formules</a></div>
     </div>
-    <div class="rv d2">
-      <div class="bignum" aria-hidden="true">10<sup>%</sup></div>
-      <p class="bigcap">À partir de · sur vos revenus locatifs</p>
-      <div class="minip">
-        <a href="#formules"><div><b>Parfaite</b><small>L’essentiel, géré de A à Z</small></div><span>dès 10 %</span></a>
-        <a class="hot" href="#formules"><div><b>Prémium</b><small>Le plus choisi · on s’occupe de tout</small></div><span>dès 15 %</span></a>
-        <a href="#formules"><div><b>Sur-Mesure</b><small>Votre propriété, vos règles</small></div><span>devis</span></a>
-      </div>
+    <div class="glass rv d2">
+      <span class="t">Nos trois formules</span>
+      <ul class="svclist">
+        <li><a href="#formules"><i>{icon("sparkles")}</i><span>Formule Parfaite<small class="sub2">L’essentiel, géré de A à Z</small></span><b class="pr">dès 10 %</b></a></li>
+        <li><a class="hot" href="#formules"><i>{icon("star")}</i><span>Formule Prémium<small class="sub2">Le plus choisi · on s’occupe de tout</small></span><b class="pr">dès 15 %</b></a></li>
+        <li><a href="#formules"><i>{icon("gift")}</i><span>Formule Sur-Mesure<small class="sub2">Votre propriété, vos règles</small></span><b class="pr">devis</b></a></li>
+      </ul>
+      <p class="foot2">Pourcentage appliqué à vos revenus locatifs · devis gratuit et sans engagement</p>
     </div>
   </div>
   <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#formules">Les formules</a><a href="#comparatif">Comparatif détaillé</a><a href="#exemple">Exemple de calcul</a><a href="#questions">Questions</a></div></nav>
@@ -457,24 +433,26 @@ def about(add):
 def contact(add):
     trail = [("Contact", "/contact/")]
     body = f'''<section class="xhero">
-  <div class="wrap grid2" style="align-items:center">
+  <div class="bgimg">{picture("home-3678955_1280", "", 1280, 908, [640, 960, 1280], "100vw", lazy=False, priority=True)}</div>
+  <div class="wrap grid2">
     <div>
       {crumbs_html(trail)}
       <span class="eyebrow rv">Contact · Devis gratuit</span>
       <h1 class="rv d1">Parlons de <em>votre logement.</em></h1>
       <span class="rule rv d2"></span>
       <p class="lead rv d2">Un message, un appel : nous estimons gratuitement le potentiel de votre bien et vous répondons sous 24 h, sans engagement.</p>
-      <p class="rv d2" style="margin-top:22px"><span class="live">Réponse sous 24 h, 7j/7</span></p>
-      <div class="qcards rv d3">
-        <a href="#devis"><i>{icon("mail")}</i><b>Formulaire de devis</b><small>2 minutes, juste en dessous</small></a>
-        <a href="{WHATSAPP}" target="_blank" rel="noopener"><i class="wa">{wa_icon()}</i><b>WhatsApp</b><small>La réponse la plus rapide</small></a>
-        <a href="tel:{PHONE_INTL}"><i>{icon("phone")}</i><b>Appeler</b><small>{PHONE}</small></a>
-      </div>
+      <div class="btn-row rv d3"><a class="btn btn-gold" href="#devis">Remplir le formulaire {arrow()}</a><a class="btn btn-ghost-light" href="#faq">Questions fréquentes</a></div>
     </div>
-    <figure class="arch rv d2">
-      {picture("home-3678955_1280", "Salon d’un logement géré par HôteParfait", 1280, 908, [640, 960, 1280], "(max-width: 960px) 340px, 420px", lazy=False)}
-      <div class="float"><b>100%</b><small>bien traité comme le nôtre</small></div>
-    </figure>
+    <div class="glass rv d2">
+      <span class="t">Choisissez votre canal</span>
+      <ul class="svclist">
+        <li><a href="#devis"><i>{icon("mail")}</i><span>Formulaire de devis<small class="sub2">2 minutes, juste en dessous</small></span></a></li>
+        <li><a href="{WHATSAPP}" target="_blank" rel="noopener"><i>{wa_icon()}</i><span>WhatsApp<small class="sub2">La réponse la plus rapide</small></span></a></li>
+        <li><a href="tel:{PHONE_INTL}"><i>{icon("phone")}</i><span>Téléphone<small class="sub2">{PHONE}</small></span></a></li>
+        <li><a href="mailto:{EMAIL}"><i>{icon("mail")}</i><span>E-mail<small class="sub2">{EMAIL}</small></span></a></li>
+      </ul>
+      <p class="foot2"><span class="live">Réponse sous 24 h, 7j/7</span></p>
+    </div>
   </div>
   <nav class="xbar" aria-label="Sur cette page"><div class="wrap"><a href="#devis">Demander un devis</a><a href="#faq">Questions fréquentes</a><a href="mailto:{EMAIL}">{EMAIL}</a></div></nav>
 </section>

@@ -69,7 +69,7 @@ RewriteRule ^_source(/|$) - [R=404,L]
 RewriteEngine On
 RewriteRule ^zones/?$ /services/#zones [R=301,NE,L]
 RewriteRule ^faq/?$ /contact/#faq [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-(eaubonne|enghien-les-bains|cergy)/?$ /services/#val-d-oise [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-saint-denis/?$ /services/#seine-saint-denis [R=301,NE,L]
-RewriteRule ^conciergerie-airbnb-chantilly/?$ /services/#oise [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-(eaubonne|enghien-les-bains|cergy)/?$ /services/#zones [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-saint-denis/?$ /services/#zones [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-chantilly/?$ /services/#zones [R=301,NE,L]
 </IfModule>
