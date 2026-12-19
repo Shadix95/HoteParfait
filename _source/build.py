@@ -28,7 +28,7 @@ def add(path, html):
 def legal():
     ml = f'''<h2>1. Éditeur du site</h2>
 <p>Le présent site est édité par <strong>HôteParfait</strong>, entreprise individuelle (auto-entrepreneur).</p>
-<ul><li>Représentant légal : Lucas Azer</li><li>Adresse : 27 rue de Soisy, 95600 Eaubonne, France</li><li>SIRET : 940 430 341 00021</li>
+<ul><li>Représentant légal : Lucas Azer</li><li>Adresse : 27 rue de Soisy, 95600 Eaubonne, France</li><li>SIRET : 940 430 341 00021</li><li>Immatriculation : RCS Pontoise 940 430 341</li>
 <li>Numéro de TVA : TVA non applicable, article 293 B du Code général des impôts</li><li>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Téléphone : <a href="tel:{PHONE_INTL}">{PHONE}</a></li></ul>
 <h2>Activité de transaction immobilière</h2>
 <p>{agent_legal()}</p>
@@ -147,7 +147,7 @@ def seo_files(out):
 
 Zone d'intervention : toute l'Île-de-France (75, 77, 78, 91, 92, 93, 94, 95) et l'Oise (60), avec une équipe répartie sur le territoire.
 Assistance voyageurs 7 jours sur 7. Devis gratuit et sans engagement, réponse sous 24 h.
-Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021.
+Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021, RCS Pontoise 940 430 341.
 
 ## Services
 
