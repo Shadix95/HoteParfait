@@ -62,7 +62,7 @@
     var want = new URLSearchParams(location.search).get("formule");
     var map = { parfaite: "Formule Parfaite", premium: "Formule Prémium", "sur-mesure": "Formule Sur-Mesure" };
     if (want && map[want]) form.elements.formule.value = map[want];
-    var projets = { conciergerie: 0, vente: 1, estimation: 2 };
+    var projets = { conciergerie: 0, autre: 1 };
     var pj = new URLSearchParams(location.search).get("projet");
     if (pj && projets[pj] !== undefined) form.elements.projet.selectedIndex = projets[pj];
     var fF = document.getElementById("fld-formule");

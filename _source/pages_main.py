@@ -87,12 +87,12 @@ def home(add):
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="chip rv">Conciergerie et vente immobilière · Toute l’Île-de-France et l’Oise</span>
+      <span class="chip rv">Conciergerie Airbnb · Toute l’Île-de-France et l’Oise</span>
       <h1 class="rv d1">Votre sérénité, <span>notre priorité.</span></h1>
-      <p class="lead rv d2">HôteParfait est une conciergerie Airbnb et un service de vente immobilière en Île-de-France et dans l’Oise : nous gérons votre location courte durée de A à Z, ou nous vous accompagnons jusqu’à la vente. Chaque bien traité comme le nôtre. <strong>Un seul interlocuteur, deux métiers.</strong></p>
+      <p class="lead rv d2">HôteParfait est une conciergerie Airbnb en Île-de-France et dans l’Oise&nbsp;: nous gérons votre location courte durée de A à Z, du ménage à l’accueil des voyageurs jusqu’à l’optimisation de vos revenus. Chaque bien traité comme le nôtre. <strong>Moins de stress, plus de revenus.</strong></p>
       <div class="btn-row rv d3">
         <a class="btn btn-dark" href="/contact/">Obtenir mon devis gratuit {arrow()}</a>
-        <a class="btn btn-light" href="/vente/">Faire estimer mon bien</a>
+        <a class="btn btn-light" href="/tarifs/">Voir les tarifs</a>
       </div>
       <a class="trust rv d3" href="#avis" style="text-decoration:none">
         <span class="dots" aria-hidden="true"><i style="background:#cbbfa3"></i><i style="background:#1c2431"></i><i style="background:#b39a6e"></i><i style="background:#1c2431"></i></span>
@@ -104,19 +104,6 @@ def home(add):
       <div class="float f1"><b>7j/7</b><small>assistance voyageurs</small></div>
       <div class="float f2"><b>+30%</b><small>de revenus en moyenne (estimation)</small></div>
     </div>
-  </div>
-</section>
-
-<section class="duo" aria-label="Nos deux métiers">
-  <div class="wrap duogrid">
-    <a class="dcard rv" href="/services/">
-      {picture("logement-spa", "", 900, 1600, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
-      <div class="dtxt"><span class="eyebrow">Je veux louer</span><h2>Conciergerie Airbnb</h2><p>Nous gérons votre location courte durée de A à Z. Vous encaissez, sereinement.</p><span class="go">Découvrir la conciergerie {arrow()}</span></div>
-    </a>
-    <a class="dcard rv d1" href="/vente/">
-      {picture("maison-entree", "", 900, 1200, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
-      <div class="dtxt"><span class="eyebrow">Je veux vendre</span><h2>Vente immobilière</h2><p>Estimation gratuite et accompagnement jusqu’à la signature, avec le réseau MACLÈS.</p><span class="go">Estimer mon bien {arrow()}</span></div>
-    </a>
   </div>
 </section>
 
@@ -211,8 +198,8 @@ def home(add):
 '''
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE, "name": "HôteParfait",
                "inLanguage": "fr-FR", "dateModified": UPDATED, "publisher": {"@id": SITE + "/#business"}}
-    add("/", page("/", "HôteParfait | Conciergerie Airbnb et vente immobilière IDF",
-                  "Conciergerie Airbnb et vente immobilière en Île-de-France et dans l’Oise : gestion de A à Z, revenus optimisés, estimation gratuite de votre bien.",
+    add("/", page("/", "HôteParfait | Conciergerie Airbnb en Île-de-France et Oise",
+                  "Conciergerie Airbnb et Booking dans toute l’Île-de-France et l’Oise : gestion de A à Z, ménage, accueil des voyageurs, revenus optimisés. Devis gratuit.",
                   body, jsonld=[BUSINESS, website, faq_ld(FAQ[:4], "/")]))
 
 
@@ -220,8 +207,8 @@ def home(add):
 def services(add):
     trail = [("Services", "/services/")]
     allsvc = SERVICES + [{"slug": "immobilier", "icon": "home", "name": "Conseil immobilier", "sub": "Un regard de terrain sur votre projet.",
-                          "items": ["Louer en courte durée ou vendre : on vous aide à choisir", "Connaissance du marché francilien", "Accompagnement pour la vente de votre bien"],
-                          "body": ["HôteParfait est aussi une activité de conseil immobilier. Que vous hésitiez entre louer en courte durée et vendre, ou que vous prépariez la vente de votre bien, nous vous accompagnons avec notre connaissance du marché francilien.",
+                          "items": ["Louer en courte durée ou autrement : on vous aide à choisir", "Connaissance du marché francilien", "Estimation du potentiel locatif de votre bien"],
+                          "body": ["HôteParfait est aussi une activité de conseil immobilier. Que vous hésitiez entre location courte durée et location classique, ou que vous prépariez votre premier investissement, nous vous accompagnons avec notre connaissance du marché francilien.",
                                    "Parlez-nous de votre projet lors de votre demande : nous vous dirons franchement ce qui nous semble le plus intéressant pour vous."]}]
     blocks = []
     for i, x in enumerate(allsvc):
@@ -403,20 +390,20 @@ def about(add):
     <div>
       {crumbs_html(trail)}
       <span class="eyebrow">À propos</span>
-      <h1>Un seul interlocuteur, deux métiers.</h1>
-      <p class="lead">Je m’appelle Lucas Azer. J’ai fondé HôteParfait pour offrir aux propriétaires un seul interlocuteur de confiance, qu’ils veuillent louer leur bien en courte durée ou le vendre. Notre promesse tient en une phrase : votre sérénité, notre priorité.</p>
+      <h1>Un interlocuteur de confiance pour votre bien.</h1>
+      <p class="lead">Je m’appelle Lucas Azer. J’ai fondé HôteParfait pour offrir aux propriétaires un seul interlocuteur de confiance, qui veulent louer leur bien en courte durée sans y passer leurs journées. Notre promesse tient en une phrase : votre sérénité, notre priorité.</p>
     </div>
     <figure class="agentcard rv">
       {picture("lucas-azer", "Lucas Azer, fondateur d’HôteParfait", 800, 1000, [400, 800], "(max-width: 960px) 300px, 380px", lazy=False, fallback="/images/lucas-azer.jpg")}
-      <figcaption><b>Lucas Azer</b><small>Fondateur d’HôteParfait · Agent commercial en immobilier (MACLÈS)</small></figcaption>
+      <figcaption><b>Lucas Azer</b><small>Fondateur d’HôteParfait</small></figcaption>
     </figure>
   </div>
 </section>
 <section class="sec" style="padding-top:60px">
   <div class="narrow prose rv">
     <h2 style="margin-top:0">Mon parcours</h2>
-    <p>Depuis près de deux ans, je travaille au quotidien dans l’immobilier, entre la gestion de locations courte durée et la vente, comme agent commercial indépendant du réseau MACLÈS.</p>
-    <p>Ce qui me motive : voir un propriétaire soulagé parce que son bien est entre de bonnes mains, et l’aider à prendre la bonne décision pour son patrimoine. Louer ou vendre, il n’y a pas de réponse toute faite ; il y a votre situation, vos projets, et un conseil honnête.</p>
+    <p>Depuis près de deux ans, je travaille au quotidien dans l’immobilier et la location courte durée, au contact des propriétaires comme des voyageurs.</p>
+    <p>Ce qui me motive : voir un propriétaire soulagé parce que son bien est entre de bonnes mains, et l’aider à prendre la bonne décision pour son patrimoine. Il n’y a pas de réponse toute faite : il y a votre situation, vos projets, et un conseil honnête.</p>
     <h2>Pourquoi HôteParfait ?</h2>
     <p>Louer son logement sur Airbnb ou Booking peut rapporter bien plus qu’une location classique. Mais entre les messages des voyageurs, les arrivées à toute heure, le ménage, le linge et les imprévus, la gestion prend vite tout votre temps.</p>
     <p>HôteParfait est né pour ça : prendre en charge tout le quotidien de votre location, pour que vous en gardiez uniquement les revenus et la tranquillité. Nous travaillons aussi bien avec des propriétaires d’un studio qu’avec des propriétaires de plusieurs logements, avec des formules adaptées à chacun.</p>
@@ -488,11 +475,8 @@ def contact(add):
 # ======================================================================
 def person_ld():
     return {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#lucas-azer", "name": "Lucas Azer",
-            "jobTitle": "Fondateur d’HôteParfait · Agent commercial indépendant en immobilier (réseau MACLÈS)",
-            "image": SITE + "/images/lucas-azer.jpg", "worksFor": {"@id": SITE + "/#business"},
-            "affiliation": {"@type": "RealEstateAgent", "name": "MACLÈS (CONSEIL IMMOBILIER)", "url": "https://www.macles.fr",
-                            "address": {"@type": "PostalAddress", "streetAddress": "85 avenue Général Galliéni", "postalCode": "93380",
-                                        "addressLocality": "Pierrefitte-sur-Seine", "addressCountry": "FR"}}}
+            "jobTitle": "Fondateur d’HôteParfait, conciergerie Airbnb",
+            "image": SITE + "/images/lucas-azer.jpg", "worksFor": {"@id": SITE + "/#business"}}
 
 
 VENTE_FAQ = [

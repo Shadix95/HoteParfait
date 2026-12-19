@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218j"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261219a"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -91,10 +91,10 @@ def arrow():
 # ---------- Données structurées ----------
 BUSINESS = {
     "@context": "https://schema.org",
-    "@type": ["ProfessionalService", "RealEstateAgent"],
+    "@type": "ProfessionalService",
     "@id": SITE + "/#business",
     "name": "HôteParfait",
-    "description": "Conciergerie courte durée (Airbnb, Booking) et vente immobilière (agent commercial du réseau MACLÈS) dans toute l’Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, optimisation des revenus, vente et accompagnement immobilier.",
+    "description": "Conciergerie courte durée (Airbnb, Booking) dans toute l’Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, communication et optimisation des revenus.",
     "url": SITE,
     "email": EMAIL,
     "telephone": PHONE_INTL,
@@ -137,7 +137,6 @@ def crumbs_html(trail):
 NAV = [
     ("Accueil", "/"),
     ("Conciergerie", "/services/"),
-    ("Vente", "/vente/"),
     ("Tarifs", "/tarifs/"),
     ("À propos", "/a-propos/"),
     ("Contact", "/contact/"),
@@ -170,7 +169,7 @@ def footer():
     <div class="cols">
       <div>
         <a class="brand" href="/"><img src="/images/logo.png" alt="Logo HôteParfait" width="36" height="36"><span>Hôte<em>Parfait</em></span></a>
-        <p class="about">Conciergerie Airbnb haut de gamme et vente immobilière dans toute l’Île-de-France et l’Oise. Votre sérénité, notre priorité.</p>
+        <p class="about">Conciergerie Airbnb haut de gamme dans toute l’Île-de-France et l’Oise. Votre sérénité, notre priorité.</p>
         <div class="socials">
           <a class="ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ig_icon()}</a>
           <a class="wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp">{wa_icon()}</a>
@@ -180,7 +179,6 @@ def footer():
         <p class="ft">Conciergerie</p>
         <ul>
           <li><a href="/services/">Conciergerie</a></li>
-          <li><a href="/vente/">Vente et estimation</a></li>
           <li><a href="/tarifs/">Tarifs et formules</a></li>
           <li><a href="/a-propos/">À propos</a></li>
           <li><a href="/a-propos/#avis">Avis clients</a></li>
@@ -346,8 +344,6 @@ FORM_HTML = f'''<form class="f" id="devis" novalidate aria-describedby="form-hin
       <label for="f-projet">Votre projet</label>
       <select id="f-projet" name="projet">
         <option>Confier mon logement en conciergerie</option>
-        <option>Vendre mon bien</option>
-        <option>Faire estimer mon bien</option>
         <option>Autre demande</option>
       </select>
     </div>

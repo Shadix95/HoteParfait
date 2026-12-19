@@ -105,8 +105,6 @@ FAQ = [
      "Vous recevez un récapitulatif mensuel clair de vos revenus, avec le suivi des dépenses (ménage, réparations). La Formule Prémium inclut en plus un compte-rendu mensuel des performances."),
     ("Faut-il déclarer son logement avant de le louer en courte durée ?",
      "Les règles dépendent de la commune et du type de logement (résidence principale ou secondaire) : déclaration en mairie, numéro d’enregistrement à afficher sur les annonces, durée maximale de location… À Paris par exemple, une résidence principale ne peut pas être louée plus de 90 jours par an. Avant la mise en ligne, nous vérifions avec vous ce qui s’applique à votre bien."),
-    ("Proposez-vous aussi la vente de biens ?",
-     "Oui. Lucas Azer, fondateur d’HôteParfait, est agent commercial indépendant en immobilier du réseau MACLÈS. Estimation gratuite, mise en valeur, visites et accompagnement jusqu’à la signature, dans toute l’Île-de-France et l’Oise."),
     ("Comment démarrer avec HôteParfait ?",
      "Demandez votre devis gratuit sur hoteparfait.com ou appelez le 06 66 93 68 60. Nous échangeons sur votre bien et estimons son potentiel, puis nous le mettons en valeur (photos, annonce, prix) et prenons en charge la gestion complète. Réponse sous 24 h."),
 ]
