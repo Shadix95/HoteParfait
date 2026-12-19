@@ -33,7 +33,7 @@ def legal():
 <h2>Activité de transaction immobilière</h2>
 <p>{agent_legal()}</p>
 <h2>Médiation de la consommation</h2>
-<p>Conformément aux articles L.612-1 et suivants du Code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d’un litige l’opposant à un professionnel. Médiateur compétent pour l’activité de conciergerie : <mark>nom, adresse et site du médiateur à compléter</mark>. Pour l’activité de transaction immobilière, le médiateur est celui de l’agence MACLÈS, indiqué dans le mandat. Avant toute saisine, le consommateur doit d’abord adresser une réclamation écrite à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Conformément aux articles L.612-1 et suivants du Code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d’un litige l’opposant à un professionnel. Médiateur compétent pour l’activité de conciergerie : en cours de désignation, ses coordonnées seront publiées ici. Pour l’activité de transaction immobilière, le médiateur est celui de l’agence MACLÈS, indiqué dans le mandat. Avant toute saisine, le consommateur doit d’abord adresser une réclamation écrite à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>2. Directeur de la publication</h2>
 <p>Le directeur de la publication est Lucas Azer, en qualité de représentant de HôteParfait.</p>
 <h2>3. Hébergement</h2>

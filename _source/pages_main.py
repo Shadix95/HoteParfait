@@ -89,7 +89,7 @@ def home(add):
     <div>
       <span class="chip rv">Conciergerie et vente immobilière · Toute l’Île-de-France et l’Oise</span>
       <h1 class="rv d1">Votre sérénité, <span>notre priorité.</span></h1>
-      <p class="lead rv d2">HôteParfait est une conciergerie Airbnb et un service de vente immobilière en Île-de-France et dans l’Oise : nous gérons votre location courte durée de A à Z, ou nous vous accompagnons jusqu’à la vente. Chaque bien traité comme le nôtre. <strong>Un seul interlocuteur, deux métiers.</strong></p>
+      <p class="lead rv d2">HôteParfait est une conciergerie Airbnb et un service de vente immobilière en Île-de-France et dans l’Oise&nbsp;: nous gérons votre location courte durée de A à Z, ou nous vous accompagnons jusqu’à la vente. Chaque bien traité comme le nôtre. <strong>Un seul interlocuteur, deux métiers.</strong></p>
       <div class="btn-row rv d3">
         <a class="btn btn-dark" href="/contact/">Obtenir mon devis gratuit {arrow()}</a>
         <a class="btn btn-light" href="/vente/">Faire estimer mon bien</a>
