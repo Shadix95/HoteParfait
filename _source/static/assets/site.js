@@ -62,6 +62,12 @@
     var want = new URLSearchParams(location.search).get("formule");
     var map = { parfaite: "Formule Parfaite", premium: "Formule Prémium", "sur-mesure": "Formule Sur-Mesure" };
     if (want && map[want]) form.elements.formule.value = map[want];
+    var projets = { conciergerie: 0, vente: 1, estimation: 2 };
+    var pj = new URLSearchParams(location.search).get("projet");
+    if (pj && projets[pj] !== undefined) form.elements.projet.selectedIndex = projets[pj];
+    var fF = document.getElementById("fld-formule");
+    function syncProjet() { if (fF) fF.hidden = form.elements.projet.selectedIndex !== 0; }
+    form.elements.projet.addEventListener("change", syncProjet); syncProjet();
 
     var rules = {
       name: function (v) { return v.trim().length >= 2 ? "" : "Indiquez votre nom."; },
@@ -108,11 +114,12 @@
       msg.className = "msg";
       var body = {
         access_key: "2c1d71d1-317c-4416-b7ce-2e613f0e1f7a",
-        subject: "Demande de devis — " + d.name.value.trim(),
+        subject: d.projet.value + " — " + d.name.value.trim(),
         from_name: "Site HôteParfait",
         name: d.name.value.trim(),
         email: d.email.value.trim(),
-        "Formule souhaitée": d.formule.value || "À déterminer",
+        "Projet": d.projet.value,
+        "Formule souhaitée": d.projet.selectedIndex === 0 ? (d.formule.value || "À déterminer") : "—",
         "Ville / type de bien": d.city.value.trim() || "—",
         message: d.message.value.trim(),
         "Page": location.pathname

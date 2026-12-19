@@ -5,14 +5,41 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261218c"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261219b"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
 EMAIL = "hoteparfait1@gmail.com"
 INSTAGRAM = "https://www.instagram.com/hoteparfait"
 WHATSAPP = "https://wa.me/33666936860"
-OG_IMAGE = SITE + "/opengraph-image"
+OG_IMAGE = SITE + "/images/partage-hoteparfait.jpg"
+
+# Activité de transaction (agent commercial du réseau MACLÈS) — à compléter avant mise en ligne
+AGENT = {
+    "name": "Lucas Azer",
+    "rsac": "940 430 341 RSAC Pontoise",         # ex. « 123 456 789 RSAC Pontoise » : numéro d'immatriculation au RSAC + ville du greffe
+    "habilitation": "",    # numéro de l'attestation d'habilitation délivrée par la CCI (si différent)
+}
+AGENCY = {
+    "brand": "MACLÈS",
+    "company": "CONSEIL IMMOBILIER",
+    "form": "SARL au capital de 10 000 €",
+    "address": "85 avenue Général Galliéni, 93380 Pierrefitte-sur-Seine",
+    "rcs": "RCS Bobigny 477 785 240",
+    "card": "Carte professionnelle Transactions sur immeubles et fonds de commerce n° CPI 9501 2019 000 042 826, délivrée par la CCI Paris Île-de-France",
+    "site": "https://www.macles.fr",
+    "fees": "https://macles.fr/honoraires-macles.pdf",
+}
+
+
+def agent_legal():
+    """Mentions obligatoires (loi Hoguet, art. 6-2) pour l’activité de transaction."""
+    rsac = AGENT["rsac"] or "<mark>N° RSAC à compléter</mark>"
+    hab = f' · Attestation d’habilitation n° {AGENT["habilitation"]}' if AGENT["habilitation"] else ""
+    return (f'{AGENT["name"]}, <b>agent commercial indépendant</b> en immobilier, immatriculé au RSAC : {rsac}{hab}. '
+            f'Mandataire de {AGENCY["company"]} ({AGENCY["form"]}), enseigne {AGENCY["brand"]}, {AGENCY["address"]}, {AGENCY["rcs"]}. '
+            f'{AGENCY["card"]}. <a href="{AGENCY["site"]}" target="_blank" rel="noopener">www.macles.fr</a> · '
+            f'<a href="{AGENCY["fees"]}" target="_blank" rel="noopener">Barème des honoraires de l’agence</a>.')
 
 _ICONS = json.load(open(os.path.join(HERE, "icons.json"), encoding="utf-8"))
 _ICONS["calendar"] = '<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'
@@ -67,7 +94,7 @@ BUSINESS = {
     "@type": ["ProfessionalService", "RealEstateAgent"],
     "@id": SITE + "/#business",
     "name": "HôteParfait",
-    "description": "Conciergerie courte durée (Airbnb, Booking) et conseil immobilier dans toute l’Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, optimisation des revenus, vente et accompagnement immobilier.",
+    "description": "Conciergerie courte durée (Airbnb, Booking) et vente immobilière (agent commercial du réseau MACLÈS) dans toute l’Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, optimisation des revenus, vente et accompagnement immobilier.",
     "url": SITE,
     "email": EMAIL,
     "telephone": PHONE_INTL,
@@ -109,7 +136,8 @@ def crumbs_html(trail):
 # ---------- Navigation ----------
 NAV = [
     ("Accueil", "/"),
-    ("Services", "/services/"),
+    ("Conciergerie", "/services/"),
+    ("Vente", "/vente/"),
     ("Tarifs", "/tarifs/"),
     ("À propos", "/a-propos/"),
     ("Contact", "/contact/"),
@@ -142,7 +170,7 @@ def footer():
     <div class="cols">
       <div>
         <a class="brand" href="/"><img src="/images/logo.png" alt="Logo HôteParfait" width="36" height="36"><span>Hôte<em>Parfait</em></span></a>
-        <p class="about">Conciergerie Airbnb haut de gamme dans toute l’Île-de-France et l’Oise, avec une équipe présente sur tout le territoire. Votre sérénité, notre priorité.</p>
+        <p class="about">Conciergerie Airbnb haut de gamme et vente immobilière dans toute l’Île-de-France et l’Oise. Votre sérénité, notre priorité.</p>
         <div class="socials">
           <a class="ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ig_icon()}</a>
           <a class="wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp">{wa_icon()}</a>
@@ -151,7 +179,8 @@ def footer():
       <div>
         <p class="ft">Conciergerie</p>
         <ul>
-          <li><a href="/services/">Nos services</a></li>
+          <li><a href="/services/">Conciergerie</a></li>
+          <li><a href="/vente/">Vente et estimation</a></li>
           <li><a href="/tarifs/">Tarifs et formules</a></li>
           <li><a href="/a-propos/">À propos</a></li>
           <li><a href="/a-propos/#avis">Avis clients</a></li>
@@ -182,10 +211,20 @@ def footer():
     </div>
     <div class="legal">
       <p>© 2026 HôteParfait. Tous droits réservés. · Mis à jour le <time datetime="{UPDATED}">17 décembre 2026</time></p>
-      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
+      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/conditions-generales-utilisation/">CGU</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
     </div>
   </div>
 </footer>'''
+
+
+# Jeton Cloudflare Web Analytics (gratuit, sans cookies, pas de bandeau nécessaire). Vide = pas de mesure.
+ANALYTICS_TOKEN = ""
+
+
+def analytics():
+    if not ANALYTICS_TOKEN:
+        return ""
+    return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{ANALYTICS_TOKEN}"}}\'></script>'
 
 
 def fabs():
@@ -204,14 +243,19 @@ def mobile_bar():
 </nav>'''
 
 
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE, "name": "HôteParfait",
+           "inLanguage": "fr-FR", "dateModified": UPDATED, "publisher": {"@id": SITE + "/#business"}}
+
+
 def page(path, title, description, body, jsonld=(), body_class="", floating=True, robots="index,follow", preload_img=None):
     canonical = SITE + path
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "@id": canonical + "#page", "url": canonical, "name": title,
                "description": description, "inLanguage": "fr-FR", "dateModified": UPDATED, "isPartOf": {"@id": SITE + "/#website"},
                "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}}
+    base = [] if any(isinstance(o, dict) and o.get("@id") == SITE + "/#business" for o in jsonld) else [BUSINESS, WEBSITE]
     ld = "".join(
         f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False, separators=(",", ":"))}</script>\n'
-        for o in list(jsonld) + ([webpage] if robots.startswith("index") else []))
+        for o in (base if robots.startswith("index") else []) + list(jsonld) + ([webpage] if robots.startswith("index") else []))
     pre = f'<link rel="preload" as="image" href="{preload_img}" fetchpriority="high">\n' if preload_img else ""
     cls = f' class="{body_class}"' if body_class else ""
     t = escape(title)
@@ -256,6 +300,7 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 {fabs() if floating else ""}
 {mobile_bar() if (floating and path != "/contact/") else ""}
 <script src="/assets/site.js?v={VERSION}" defer></script>
+{analytics()}
 </body>
 </html>
 '''
@@ -298,6 +343,15 @@ def page_head(trail, eyebrow, h1, lead, extra="", meta=""):
 FORM_HTML = f'''<form class="f" id="devis" novalidate aria-describedby="form-hint">
     <div class="sum" role="alert" tabindex="-1" hidden><p><b>Il manque quelques informations :</b></p><ul></ul></div>
     <div class="fld">
+      <label for="f-projet">Votre projet</label>
+      <select id="f-projet" name="projet">
+        <option>Confier mon logement en conciergerie</option>
+        <option>Vendre mon bien</option>
+        <option>Faire estimer mon bien</option>
+        <option>Autre demande</option>
+      </select>
+    </div>
+    <div class="fld" id="fld-formule">
       <label for="f-formule">Formule souhaitée</label>
       <select id="f-formule" name="formule">
         <option value="">À déterminer</option>
