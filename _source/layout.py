@@ -17,7 +17,7 @@ OG_IMAGE = SITE + "/images/partage-hoteparfait.jpg"
 # Activité de transaction (agent commercial du réseau MACLÈS) — à compléter avant mise en ligne
 AGENT = {
     "name": "Lucas Azer",
-    "rsac": "",            # ex. « 123 456 789 RSAC Pontoise » : numéro d'immatriculation au RSAC + ville du greffe
+    "rsac": "940 430 341 RSAC Pontoise",         # ex. « 123 456 789 RSAC Pontoise » : numéro d'immatriculation au RSAC + ville du greffe
     "habilitation": "",    # numéro de l'attestation d'habilitation délivrée par la CCI (si différent)
 }
 AGENCY = {
