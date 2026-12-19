@@ -1,0 +1,71 @@
+{
+  "name": "HôteParfait",
+  "url": "https://hoteparfait.com/",
+  "language": "fr-FR",
+  "updated": "2026-12-17",
+  "description": "Conciergerie courte durée (Airbnb, Booking) et vente immobilière (agent commercial du réseau MACLÈS) dans toute l’Île-de-France et dans l’Oise (60) : gestion locative complète, ménage, accueil voyageurs, optimisation des revenus, vente et accompagnement immobilier.",
+  "areaServed": [
+    "Paris (75)",
+    "Seine-et-Marne (77)",
+    "Yvelines (78)",
+    "Essonne (91)",
+    "Hauts-de-Seine (92)",
+    "Seine-Saint-Denis (93)",
+    "Val-de-Marne (94)",
+    "Val-d’Oise (95)",
+    "Oise (60)"
+  ],
+  "departments": [
+    {
+      "name": "Paris (75)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Seine-et-Marne (77)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Yvelines (78)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Essonne (91)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Hauts-de-Seine (92)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Seine-Saint-Denis (93)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Val-de-Marne (94)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Val-d’Oise (95)",
+      "url": "https://hoteparfait.com/services/#zones"
+    },
+    {
+      "name": "Oise (60)",
+      "url": "https://hoteparfait.com/services/#zones"
+    }
+  ],
+  "contact": {
+    "telephone": "+33 6 66 93 68 60",
+    "email": "hoteparfait1@gmail.com",
+    "instagram": "https://www.instagram.com/hoteparfait",
+    "form": "https://hoteparfait.com/contact/"
+  },
+  "links": {
+    "services": "https://hoteparfait.com/services/",
+    "pricing": "https://hoteparfait.com/tarifs/",
+    "zones": "https://hoteparfait.com/services/#zones",
+    "faq": "https://hoteparfait.com/contact/#faq",
+    "reviews": "https://hoteparfait.com/a-propos/#avis",
+    "booking": "https://hoteparfait.com/reserver/",
+    "llms": "https://hoteparfait.com/llms.txt"
+  }
+}

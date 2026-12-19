@@ -1,0 +1,147 @@
+/* HôteParfait — comportements communs (menu, en-tête, apparitions, formulaire) */
+(function () {
+  var doc = document.documentElement;
+
+  // En-tête : fond « verre » au défilement
+  var top = document.querySelector(".top");
+  function onScroll() { if (top) top.classList.toggle("scrolled", window.scrollY > 12); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Menu mobile
+  var burger = document.querySelector(".burger");
+  var nav = document.getElementById("nav");
+  if (burger && nav) {
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); }
+    });
+  }
+
+  // Module de réservation : retire le squelette de chargement une fois chargé
+  var bf = document.querySelector(".bframe iframe");
+  if (bf) {
+    var done = function () { bf.closest(".bframe").classList.add("loaded"); };
+    bf.addEventListener("load", done);
+    setTimeout(done, 8000);
+  }
+
+  // Sommaire des services : surligne le service visible
+  var navLinks = document.querySelectorAll(".svcnav a");
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { navLinks.forEach(function (a) { a.classList.remove("on"); }); var a = byId[e.target.id]; if (a) a.classList.add("on"); }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".scard").forEach(function (c) { so.observe(c); });
+  }
+
+  // Apparition des blocs au défilement
+  var items = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // Formulaire de devis : validation au fil de la saisie, résumé des erreurs, envoi Web3Forms
+  var form = document.getElementById("devis");
+  if (form) {
+    var want = new URLSearchParams(location.search).get("formule");
+    var map = { parfaite: "Formule Parfaite", premium: "Formule Prémium", "sur-mesure": "Formule Sur-Mesure" };
+    if (want && map[want]) form.elements.formule.value = map[want];
+    var projets = { conciergerie: 0, vente: 1, estimation: 2 };
+    var pj = new URLSearchParams(location.search).get("projet");
+    if (pj && projets[pj] !== undefined) form.elements.projet.selectedIndex = projets[pj];
+    var fF = document.getElementById("fld-formule");
+    function syncProjet() { if (fF) fF.hidden = form.elements.projet.selectedIndex !== 0; }
+    form.elements.projet.addEventListener("change", syncProjet); syncProjet();
+
+    var rules = {
+      name: function (v) { return v.trim().length >= 2 ? "" : "Indiquez votre nom."; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : (v.trim() ? "Cette adresse e-mail ne semble pas valide (ex. vous@email.com)." : "Indiquez votre adresse e-mail."); },
+      message: function (v) { return v.trim().length >= 5 ? "" : "Décrivez votre projet en quelques mots."; }
+    };
+    function check(name, show) {
+      var el = form.elements[name], err = document.getElementById("e-" + name);
+      var m = rules[name](el.value);
+      if (show || el.dataset.touched) {
+        el.setAttribute("aria-invalid", m ? "true" : "false");
+        err.textContent = m;
+      }
+      return m;
+    }
+    Object.keys(rules).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener("blur", function () { if (el.value) el.dataset.touched = "1"; check(n); });
+      el.addEventListener("input", function () { if (el.dataset.touched) check(n); });
+    });
+
+    var sum = form.querySelector(".sum"), msg = form.querySelector(".msg"), btn = form.querySelector("button[type=submit]");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var errors = [];
+      Object.keys(rules).forEach(function (n) { form.elements[n].dataset.touched = "1"; var m = check(n, true); if (m) errors.push([n, m]); });
+      if (errors.length) {
+        var ul = sum.querySelector("ul"); ul.innerHTML = "";
+        errors.forEach(function (x) {
+          var li = document.createElement("li"), a = document.createElement("a");
+          a.href = "#f-" + x[0]; a.textContent = x[1];
+          a.addEventListener("click", function (ev) { ev.preventDefault(); form.elements[x[0]].focus(); });
+          li.appendChild(a); ul.appendChild(li);
+        });
+        sum.hidden = false; sum.focus();
+        return;
+      }
+      sum.hidden = true;
+      var d = form.elements;
+      btn.disabled = true; btn.classList.add("loading");
+      var lbl = btn.querySelector(".lbl"), old = lbl.textContent;
+      lbl.textContent = "Envoi en cours…";
+      msg.className = "msg";
+      var body = {
+        access_key: "2c1d71d1-317c-4416-b7ce-2e613f0e1f7a",
+        subject: d.projet.value + " — " + d.name.value.trim(),
+        from_name: "Site HôteParfait",
+        name: d.name.value.trim(),
+        email: d.email.value.trim(),
+        "Projet": d.projet.value,
+        "Formule souhaitée": d.projet.selectedIndex === 0 ? (d.formule.value || "À déterminer") : "—",
+        "Ville / type de bien": d.city.value.trim() || "—",
+        message: d.message.value.trim(),
+        "Page": location.pathname
+      };
+      if (d.botcheck.checked) body.botcheck = true;
+      try {
+        var r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(body)
+        });
+        var res = await r.json();
+        if (!res.success) throw new Error(res.message || "Erreur");
+        form.reset();
+        Object.keys(rules).forEach(function (n) { delete form.elements[n].dataset.touched; form.elements[n].removeAttribute("aria-invalid"); });
+        msg.className = "msg ok";
+        msg.textContent = "Merci ! Votre demande est bien envoyée. Nous vous répondons sous 24 h.";
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = "L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au 06 66 93 68 60.";
+      }
+      btn.disabled = false; btn.classList.remove("loading"); lbl.textContent = old;
+    });
+  }
+})();

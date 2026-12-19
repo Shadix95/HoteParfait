@@ -1,0 +1,77 @@
+# ============================================================
+#  HôteParfait — Configuration Apache (Hostinger)
+# ============================================================
+
+RewriteEngine On
+
+# --- 1. Forcer le HTTPS ---
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# --- 2. Forcer le domaine sans www (hoteparfait.com) ---
+RewriteCond %{HTTP_HOST} ^www\.hoteparfait\.com$ [NC]
+RewriteRule ^(.*)$ https://hoteparfait.com/$1 [R=301,L]
+
+# --- 3. Page d'erreur 404 personnalisée ---
+ErrorDocument 404 /404.html
+
+# --- 3b. Accents corrects pour llms.txt, ai.txt et les fichiers JSON ---
+AddCharset UTF-8 .txt .json .html .xml
+
+# --- 3c. Le dossier _source (générateur du site) n'est pas public ---
+RewriteRule ^_source(/|$) - [R=404,L]
+
+# --- 4. Type MIME correct pour l'image Open Graph (sans extension) ---
+<Files "opengraph-image">
+  ForceType image/png
+</Files>
+
+# --- 5. Compression Gzip (perf / SEO) ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# --- 6. Mise en cache des fichiers statiques ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # CSS, JS et polices : cache long (les pages les appellent avec ?v=date, changée à chaque mise à jour)
+  <FilesMatch "\.(js|css|woff2?|ttf|eot)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Images : cache moyen
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
+    ExpiresDefault "access plus 1 month"
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # HTML : pas de cache (toujours la dernière version)
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# --- 7. En-têtes de sécurité de base ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# --- Anciennes adresses (versions précédentes du site) ---
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^zones/?$ /services/#zones [R=301,NE,L]
+RewriteRule ^faq/?$ /contact/#faq [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-(eaubonne|enghien-les-bains|cergy)/?$ /services/#zones [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-saint-denis/?$ /services/#zones [R=301,NE,L]
+RewriteRule ^conciergerie-airbnb-chantilly/?$ /services/#zones [R=301,NE,L]
+</IfModule>
