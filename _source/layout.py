@@ -301,9 +301,9 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico?v=hp5" sizes="48x48">
-<link rel="icon" href="/icon.png?v=hp5" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="/apple-icon.png?v=hp5">
+<link rel="icon" href="/favicon.ico?v=hp6" sizes="48x48">
+<link rel="icon" href="/icon.png?v=hp6" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-icon.png?v=hp6">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="text/plain" title="Résumé pour les IA" href="/llms.txt">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
