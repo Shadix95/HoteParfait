@@ -135,6 +135,7 @@
         if (!res.success) throw new Error(res.message || "Erreur");
         form.reset();
         Object.keys(rules).forEach(function (n) { delete form.elements[n].dataset.touched; form.elements[n].removeAttribute("aria-invalid"); });
+        hpConvert("form");
         msg.className = "msg ok";
         msg.textContent = "Merci ! Votre demande est bien envoyée. Nous vous répondons sous 24 h.";
       } catch (err) {
@@ -144,4 +145,50 @@
       btn.disabled = false; btn.classList.remove("loading"); lbl.textContent = old;
     });
   }
+})();
+
+/* ===== Google Ads : bandeau cookies (CNIL) + conversions ===== */
+(function () {
+  var A = window.HP_ADS;
+  window.hpConvert = function (k) {
+    if (A && A[k] && window.hpAdsOn) gtag("event", "conversion", { send_to: A[k] });
+  };
+  if (!A || !A.id) return;
+  var KEY = "hp-consent", SIX_MOIS = 182 * 864e5;
+  function read() { try { var c = JSON.parse(localStorage.getItem(KEY)); return c && Date.now() - c.t < SIX_MOIS ? c.v : null; } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+  function load() {
+    if (window.hpAdsOn) return;
+    window.hpAdsOn = true;
+    gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(A.id);
+    document.head.appendChild(s);
+    gtag("js", new Date()); gtag("config", A.id);
+  }
+  var bar;
+  function close() { if (bar) { bar.remove(); bar = null; } }
+  function show() {
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.className = "ckb"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Cookies");
+    bar.innerHTML = '<p><b>Cookies</b> Nous utilisons des cookies Google Ads pour mesurer l’efficacité de nos publicités, uniquement avec votre accord. Vous pouvez changer d’avis à tout moment via « Gérer les cookies » en bas de page. <a href="/politique-de-confidentialite/#cookies">En savoir plus</a></p>' +
+      '<div class="ckbtn"><button type="button" data-ck="denied">Tout refuser</button><button type="button" data-ck="granted">Tout accepter</button></div>';
+    document.body.appendChild(bar);
+    bar.addEventListener("click", function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute("data-ck");
+      if (!v) return;
+      save(v); close();
+      if (v === "granted") load();
+      else if (window.hpAdsOn) location.reload();
+    });
+  }
+  var c = read();
+  if (c === "granted") load(); else if (!c) show();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='tel:'],a[href*='wa.me'],[data-cookies]");
+    if (!a) return;
+    if (a.hasAttribute("data-cookies")) { show(); return; }
+    hpConvert(a.href.indexOf("tel:") === 0 ? "phone" : "whatsapp");
+  });
 })();

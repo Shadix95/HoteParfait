@@ -720,3 +720,13 @@ mark{background:#ffe08a;color:#1c2431;padding:0 4px;border-radius:4px}
 @media (max-width:1060px){.xtop .top:not(.scrolled) .nav .menu a.rsv{color:var(--gold-text)}}
 /* En-têtes de page visibles tout de suite (meilleur temps d'affichage, LCP) */
 .js :is(.hero,.xhero,.phead,.chero) .rv{opacity:1;transform:none;transition:none}
+/* Bandeau cookies (Google Ads) : refuser aussi simple qu'accepter */
+.ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:760px;margin:0 auto;display:flex;gap:18px;align-items:center;padding:18px 20px;border-radius:20px;background:#1c2431;color:#f8f4ee;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);font-size:14px;line-height:1.55}
+.ckb p{margin:0}.ckb b{display:block;font:500 20px/1.2 var(--serif);margin-bottom:2px}
+.ckb a{color:#cbbfa3}
+.ckbtn{display:flex;gap:10px;flex-shrink:0}
+.ckbtn button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #cbbfa3;background:transparent;color:#f8f4ee;font:500 14px var(--sans);cursor:pointer}
+.ckbtn button[data-ck="granted"]{background:#cbbfa3;color:#1c2431}
+.ckbtn button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ckl{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:700px){.ckb{flex-direction:column;align-items:stretch;bottom:84px}.ckbtn button{flex:1}}

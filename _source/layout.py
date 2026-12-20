@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261219b"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261220a"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -211,7 +211,7 @@ def footer():
     </div>
     <div class="legal">
       <p>© 2026 HôteParfait. Tous droits réservés. · Mis à jour le <time datetime="{UPDATED}">17 décembre 2026</time></p>
-      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/conditions-generales-utilisation/">CGU</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a></nav>
+      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/conditions-generales-utilisation/">CGU</a><a href="/politique-de-confidentialite/">Politique de confidentialité</a>{'<button type="button" class="ckl" data-cookies>Gérer les cookies</button>' if GOOGLE_ADS["id"] else ""}</nav>
     </div>
   </div>
 </footer>'''
@@ -219,6 +219,26 @@ def footer():
 
 # Jeton Cloudflare Web Analytics (gratuit, sans cookies, pas de bandeau nécessaire). Vide = pas de mesure.
 ANALYTICS_TOKEN = ""
+
+
+# Google Ads : identifiant du compte (AW-XXXXXXXXXX) et libellés de conversion (« AW-XXXXXXXXXX/abcDEF123 »).
+# Vide = rien n'est chargé et aucun bandeau cookies n'apparaît.
+GOOGLE_ADS = {
+    "id": "",          # ex. "AW-123456789"
+    "form": "",        # conversion « Demande de devis envoyée »
+    "phone": "",       # conversion « Clic sur le téléphone »
+    "whatsapp": "",    # conversion « Clic sur WhatsApp »
+}
+
+
+def ads_head():
+    """Consentement par défaut refusé ; la balise Google n'est chargée qu'après « Tout accepter » (site.js)."""
+    if not GOOGLE_ADS["id"]:
+        return ""
+    cfg = json.dumps(GOOGLE_ADS)
+    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
+            f"window.HP_ADS={cfg};</script>")
 
 
 def analytics():
@@ -265,6 +285,7 @@ def page(path, title, description, body, jsonld=(), body_class="", floating=True
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{ads_head()}
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
