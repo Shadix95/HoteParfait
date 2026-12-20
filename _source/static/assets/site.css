@@ -730,3 +730,131 @@ mark{background:#ffe08a;color:#1c2431;padding:0 4px;border-radius:4px}
 .ckbtn button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ckl{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 @media (max-width:700px){.ckb{flex-direction:column;align-items:stretch;bottom:84px}.ckbtn button{flex:1}}
+
+.more-btn{display:none}
+
+/* =====================================================================
+   VERSION TÉLÉPHONE — pensée pour le pouce et le défilement vertical
+   ===================================================================== */
+@media (max-width:900px){
+  /* Rythme général : sections plus courtes, titres plus compacts */
+  .sec{padding:60px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-head h2{font-size:32px;line-height:1.1}
+  .sec-head p{font-size:15.5px;margin-top:12px}
+  .band{padding:0 0 60px}
+  .band .box{padding:30px 22px;border-radius:26px;gap:20px}
+  .band h2{font-size:30px}
+  .btn{min-height:50px}
+
+  /* Accueil : en-tête plus court, la photo laisse place aux deux cartes */
+  .hero{padding:22px 0 10px}
+  .hero .chip{display:none}
+  .hero h1{font-size:44px}
+  .hero .lead{font-size:16px;margin-top:16px}
+  .hero .btn-row{margin-top:22px;gap:10px}
+  .hero .trust{margin-top:18px}
+  .hero .photo{display:none}
+  .duo{padding:8px 0 36px}
+  .duogrid{gap:14px}
+  .dcard{min-height:260px;border-radius:24px}
+  .dcard .dtxt{padding:24px}
+  .dcard h2{font-size:30px}
+  .dcard p{font-size:14.5px}
+  .stats{padding:22px 0;row-gap:18px}
+  .stats b{font-size:34px}
+  .stats small{font-size:12.5px}
+
+  /* Cartes : en ligne (icône à gauche), sans les longues listes */
+  .cards{gap:12px}
+  .card{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start;padding:20px 18px;border-radius:20px}
+  .card .ico{width:44px;height:44px;border-radius:13px;grid-row:span 3}
+  .card .ico svg{width:20px;height:20px}
+  .card h3{margin-top:2px;font-size:22px}
+  .card .sub{margin-top:4px;font-size:14.5px}
+  #services .card .checks{display:none}
+  .card .checks{margin-top:10px}
+
+  /* Méthode : on garde les étapes, on retire le visuel décoratif */
+  .method .brandcard{display:none}
+  .steps{margin-top:26px;gap:20px}
+  .steps h3{font-size:21px}
+
+  /* Formules : liste repliable (voir site.js), carte phare sans décalage */
+  .plans{gap:14px}
+  .plan{padding:26px 22px;border-radius:24px}
+  .plan h3{font-size:27px}
+  .plan hr{margin:22px 0 16px}
+  .plan .checks.clip li:nth-child(n+5){display:none}
+  .more-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:44px;padding:0;border:0;background:none;font:600 14.5px var(--sans);color:var(--gold-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .plan.hot .more-btn{color:var(--gold-light)}
+
+  /* Comparatif des formules : liste compacte, noms des formules collés en haut */
+  .scroll{overflow:visible;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+  table.cmp,.cmp thead,.cmp tbody{display:block;width:100%;min-width:0}
+  .cmp tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,54px);align-items:center}
+  .cmp thead{position:sticky;top:74px;z-index:2}
+  .cmp thead tr{background:var(--cream);border-radius:20px 20px 0 0;border-bottom:1px solid var(--line)}
+  .cmp thead th{padding:12px 2px;font:600 11.5px/1.2 var(--sans);letter-spacing:.02em;background:none;text-align:center}
+  .cmp thead th:first-child{padding-left:14px;text-align:left;font:500 11.5px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--gold-text)}
+  .cmp thead th small{font-size:10.5px;margin-top:2px}
+  .cmp td{padding:12px 2px;font-size:16px;text-align:center}
+  .cmp td.svc-n{padding:12px 6px 12px 14px;font-size:14.5px;line-height:1.35;text-align:left}
+  .cmp tbody tr:nth-child(even){background:rgba(239,233,223,.45)}
+  .cmp tbody tr:last-child{border-radius:0 0 20px 20px}
+
+  /* Exemple de calcul : trois lignes compactes */
+  .calc{gap:10px;margin-top:20px}
+  .calc div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px}
+  .calc b{font-size:28px;white-space:nowrap}
+  .calc small{text-align:right}
+
+  .gap{height:24px!important}
+  /* Avis : pleine largeur, plus aérés */
+  .reviews{gap:12px}
+  .review{margin:0;padding:22px 20px;border-radius:20px}
+  .review blockquote{font-size:15.5px}
+  .review footer{margin-top:16px;padding-top:14px}
+
+  /* En-têtes de pages (Conciergerie, Tarifs, Vente) : le texte d'abord */
+  .xhero{padding-top:96px}
+  .xhero h1{font-size:40px}
+  .xhero .lead{font-size:16px}
+  .xhero .glass{display:none}
+  .xbar .wrap{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-top:14px;padding-bottom:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .xbar .wrap::-webkit-scrollbar{display:none}
+  .xbar a{flex:none;padding:0 14px;min-height:40px;border-radius:999px;border:1px solid rgba(248,244,238,.2);white-space:nowrap;font-size:14px}
+  .xbar a::before{display:none}
+  .phead{padding:24px 0 40px}
+  .phead h1{font-size:40px}
+  .phead .lead{font-size:16px}
+
+  /* Page Conciergerie : cartes de service plus sobres */
+  .scard{padding:24px 20px;border-radius:24px}
+  .scard .wm{display:none}
+  .scard h3,.scard h2{font-size:28px}
+  .incl{padding:18px}
+
+  /* Zones : tuiles plus serrées */
+  .dgrid{gap:8px}
+
+  /* Page Réserver : texture à taille réelle, sans effet zoom */
+  .night.texture{background:linear-gradient(180deg,rgba(28,36,49,0) 0,rgba(28,36,49,0) 520px,#1c2431 820px) no-repeat,url(/images/fond-reserver-1600.webp) center top/1100px auto no-repeat,#1c2431}
+  .steps3{gap:8px;margin-top:24px}
+  .steps3 div{display:flex;align-items:center;gap:14px;padding:12px 16px}
+  .steps3 b{font-size:24px}
+  .steps3 span{margin-top:0}
+
+  /* Contact : les bulles flottantes font doublon avec la barre du bas */
+  .fabs{display:none}
+  .ways{gap:10px}
+
+  /* Pied de page : l'essentiel, en deux colonnes */
+  .foot{padding:44px 0 24px}
+  .foot .cols{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .foot .cols>div:first-child{grid-column:1/-1}
+  .foot .cols>div:nth-child(3){display:none}
+  .foot ul{gap:4px}
+  .foot ul a{display:inline-flex;align-items:center;min-height:36px}
+  .foot .legal{margin-top:28px;flex-direction:column}
+}

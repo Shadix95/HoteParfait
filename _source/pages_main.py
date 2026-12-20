@@ -206,7 +206,7 @@ def home(add):
   </div>
 </section>
 
-<div style="height:110px"></div>
+<div class="gap" style="height:110px"></div>
 {band("Prêt à louer l’esprit tranquille ?", "Parlez-nous de votre bien : on estime son potentiel et on vous répond sous 24 h, gratuitement et sans engagement.", anchor="contact")}
 '''
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE, "name": "HôteParfait",
@@ -272,7 +272,7 @@ def services(add):
   </div>
 </section>
 {ZONES_HTML}
-<div style="height:110px"></div>
+<div class="gap" style="height:110px"></div>
 {band("Un service vous intéresse ?", "Dites-nous ce dont votre logement a besoin et où il se trouve : nous vous répondons sous 24 h avec une offre adaptée.")}
 '''
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/services/#service",
@@ -317,8 +317,11 @@ def tarifs(add):
             ("Photographie professionnelle", 0, 1), ("Consommables (savon, papier…)", 0, 1), ("Maintenance légère & dépannage rapide", 0, 1),
             ("Accueil personnalisé (physique ou autonome)", 0, 1), ("Réassort du linge si besoin", 0, 1),
             ("Compte-rendu mensuel des performances", 0, 1), ("Suivi des avis et réponses", 0, 1)]
-    yes, no = '<td class="y"><span aria-hidden="true">✓</span><span class="sr">Inclus</span></td>', '<td class="n"><span aria-hidden="true">—</span><span class="sr">Non inclus</span></td>'
-    tr = "".join(f'<tr><td>{escape(r[0])}</td>{yes if r[1] else no}{yes if r[2] else no}{yes}</tr>' for r in rows)
+    def c(v, l):
+        return (f'<td class="y" data-l="{l}"><span aria-hidden="true">✓</span><span class="sr">Inclus</span></td>' if v else
+                f'<td class="n" data-l="{l}"><span aria-hidden="true">—</span><span class="sr">Non inclus</span></td>')
+    cells = lambda a, b, d: c(a, "Parfaite") + c(b, "Prémium") + c(d, "Sur-Mesure")
+    tr = "".join(f'<tr><td class="svc-n">{escape(r[0])}</td>{cells(r[1], r[2], 1)}</tr>' for r in rows)
     tarif_faq = [FAQ[2], ("Le pourcentage est-il le même pour tous les logements ?",
                           "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
                  FAQ[3], FAQ[7]]
@@ -359,7 +362,7 @@ def tarifs(add):
     <div class="scroll rv" tabindex="0" role="region" aria-label="Tableau comparatif des formules (défilable)">
       <table class="cmp">
         <thead><tr><th scope="col">Service</th><th scope="col">Parfaite<small>dès 10 %</small></th><th scope="col">Prémium<small>dès 15 %</small></th><th scope="col">Sur-Mesure<small>sur devis</small></th></tr></thead>
-        <tbody>{tr}<tr><td>Options à la carte (accueil VIP, décoration…)</td>{no}{no}{yes}</tr></tbody>
+        <tbody>{tr}<tr><td class="svc-n">Options à la carte (accueil VIP, décoration…)</td>{cells(0, 0, 1)}</tr></tbody>
       </table>
     </div>
   </div>
@@ -592,7 +595,7 @@ def vente(add):
     <div class="rv">{faq_block(VENTE_FAQ)}</div>
   </div>
 </section>
-<div style="height:110px"></div>
+<div class="gap" style="height:110px"></div>
 {band("Combien vaut votre bien ?", "Demandez votre estimation gratuite : nous vous répondons sous 24 h, sans engagement.", primary=("Estimer mon bien gratuitement", "/contact/?projet=estimation"))}
 '''
     svc = {"@context": "https://schema.org", "@type": "Service", "@id": SITE + "/vente/#service", "name": "Vente immobilière et estimation gratuite",

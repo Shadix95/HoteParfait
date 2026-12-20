@@ -192,3 +192,24 @@
     hpConvert(a.href.indexOf("tel:") === 0 ? "phone" : "whatsapp");
   });
 })();
+
+/* ===== Téléphone : listes des formules repliées (4 premiers éléments) ===== */
+(function () {
+  document.querySelectorAll(".plan .checks").forEach(function (ul, i) {
+    var n = ul.children.length;
+    if (n <= 4) return;
+    ul.classList.add("clip");
+    if (!ul.id) ul.id = "plan-list-" + i;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "more-btn";
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", ul.id);
+    var label = "Voir tout ce qui est inclus (" + n + ")";
+    b.textContent = label;
+    b.addEventListener("click", function () {
+      var open = ul.classList.toggle("clip") === false;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.textContent = open ? "Réduire la liste" : label;
+    });
+    ul.parentNode.insertBefore(b, ul.nextSibling);
+  });
+})();
