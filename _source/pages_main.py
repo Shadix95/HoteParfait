@@ -110,11 +110,11 @@ def home(add):
 <section class="duo" aria-label="Nos deux métiers">
   <div class="wrap duogrid">
     <a class="dcard rv" href="/services/">
-      {picture("logement-spa", "", 900, 1600, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
+      {picture("logement-spa", "Chambre avec spa privatif d’un logement géré par la conciergerie HôteParfait", 900, 1600, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
       <div class="dtxt"><span class="eyebrow">Je veux louer</span><h2>Conciergerie Airbnb</h2><p>Nous gérons votre location courte durée de A à Z. Vous encaissez, sereinement.</p><span class="go">Découvrir la conciergerie {arrow()}</span></div>
     </a>
     <a class="dcard rv d1" href="/vente/">
-      {picture("maison-entree", "", 900, 1200, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
+      {picture("maison-entree", "Entrée d’une maison en pierre avec olivier, illustration de la vente immobilière HôteParfait", 900, 1200, [480, 640, 900], "(max-width: 960px) 92vw, 560px")}
       <div class="dtxt"><span class="eyebrow">Je veux vendre</span><h2>Vente immobilière</h2><p>Estimation gratuite et accompagnement jusqu’à la signature, avec le réseau MACLÈS.</p><span class="go">Estimer mon bien {arrow()}</span></div>
     </a>
   </div>
@@ -151,7 +151,7 @@ def home(add):
       <ol class="steps">{st}</ol>
     </div>
     <div class="brandcard rv d1">
-      <img src="/images/logo.png" alt="" width="120" height="120" loading="lazy">
+      <img src="/images/logo.png" alt="Logo HôteParfait : un H fleuri et une clé dorée" width="120" height="120" loading="lazy">
       <p class="bq">« Moins de stress,<br><em>plus de revenus.</em> »</p>
       <p class="bs">On s’occupe de tout, vous profitez.</p>
       <div class="bk"><div><b>7j/7</b><small>assistance</small></div><div><b>24 h</b><small>pour vous répondre</small></div><div><b>100%</b><small>bien traité comme le nôtre</small></div></div>
@@ -241,7 +241,7 @@ def services(add):
     ZONES_HTML = zones_html()
     svclist = "".join(f'<li><a href="#{x["slug"]}"><i>{icon(x["icon"])}</i><span>{x["name"]}</span><small>0{i + 1}</small></a></li>' for i, x in enumerate(SERVICES))
     body = f'''<section class="xhero">
-  <div class="bgimg">{picture("connexion1", "", 1400, 934, [640, 1000, 1400], "100vw", lazy=False, priority=True)}</div>
+  <div class="bgimg">{picture("connexion1", "Logement en location courte durée préparé par la conciergerie HôteParfait", 1400, 934, [640, 1000, 1400], "100vw", lazy=False, priority=True)}</div>
   <div class="wrap grid2">
     <div>
       {crumbs_html(trail)}
@@ -323,7 +323,7 @@ def tarifs(add):
                           "Les formules démarrent à 10 % et 15 % des revenus locatifs. Le taux exact dépend de votre bien et des services choisis : il est fixé clairement dans votre devis, avant tout engagement."),
                  FAQ[3], FAQ[7]]
     body = f'''<section class="xhero">
-  <div class="bgimg">{picture("chambre-vue", "", 1672, 941, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>
+  <div class="bgimg">{picture("chambre-vue", "Chambre lumineuse avec vue d’un logement géré par HôteParfait", 1672, 941, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>
   <div class="wrap grid2">
     <div>
       {crumbs_html(trail)}
@@ -523,7 +523,7 @@ def vente(add):
     vl = [("trending", "Estimation gratuite"), ("camera", "Photos et annonce soignées"), ("messages-square", "Diffusion et visites"), ("shield-check", "Négociation des offres"), ("key-round", "Suivi jusqu’au notaire")]
     vlist = "".join(f'<li><a href="#accompagnement"><i>{icon(ic)}</i><span>{t}</span><small>0{i + 1}</small></a></li>' for i, (ic, t) in enumerate(vl))
     house = os.path.exists(os.path.join(os.path.dirname(__file__), "static", "images", "maison-vente.jpg"))
-    bg = f'<div class="bgimg">{picture("maison-vente", "", 1600, 900, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>' if house else ""
+    bg = f'<div class="bgimg">{picture("maison-vente", "Maison familiale en pierre avec jardin et piscine, à vendre avec HôteParfait", 1600, 900, [640, 1000, 1600], "100vw", lazy=False, priority=True)}</div>' if house else ""
     body = f'''<section class="xhero">
   {bg}
   <div class="wrap grid2">
@@ -558,7 +558,7 @@ def vente(add):
       <ol class="steps">{st}</ol>
     </div>
     <div class="brandcard rv d1">
-      <img src="/images/logo.png" alt="" width="120" height="120" loading="lazy">
+      <img src="/images/logo.png" alt="Logo HôteParfait : un H fleuri et une clé dorée" width="120" height="120" loading="lazy">
       <p class="bq">« Un seul interlocuteur,<br><em>du premier rendez-vous à la signature.</em> »</p>
       <p class="bs">Lucas Azer · HôteParfait × MACLÈS</p>
     </div>
