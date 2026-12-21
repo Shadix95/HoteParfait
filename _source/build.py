@@ -122,6 +122,22 @@ def notfound():
 
 
 
+def merci():
+    """Page affichée après l'envoi du formulaire (sert de conversion « demande de devis » à Google Ads)."""
+    body = f'''<section class="phead" style="padding:80px 0 120px;text-align:center">
+  <div class="narrow">
+    <p style="font:500 72px/1 var(--serif);color:var(--gold-text)">Merci&nbsp;!</p>
+    <h1 style="margin:18px auto 0;font-size:clamp(32px,5vw,46px)">Votre demande est bien envoyée.</h1>
+    <p class="lead" style="margin:18px auto 0">Nous vous répondons sous 24&nbsp;h. Pour aller plus vite, vous pouvez aussi nous écrire sur WhatsApp ou nous appeler au {PHONE}.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:30px">
+      <a class="btn btn-dark" href="{WHATSAPP}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      <a class="btn btn-light" href="/">Retour à l’accueil</a>
+    </div>
+  </div>
+</section>'''
+    add("/merci/", page("/merci/", "Merci, demande envoyée | HôteParfait", "Votre demande a bien été envoyée à HôteParfait.", body, robots="noindex,follow"))
+
+
 # ======================================================================
 # FICHIERS SEO : sitemap, llms.txt, fichiers pour les IA
 # ======================================================================
@@ -132,7 +148,7 @@ PRIORITY = {"/": "1.0", "/services/": "0.9", "/vente/": "0.9", "/tarifs/": "0.9"
 def seo_files(out):
     urls = []
     for path in PAGES:
-        if path.endswith(".html"):
+        if path.endswith(".html") or path == "/merci/":
             continue
         pr = PRIORITY.get(path, "0.8")
         urls.append(f"<url>\n<loc>{SITE}{path}</loc>\n<lastmod>{UPDATED}</lastmod>\n<priority>{pr}</priority>\n</url>")
@@ -207,7 +223,7 @@ Entreprise individuelle dirigée par Lucas Azer. SIRET 940 430 341 00021, RCS Po
 def main(out):
     for f in (pages_main.home, pages_main.services, pages_main.vente, pages_main.tarifs, pages_main.about, pages_main.contact, pages_main.reserver):
         f(add)
-    legal(); notfound()
+    legal(); notfound(); merci()
 
     # Vide le dossier de sortie, sauf .git et _source (le générateur lui-même)
     os.makedirs(out, exist_ok=True)

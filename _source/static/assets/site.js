@@ -138,6 +138,7 @@
         hpConvert("form");
         msg.className = "msg ok";
         msg.textContent = "Merci ! Votre demande est bien envoyée. Nous vous répondons sous 24 h.";
+        setTimeout(function () { location.href = "/merci/"; }, 700);
       } catch (err) {
         msg.className = "msg err";
         msg.textContent = "L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au 06 66 93 68 60.";
