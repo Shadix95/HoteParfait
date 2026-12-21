@@ -5,7 +5,7 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://hoteparfait.com"
-VERSION = "20261221a"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
+VERSION = "20261222a"          # change à chaque mise à jour du CSS/JS (cache navigateur d'un an)
 UPDATED = "2026-12-17"
 PHONE = "06 66 93 68 60"
 PHONE_INTL = "+33666936860"
@@ -224,7 +224,7 @@ ANALYTICS_TOKEN = ""
 # Google Ads : identifiant du compte (AW-XXXXXXXXXX) et libellés de conversion (« AW-XXXXXXXXXX/abcDEF123 »).
 # Vide = rien n'est chargé et aucun bandeau cookies n'apparaît.
 GOOGLE_ADS = {
-    "id": "",          # ex. "AW-123456789"
+    "id": "AW-18613241088",  # compte Google Ads HôteParfait
     "form": "",        # conversion « Demande de devis envoyée »
     "phone": "",       # conversion « Clic sur le téléphone »
     "whatsapp": "",    # conversion « Clic sur WhatsApp »
